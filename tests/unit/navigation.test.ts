@@ -26,7 +26,7 @@ describe("primary navigation", () => {
           ["Anwendungsfälle", "/de/use-cases"],
         ],
       ],
-      ["Lokale KI", "/de#local-ai"],
+      ["Lokale KI", "/de/lokale-ki"],
       ["Angebot", "/de/angebot"],
       ["Pilotprogramm", "/de/pilot-program"],
     ]);
@@ -40,7 +40,7 @@ describe("primary navigation", () => {
           ["Use cases", "/en/use-cases"],
         ],
       ],
-      ["Local AI", "/en#local-ai"],
+      ["Local AI", "/en/local-ai"],
       ["Services", "/en/services"],
       ["Pilot program", "/en/pilot-program"],
     ]);

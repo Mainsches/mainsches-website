@@ -56,6 +56,7 @@
   --animate-fade-up: fade-up 0.5s var(--ease-hub) both;
   --animate-console-in: console-in 0.4s var(--ease-hub) both;
   --animate-pulse-dot: pulse-dot 1.4s ease-in-out infinite;
+  --animate-flow: flow 5s linear infinite;
 
   @keyframes fade-up {
     from {
@@ -76,6 +77,17 @@
     to {
       opacity: 1;
       transform: translateY(0);
+    }
+  }
+
+  /* Light pulse along an SVG path with pathLength=100; rests half the time. */
+  @keyframes flow {
+    from {
+      stroke-dashoffset: 10;
+    }
+    50%,
+    to {
+      stroke-dashoffset: -101;
     }
   }
 

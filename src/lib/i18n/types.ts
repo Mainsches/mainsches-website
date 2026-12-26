@@ -104,6 +104,7 @@ export interface Dictionary {
     workflows: PageMeta;
     security: PageMeta;
     useCases: PageMeta;
+    localAi: PageMeta;
     services: PageMeta;
     pilot: PageMeta;
     legal: PageMeta;
@@ -134,6 +135,8 @@ export interface Dictionary {
       title: string;
       lede: string;
       examples: { area: string; question: string; body: string }[];
+      /** Contextual link to the dedicated local-AI page. */
+      pageLink: string;
     };
 
     hub: {
@@ -279,6 +282,8 @@ export interface Dictionary {
       interest: string;
       interestPotentialAnalysis: string;
       interestToolConsulting: string;
+      interestLocalAiIntegration: string;
+      interestCustomAiDevelopment: string;
       interestStarterCourses: string;
       interestAutomation: string;
       interestAiWebsites: string;

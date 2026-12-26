@@ -42,6 +42,15 @@ export function ButtonLink({
     );
   }
 
+  // Native anchor: next/link ignores repeated clicks on the current hash.
+  if (href.startsWith("#")) {
+    return (
+      <a href={href} className={classes}>
+        {children}
+      </a>
+    );
+  }
+
   return (
     <Link href={href} className={classes}>
       {children}

@@ -68,6 +68,11 @@ export const de = {
       description:
         "Bestellungen vorbereiten, Unterlagen durchsuchen, Geschäftsdaten abfragen: Anwendungsfälle von Mainsches Hub für Selbstständige und kleine Betriebe.",
     },
+    localAi: {
+      title: "Lokale KI für Unternehmen: Beratung und Umsetzung | Mainsches",
+      description:
+        "Was lokale KI leistet, wo ihre Grenzen liegen und welche Hardware sie braucht. Mit Vergleich zur Cloud, Eignungscheck und Beratung durch Mainsches.",
+    },
     services: {
       title: "Angebot — lokale KI & Tool-Beratung | Mainsches",
       description:
@@ -130,6 +135,7 @@ export const de = {
           body: "KI kann Angaben aus einer Anfrage ordnen und offene Punkte für eine Rückfrage sammeln.",
         },
       ],
+      pageLink: "Lokale KI verständlich erklärt, mit Eignungscheck",
     },
 
     hub: {
@@ -562,28 +568,30 @@ export const de = {
         featured: true,
       },
       {
-        id: "potentialAnalysis",
+        id: "localAiIntegration",
         number: "02",
-        title: "KI-Potenzialanalyse",
+        title: "Lokale KI – Einrichtung & Integration",
         purpose:
-          "Analysieren, wo KI im Unternehmen sinnvoll eingesetzt werden kann und welche Aufgaben oder Prozesse konkretes Potenzial haben.",
+          "Wir richten lokale KI auf Ihrer bestehenden oder neu geplanten Infrastruktur ein und integrieren sie in Ihre Arbeitsumgebung.",
         points: [
-          "bestehende Arbeitsabläufe analysieren",
-          "sinnvolle KI-Anwendungsfälle identifizieren",
-          "konkrete nächste Schritte priorisieren",
+          "Prüfung der vorhandenen Hardware und Infrastruktur",
+          "Einrichtung und Konfiguration lokaler KI",
+          "Anbindung geeigneter Dokumente und Datenquellen",
+          "Einführung, Funktionstests und Übergabe",
         ],
         cta: "Anfrage stellen",
       },
       {
-        id: "starterCourses",
+        id: "customAiDevelopment",
         number: "03",
-        title: "KI-Einsteigerkurse für Unternehmen",
+        title: "Individuelle KI-Softwareentwicklung",
         purpose:
-          "Praxisnaher Einstieg für Mitarbeitende und Teams, die KI sicher und sinnvoll in den Arbeitsalltag integrieren möchten.",
+          "Wir entwickeln individuelle Softwarelösungen, die künstliche Intelligenz mit Ihren bestehenden Geschäftsprozessen und Anforderungen verbinden.",
         points: [
-          "sinnvoll mit KI arbeiten",
-          "Prompting und Arbeit mit Dateien",
-          "Datenschutz, Grenzen und Best Practices",
+          "Entwicklung individueller KI-Assistenten",
+          "Intelligente Dokumentenverarbeitung",
+          "Integration bestehender Anwendungen und Datenquellen",
+          "Entwicklung massgeschneiderter Benutzeroberflächen und Geschäftslogik",
         ],
         cta: "Anfrage stellen",
       },
@@ -601,8 +609,34 @@ export const de = {
         cta: "Anfrage stellen",
       },
       {
-        id: "aiWebsites",
+        id: "potentialAnalysis",
         number: "05",
+        title: "KI-Potenzialanalyse",
+        purpose:
+          "Analysieren, wo KI im Unternehmen sinnvoll eingesetzt werden kann und welche Aufgaben oder Prozesse konkretes Potenzial haben.",
+        points: [
+          "bestehende Arbeitsabläufe analysieren",
+          "sinnvolle KI-Anwendungsfälle identifizieren",
+          "konkrete nächste Schritte priorisieren",
+        ],
+        cta: "Anfrage stellen",
+      },
+      {
+        id: "starterCourses",
+        number: "06",
+        title: "KI-Einsteigerkurse für Unternehmen",
+        purpose:
+          "Praxisnaher Einstieg für Mitarbeitende und Teams, die KI sicher und sinnvoll in den Arbeitsalltag integrieren möchten.",
+        points: [
+          "sinnvoll mit KI arbeiten",
+          "Prompting und Arbeit mit Dateien",
+          "Datenschutz, Grenzen und Best Practices",
+        ],
+        cta: "Anfrage stellen",
+      },
+      {
+        id: "aiWebsites",
+        number: "07",
         title: "KI-gestützte Webseiten",
         purpose:
           "Moderne Unternehmens-, Projekt- und Landingpages planen und umsetzen — mit gezielter KI-Unterstützung bei Konzeption, Inhalten und Technik.",
@@ -627,6 +661,8 @@ export const de = {
       interest: "Interesse *",
       interestPotentialAnalysis: "KI-Potenzialanalyse",
       interestToolConsulting: "Lokale KI & Tool-Beratung",
+      interestLocalAiIntegration: "Lokale KI – Einrichtung & Integration",
+      interestCustomAiDevelopment: "Individuelle KI-Softwareentwicklung",
       interestStarterCourses: "KI-Einsteigerkurs für Unternehmen",
       interestAutomation: "Automatisierung wiederkehrender Aufgaben",
       interestAiWebsites: "KI-gestützte Webseite",

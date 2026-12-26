@@ -114,6 +114,12 @@ export default async function HomePage({
               </Reveal>
             ))}
           </div>
+          <div>
+            <Link href={localePath("localAi", locale)} className={textLinkClass}>
+              {home.localAi.pageLink}
+              <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
+          </div>
         </div>
       </section>
 

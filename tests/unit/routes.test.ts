@@ -12,6 +12,7 @@ describe("route map", () => {
       [
         "home",
         "legal",
+        "localAi",
         "pilot",
         "privacy",
         "product",
@@ -37,6 +38,13 @@ describe("route map", () => {
   it("uses localized slugs for the services page", () => {
     expect(localePath("services", "de")).toBe("/de/angebot");
     expect(localePath("services", "en")).toBe("/en/services");
+  });
+
+  it("uses localized slugs for the local-AI page", () => {
+    expect(localePath("localAi", "de")).toBe("/de/lokale-ki");
+    expect(localePath("localAi", "en")).toBe("/en/local-ai");
+    expect(switchLocalePath("/de/lokale-ki", "en")).toBe("/en/local-ai");
+    expect(switchLocalePath("/en/local-ai", "de")).toBe("/de/lokale-ki");
   });
 
   it("returns hreflang alternates for a route", () => {

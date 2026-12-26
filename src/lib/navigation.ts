@@ -1,5 +1,5 @@
 import type { Dictionary } from "@/lib/i18n/types";
-import { LOCAL_AI_ANCHOR, localePath } from "@/lib/routes";
+import { localePath } from "@/lib/routes";
 
 export interface NavLinkItem {
   href: string;
@@ -41,11 +41,7 @@ export function primaryNavigation(dict: Dictionary): NavEntry[] {
         { href: localePath("useCases", locale), label: nav.useCases },
       ],
     },
-    // Points to the home-page section until local AI has a page of its own.
-    {
-      href: `${localePath("home", locale)}#${LOCAL_AI_ANCHOR}`,
-      label: nav.localAi,
-    },
+    { href: localePath("localAi", locale), label: nav.localAi },
     { href: localePath("services", locale), label: nav.services },
     { href: localePath("pilot", locale), label: nav.pilot, accent: true },
   ];

@@ -68,6 +68,11 @@ export const en = {
       description:
         "Prepare orders, search documents, query business data: use cases for Mainsches Hub for self-employed professionals and small businesses.",
     },
+    localAi: {
+      title: "Local AI for Business: Consulting and Implementation | Mainsches",
+      description:
+        "What local AI can do, where its limits are, and what hardware it needs. With a cloud comparison, an assessment, and consulting from Mainsches.",
+    },
     services: {
       title: "Services — Local AI & Tool Consulting | Mainsches",
       description:
@@ -130,6 +135,7 @@ export const en = {
           body: "AI can sort the details of an enquiry and collect open points for a follow-up question.",
         },
       ],
+      pageLink: "Local AI explained, with an assessment",
     },
 
     hub: {
@@ -562,28 +568,30 @@ export const en = {
         featured: true,
       },
       {
-        id: "potentialAnalysis",
+        id: "localAiIntegration",
         number: "02",
-        title: "AI potential analysis",
+        title: "Local AI setup & integration",
         purpose:
-          "Analyse where AI can add value in your organisation and which tasks or processes have clear potential.",
+          "We set up local AI on your existing or planned infrastructure and integrate it into your working environment.",
         points: [
-          "review existing workflows",
-          "identify sensible AI use cases",
-          "prioritise concrete next steps",
+          "review existing hardware and infrastructure",
+          "install and configure local AI",
+          "connect suitable documents and data sources",
+          "introduction, functional tests, and handover",
         ],
         cta: "Request consultation",
       },
       {
-        id: "starterCourses",
+        id: "customAiDevelopment",
         number: "03",
-        title: "AI starter courses for teams",
+        title: "Custom AI software development",
         purpose:
-          "Hands-on introduction for employees and teams who want to use AI safely and effectively in daily work.",
+          "We build tailored software that connects artificial intelligence with your existing business processes and requirements.",
         points: [
-          "work productively with AI",
-          "prompting and working with files",
-          "privacy, limits, and best practices",
+          "custom AI assistants",
+          "intelligent document processing",
+          "integration of existing applications and data sources",
+          "tailored user interfaces and business logic",
         ],
         cta: "Request consultation",
       },
@@ -601,8 +609,34 @@ export const en = {
         cta: "Request consultation",
       },
       {
-        id: "aiWebsites",
+        id: "potentialAnalysis",
         number: "05",
+        title: "AI potential analysis",
+        purpose:
+          "Analyse where AI can add value in your organisation and which tasks or processes have clear potential.",
+        points: [
+          "review existing workflows",
+          "identify sensible AI use cases",
+          "prioritise concrete next steps",
+        ],
+        cta: "Request consultation",
+      },
+      {
+        id: "starterCourses",
+        number: "06",
+        title: "AI starter courses for teams",
+        purpose:
+          "Hands-on introduction for employees and teams who want to use AI safely and effectively in daily work.",
+        points: [
+          "work productively with AI",
+          "prompting and working with files",
+          "privacy, limits, and best practices",
+        ],
+        cta: "Request consultation",
+      },
+      {
+        id: "aiWebsites",
+        number: "07",
         title: "AI-supported websites",
         purpose:
           "Plan and build modern company, project, and landing pages — with targeted AI support for structure, content, and implementation.",
@@ -627,6 +661,8 @@ export const en = {
       interest: "Interest *",
       interestPotentialAnalysis: "AI potential analysis",
       interestToolConsulting: "Local AI & tool consulting",
+      interestLocalAiIntegration: "Local AI setup & integration",
+      interestCustomAiDevelopment: "Custom AI software development",
       interestStarterCourses: "AI starter courses for teams",
       interestAutomation: "Automating recurring tasks",
       interestAiWebsites: "AI-supported website",

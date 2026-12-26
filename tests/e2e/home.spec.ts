@@ -118,6 +118,8 @@ const PUBLIC_ROUTES = [
   "/en/security",
   "/de/use-cases",
   "/en/use-cases",
+  "/de/lokale-ki",
+  "/en/local-ai",
   "/de/angebot",
   "/en/services",
   "/de/pilot-program",
@@ -145,11 +147,15 @@ test.describe("no technical vendor name in public output", () => {
     for (const locale of ["de", "en"] as const) {
       const dict = locale === "de" ? de : en;
       await page.goto(`/${locale}`);
+      const stepDelayMs = 650;
       for (const scenario of dict.home.console.scenarios) {
-        await page.getByRole("tab", { name: scenario.chip }).click();
-        await expect(
-          page.locator("#hub-console-panel").getByText(scenario.decision),
-        ).toBeVisible({ timeout: 10_000 });
+        const tab = page.getByRole("tab", { name: scenario.chip });
+        await tab.click();
+        await expect(tab).toHaveAttribute("aria-selected", "true");
+        const panel = page.locator("#hub-console-panel");
+        await expect(panel.getByText(scenario.decision)).toBeVisible({
+          timeout: scenario.steps.length * stepDelayMs + 3_000,
+        });
         expect(await page.locator("body").innerText()).not.toMatch(/n8n/i);
       }
 

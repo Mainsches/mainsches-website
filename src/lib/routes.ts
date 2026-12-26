@@ -3,8 +3,8 @@ import { locales } from "@/lib/i18n/config";
 
 /**
  * Central route map. Shared marketing pages use identical slugs in both
- * languages (per site architecture); only the legal pages carry localized
- * slugs. The language switcher and hreflang generation both derive from this
+ * languages (per site architecture); the services, local-AI and legal pages
+ * carry localized slugs. The language switcher and hreflang generation both derive from this
  * single source of truth.
  */
 export const routeDefs = {
@@ -13,6 +13,7 @@ export const routeDefs = {
   workflows: { de: "/de/workflows", en: "/en/workflows" },
   security: { de: "/de/security", en: "/en/security" },
   useCases: { de: "/de/use-cases", en: "/en/use-cases" },
+  localAi: { de: "/de/lokale-ki", en: "/en/local-ai" },
   services: { de: "/de/angebot", en: "/en/services" },
   pilot: { de: "/de/pilot-program", en: "/en/pilot-program" },
   legal: { de: "/de/impressum", en: "/en/legal-notice" },
@@ -26,6 +27,27 @@ export type RouteKey = keyof typeof routeDefs;
  * explanatory section on the home page and the offer on the services page.
  */
 export const LOCAL_AI_ANCHOR = "local-ai";
+
+/** Stable deep-link anchors for individual service cards on the services page. */
+export const SERVICE_OFFER_ANCHORS: Partial<
+  Record<
+    | "toolConsulting"
+    | "localAiIntegration"
+    | "customAiDevelopment"
+    | "potentialAnalysis"
+    | "starterCourses"
+    | "automation"
+    | "aiWebsites",
+    string
+  >
+> = {
+  toolConsulting: LOCAL_AI_ANCHOR,
+  localAiIntegration: "local-ai-integration",
+  customAiDevelopment: "custom-ai-development",
+};
+
+/** Interactive assessment on the local-AI page (both locales). */
+export const ASSESSMENT_ANCHOR = "assessment";
 
 export function localePath(key: RouteKey, locale: Locale): string {
   return routeDefs[key][locale];

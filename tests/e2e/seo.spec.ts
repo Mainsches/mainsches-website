@@ -155,7 +155,7 @@ test.describe("structured data", () => {
   test("FAQPage JSON-LD only contains questions that are visible on the page", async ({
     page,
   }) => {
-    for (const path of ["/en", "/de", "/en/product", "/de/security"]) {
+    for (const path of ["/en", "/de", "/en/product", "/de/security", "/de/lokale-ki", "/en/local-ai"]) {
       await page.goto(path);
       const nodes = await jsonLdNodes(page);
       const faqPages = nodes.filter((node) => node["@type"] === "FAQPage");
@@ -231,7 +231,7 @@ test.describe("contextual internal links", () => {
 });
 
 test.describe("sitemap and robots", () => {
-  test("sitemap lists all 18 localized URLs", async ({ request }) => {
+  test("sitemap lists all 20 localized URLs", async ({ request }) => {
     const response = await request.get("/sitemap.xml");
     expect(response.status()).toBe(200);
     const xml = await response.text();
@@ -247,6 +247,8 @@ test.describe("sitemap and robots", () => {
       "/en/security",
       "/de/use-cases",
       "/en/use-cases",
+      "/de/lokale-ki",
+      "/en/local-ai",
       "/de/angebot",
       "/en/services",
       "/de/pilot-program",
@@ -259,7 +261,7 @@ test.describe("sitemap and robots", () => {
     for (const path of expected) {
       expect(xml).toContain(`<loc>${SITE}${path}</loc>`);
     }
-    expect(xml.match(/<loc>/g)).toHaveLength(18);
+    expect(xml.match(/<loc>/g)).toHaveLength(20);
 
     // hreflang annotations match the on-page metadata, including x-default.
     expect(xml).toContain(`hreflang="x-default"`);

@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { Breadcrumb } from "./Breadcrumb";
 
 /**
  * Shared subpage header: visible breadcrumb (Home → page) plus label,
@@ -27,24 +26,11 @@ export function PageHero({
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(212,175,55,0.06),transparent_50%)]"
       />
       <div className="shell relative flex flex-col gap-6 pt-10 pb-14 sm:pt-12 sm:pb-16">
-        <nav aria-label="Breadcrumb">
-          <ol className="flex items-center gap-1.5 text-xs text-ink-faint">
-            <li>
-              <Link
-                href={homeHref}
-                className="transition-colors duration-200 hover:text-ink"
-              >
-                {homeLabel}
-              </Link>
-            </li>
-            <li aria-hidden="true">
-              <ChevronRight className="size-3" />
-            </li>
-            <li aria-current="page" className="text-ink-soft">
-              {currentLabel}
-            </li>
-          </ol>
-        </nav>
+        <Breadcrumb
+          homeHref={homeHref}
+          homeLabel={homeLabel}
+          currentLabel={currentLabel}
+        />
 
         <div className="flex max-w-3xl flex-col gap-4">
           <p className="section-label flex items-center gap-3">

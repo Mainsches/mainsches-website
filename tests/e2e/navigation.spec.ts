@@ -4,8 +4,8 @@ import { en } from "../../src/lib/i18n/dictionaries/en";
 import { CONTACT_EMAIL } from "../../src/lib/site";
 
 const LOCALES = [
-  ["de", de, "/de/angebot"],
-  ["en", en, "/en/services"],
+  ["de", de, "/de/angebot", "/de/lokale-ki"],
+  ["en", en, "/en/services", "/en/local-ai"],
 ] as const;
 
 type Dict = typeof de | typeof en;
@@ -45,7 +45,7 @@ async function expectLocalAiSection(page: Page, dict: Dict) {
 }
 
 test.describe("primary navigation (desktop)", () => {
-  for (const [locale, dict, servicesPath] of LOCALES) {
+  for (const [locale, dict, servicesPath, localAiPath] of LOCALES) {
     test(`${locale}: all nav links reach their pages`, async ({ page }) => {
       await page.goto(`/${locale}`);
       const nav = primaryNav(page, dict);
@@ -67,6 +67,7 @@ test.describe("primary navigation (desktop)", () => {
       }
 
       for (const [label, url] of [
+        [dict.nav.localAi, localAiPath],
         [dict.nav.services, servicesPath],
         [dict.nav.pilot, `/${locale}/pilot-program`],
       ] as const) {
@@ -92,21 +93,11 @@ test.describe("primary navigation (desktop)", () => {
       await expect(nav.locator("[aria-current]")).toHaveCount(0);
     });
 
-    test(`${locale}: local AI opens the home section from a subpage and again in place`, async ({
+    test(`${locale}: existing deep links still open the home local-AI section`, async ({
       page,
     }) => {
-      await page.goto(`/${locale}/security`);
-      const link = primaryNav(page, dict).getByRole("link", {
-        name: dict.nav.localAi,
-        exact: true,
-      });
-      await link.click();
+      await page.goto(`/${locale}#local-ai`);
       await expect(page).toHaveURL(`/${locale}#local-ai`);
-      await expectLocalAiSection(page, dict);
-      await expect(link).not.toHaveAttribute("aria-current", "page");
-
-      await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-      await link.click();
       await expectLocalAiSection(page, dict);
     });
   }
@@ -274,7 +265,7 @@ test.describe("mobile navigation", () => {
     await expect(page.locator("dialog[open]")).toHaveCount(0);
   });
 
-  for (const [locale, dict, servicesPath] of LOCALES) {
+  for (const [locale, dict, servicesPath, localAiPath] of LOCALES) {
     test(`${locale}: every entry reaches its page`, async ({ page }) => {
       await page.goto(`/${locale}`);
       const dialog = page.locator("dialog[open]");
@@ -308,23 +299,28 @@ test.describe("mobile navigation", () => {
       await expect(page).toHaveURL(`/${locale}/pilot-program`);
     });
 
-    test(`${locale}: local AI scrolls to the section from a subpage and in place`, async ({
+    test(`${locale}: local AI opens its page and is marked as current`, async ({
       page,
     }) => {
       await page.goto(`/${locale}/workflows`);
       const dialog = page.locator("dialog[open]");
-      for (let i = 0; i < 2; i += 1) {
-        await page.getByRole("button", { name: dict.common.menuOpen }).click();
-        await dialog
-          .getByRole("link", { name: dict.nav.localAi, exact: true })
-          .click();
-        await expect(dialog).toHaveCount(0);
-        await expect(page).toHaveURL(`/${locale}#local-ai`);
-        await expectLocalAiSection(page, dict);
-        await page.evaluate(() =>
-          window.scrollTo({ top: 0, behavior: "instant" }),
-        );
-      }
+      const link = dialog.getByRole("link", {
+        name: dict.nav.localAi,
+        exact: true,
+      });
+      await page.getByRole("button", { name: dict.common.menuOpen }).click();
+      await link.click();
+      await expect(dialog).toHaveCount(0);
+      await expect(page).toHaveURL(localAiPath);
+      await page.getByRole("button", { name: dict.common.menuOpen }).click();
+      await expect(link).toHaveAttribute("aria-current", "page");
+    });
+
+    test(`${locale}: existing deep links reach the home section on mobile`, async ({
+      page,
+    }) => {
+      await page.goto(`/${locale}#local-ai`);
+      await expectLocalAiSection(page, dict);
     });
   }
 

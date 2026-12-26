@@ -10,7 +10,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/types";
 import type { ServiceInterest } from "@/lib/services/schema";
-import { LOCAL_AI_ANCHOR, localePath } from "@/lib/routes";
+import { localePath, SERVICE_OFFER_ANCHORS } from "@/lib/routes";
 
 export function ServicesMainContent({
   dict,
@@ -49,7 +49,11 @@ export function ServicesMainContent({
           {page.offers.map((offer, index) => (
             <Reveal key={offer.id} delay={index * 0.05}>
               <article
-                id={offer.featured ? LOCAL_AI_ANCHOR : undefined}
+                id={
+                  SERVICE_OFFER_ANCHORS[
+                    offer.id as keyof typeof SERVICE_OFFER_ANCHORS
+                  ] ?? undefined
+                }
                 className={`scroll-mt-24 rounded-panel border p-6 sm:p-7 ${
                   offer.featured
                     ? "border-gold-line bg-gold-tint"

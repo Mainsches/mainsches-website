@@ -52,6 +52,8 @@ export function ServicesForm({
   const interestLabels: Record<ServiceInterest, string> = {
     potentialAnalysis: dict.interestPotentialAnalysis,
     toolConsulting: dict.interestToolConsulting,
+    localAiIntegration: dict.interestLocalAiIntegration,
+    customAiDevelopment: dict.interestCustomAiDevelopment,
     starterCourses: dict.interestStarterCourses,
     automation: dict.interestAutomation,
     aiWebsites: dict.interestAiWebsites,
