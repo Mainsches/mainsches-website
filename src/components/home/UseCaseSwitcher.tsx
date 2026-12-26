@@ -8,12 +8,11 @@ import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import { useRovingTabs } from "@/lib/useRovingTabs";
 import { Badge } from "@/components/ui/Badge";
 
-type UseCasesDict = Dictionary["home"]["useCases"];
+type UseCasesDict = Dictionary["useCasesPage"]["switcher"];
 
 /**
- * Use-case switcher without page reloads. Planned capabilities (connectors)
- * are visually separated from the existing product core via dashed borders
- * and a "planned" badge.
+ * Use-case switcher without page reloads. Only publicly presented cases
+ * appear here; availability notes stay on the product and pilot pages.
  */
 export function UseCaseSwitcher({
   dict,
@@ -35,7 +34,7 @@ export function UseCaseSwitcher({
         role="tablist"
         aria-label={dict.tabsLabel}
         aria-orientation="vertical"
-        className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0"
+        className="flex flex-col gap-2"
       >
         {dict.cases.map((item, index) => {
           const selected = index === active;
@@ -50,7 +49,7 @@ export function UseCaseSwitcher({
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(index)}
               onKeyDown={(event) => onKeyDown(event, active)}
-              className={`flex shrink-0 items-center justify-between gap-3 rounded-card border px-4 py-3.5 text-left text-sm font-medium transition-colors duration-200 lg:w-full ${
+              className={`flex w-full items-center justify-between gap-3 rounded-card border px-4 py-3.5 text-left text-sm font-medium transition-colors duration-200 ${
                 selected
                   ? "border-gold-line bg-gold-tint text-ink"
                   : item.planned

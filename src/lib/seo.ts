@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { Locale } from "@/lib/i18n/config";
 import { defaultLocale } from "@/lib/i18n/config";
 import { routeAlternates, type RouteKey } from "@/lib/routes";
-import { SITE_URL, PRODUCT_NAME } from "@/lib/site";
+import { SITE_URL, ORG_NAME } from "@/lib/site";
 
 const OG_LOCALE: Record<Locale, string> = {
   de: "de_CH",
@@ -36,7 +36,7 @@ export function pageMetadata(options: {
     },
     openGraph: {
       type: "website",
-      siteName: PRODUCT_NAME,
+      siteName: ORG_NAME,
       title,
       description,
       url: canonical,

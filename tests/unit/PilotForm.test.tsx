@@ -127,6 +127,32 @@ describe("PilotForm", () => {
     expect(screen.queryByText(dict.success)).not.toBeInTheDocument();
   });
 
+  it("shows the no-customer-data note before the message field and links it", () => {
+    renderForm();
+    const message = screen.getByLabelText(new RegExp(dict.message));
+    const note = screen.getByText(dict.messageNote);
+    expect(message.getAttribute("aria-describedby")).toContain(note.id);
+    expect(
+      note.compareDocumentPosition(message) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
+  it("keeps the note linked when the message field shows an error", async () => {
+    vi.stubGlobal("fetch", vi.fn());
+    renderForm();
+    fireEvent.submit(
+      screen.getByRole("button", { name: dict.submit }).closest("form")!,
+    );
+    await screen.findByRole("alert");
+
+    const message = screen.getByLabelText(new RegExp(dict.message));
+    const describedBy = message.getAttribute("aria-describedby") ?? "";
+    expect(describedBy).toContain(screen.getByText(dict.messageNote).id);
+    expect(describedBy).toContain(
+      screen.getAllByText(dict.errors.message).find((el) => el.id)!.id,
+    );
+  });
+
   it("includes a honeypot field that is hidden from real users", () => {
     renderForm();
     const honeypot = document.querySelector('input[name="website"]');

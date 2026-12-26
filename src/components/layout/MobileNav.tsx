@@ -66,7 +66,7 @@ export function MobileNav({
         <div className="flex h-full flex-col px-5 py-4">
           <div className="flex items-center justify-between">
             <span className="font-display text-lg font-medium">
-              Mainsches <span className="text-gold">Hub</span>
+              Mainsches
             </span>
             <button
               type="button"

@@ -101,10 +101,10 @@ describe("structured data builders", () => {
     expect(org.logo).toBe(`${SITE_URL}/assets/logo.png`);
   });
 
-  it("WebSite names the product and brand without a SearchAction", () => {
+  it("WebSite carries the brand, not the product, without a SearchAction", () => {
     const site = webSiteJsonLd("en");
-    expect(site.name).toBe("Mainsches Hub");
-    expect(site.alternateName).toBe("Mainsches");
+    expect(site.name).toBe("Mainsches");
+    expect(site).not.toHaveProperty("alternateName");
     expect(site.url).toBe(SITE_URL);
     expect(site).not.toHaveProperty("potentialAction");
   });

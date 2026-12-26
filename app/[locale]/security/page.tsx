@@ -100,9 +100,6 @@ export default async function SecurityPage({
               </Reveal>
             ))}
           </ol>
-          <p className="max-w-2xl text-xs leading-relaxed text-ink-faint">
-            {page.disclaimer}
-          </p>
         </div>
       </section>
 

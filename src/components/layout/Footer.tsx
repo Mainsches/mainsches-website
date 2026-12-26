@@ -63,7 +63,7 @@ export function Footer({ dict }: { dict: Dictionary }) {
               className="rounded-[6px]"
             />
             <span className="font-display text-lg font-medium tracking-tight">
-              Mainsches <span className="text-gold">Hub</span>
+              {dict.common.brand}
             </span>
           </Link>
           <p className="mt-4 text-sm leading-relaxed text-pretty text-ink-soft">
@@ -129,7 +129,7 @@ export function Footer({ dict }: { dict: Dictionary }) {
             © {year} {dict.footer.copyright}
           </p>
           <p className="font-mono tracking-wider uppercase">
-            AI Operating System · Switzerland
+            Mainsches · Switzerland
           </p>
         </div>
       </div>

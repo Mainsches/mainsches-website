@@ -187,15 +187,15 @@ test.describe("structured data", () => {
 });
 
 test.describe("contextual internal links", () => {
-  test("home links to the workflows page from the adaptive section", async ({
+  test("home links to the product page from the Hub section", async ({
     page,
   }) => {
     await page.goto("/en");
     await expect(
       page
-        .locator("main")
-        .getByRole("link", { name: en.home.adaptive.moreLink }),
-    ).toHaveAttribute("href", "/en/workflows");
+        .locator("#mainsches-hub")
+        .getByRole("link", { name: en.home.hub.productLink }),
+    ).toHaveAttribute("href", "/en/product");
   });
 
   test("product page deep-links to workflows and security", async ({

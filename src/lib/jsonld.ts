@@ -1,5 +1,6 @@
 import type { Locale } from "@/lib/i18n/config";
 import type { FaqItem } from "@/lib/i18n/types";
+import { localePath } from "@/lib/routes";
 import {
   CONTACT_EMAIL,
   LINKEDIN_URL,
@@ -30,8 +31,7 @@ export function webSiteJsonLd(locale: Locale): JsonLd {
   return {
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
-    name: PRODUCT_NAME,
-    alternateName: ORG_NAME,
+    name: ORG_NAME,
     url: SITE_URL,
     inLanguage: locale,
     publisher: { "@id": `${SITE_URL}/#organization` },
@@ -41,8 +41,8 @@ export function webSiteJsonLd(locale: Locale): JsonLd {
 export function softwareApplicationJsonLd(locale: Locale): JsonLd {
   const description =
     locale === "de"
-      ? "AI Operating System für die sichere Orchestrierung lokaler und cloudbasierter KI-Modelle, Dateien und adaptiver Workflows. In aktiver Entwicklung; Zugang über das Pilotprogramm."
-      : "AI operating system for the secure orchestration of local and cloud AI models, files, and adaptive workflows. In active development; access via the pilot program.";
+      ? "Eigenes System von Mainsches für Selbstständige und kleine Betriebe: Es verbindet lokale KI mit Unterlagen und Geschäftsdaten. Die KI bereitet vor, die Software prüft, der Mensch entscheidet. In Entwicklung."
+      : "Mainsches' own system for self-employed professionals and small businesses: it connects local AI with documents and business data. The AI prepares, the software checks, a person decides. In development.";
 
   return {
     "@type": "SoftwareApplication",
@@ -50,7 +50,7 @@ export function softwareApplicationJsonLd(locale: Locale): JsonLd {
     name: PRODUCT_NAME,
     applicationCategory: "BusinessApplication",
     description,
-    url: `${SITE_URL}/${locale}`,
+    url: `${SITE_URL}${localePath("product", locale)}`,
     inLanguage: locale,
     publisher: { "@id": `${SITE_URL}/#organization` },
   };

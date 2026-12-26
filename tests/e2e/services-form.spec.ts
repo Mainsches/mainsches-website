@@ -143,6 +143,47 @@ test.describe("services enquiry dialog", () => {
   });
 });
 
+test.describe("home to local-AI offer", () => {
+  for (const [locale, dict, path] of [
+    ["de", de, "/de/angebot"],
+    ["en", en, "/en/services"],
+  ] as const) {
+    test(`${locale}: hero CTA lands on the local-AI card with the right preselection`, async ({
+      page,
+    }) => {
+      await page.goto(`/${locale}`);
+      await page
+        .locator("main")
+        .getByRole("link", { name: dict.home.hero.ctaSecondary, exact: true })
+        .click();
+      await expect(page).toHaveURL(`${path}#local-ai`);
+
+      const offer = dict.servicesPage.offers.find((o) => o.featured)!;
+      const card = page.locator("#local-ai");
+      await expect(card).toBeInViewport();
+      await expect(card.getByRole("heading", { name: offer.title })).toBeVisible();
+
+      await card.getByRole("button", { name: offer.cta }).click();
+      await expect(page.locator("dialog[open]")).toBeVisible();
+      await expect(
+        page.getByLabel(new RegExp(dict.servicesPage.form.interest)),
+      ).toHaveValue("toolConsulting");
+    });
+  }
+
+  test("services FAQ expands and collapses", async ({ page }) => {
+    await page.goto("/de/angebot");
+    const first = de.servicesPage.faq[0]!;
+    const summary = page.locator("details summary", { hasText: first.question });
+    const answer = page.getByText(first.answer);
+    await expect(answer).toBeHidden();
+    await summary.click();
+    await expect(answer).toBeVisible();
+    await summary.press("Enter");
+    await expect(answer).toBeHidden();
+  });
+});
+
 test.describe("services form validation", () => {
   async function openDialog(page: import("@playwright/test").Page) {
     await page.goto("/en/services");

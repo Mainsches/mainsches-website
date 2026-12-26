@@ -35,7 +35,7 @@ export function Header({ dict }: { dict: Dictionary }) {
             priority
           />
           <span className="font-display text-lg font-medium tracking-tight">
-            Mainsches <span className="text-gold">Hub</span>
+            {dict.common.brand}
           </span>
         </Link>
 
