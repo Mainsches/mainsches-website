@@ -15,22 +15,22 @@ const SOURCES = [
   {
     key: "documents",
     icon: FileText,
-    desktop: "sm:left-[1%] sm:top-[3%] lg:left-0 lg:top-[4%]",
+    position: "top-0 left-0 sm:left-[1%] sm:top-[3%] lg:left-0 lg:top-[4%]",
   },
   {
     key: "emails",
     icon: Mail,
-    desktop: "sm:right-[1%] sm:top-[3%] lg:right-0 lg:top-[4%]",
+    position: "top-0 right-0 sm:right-[1%] sm:top-[3%] lg:right-0 lg:top-[4%]",
   },
   {
     key: "knowledge",
     icon: BookOpen,
-    desktop: "sm:left-[1%] sm:bottom-[9%] lg:left-0 lg:bottom-[10%]",
+    position: "bottom-0 left-0 sm:left-[1%] sm:bottom-[9%] lg:left-0 lg:bottom-[10%]",
   },
   {
     key: "businessData",
     icon: Database,
-    desktop: "sm:right-[1%] sm:bottom-[9%] lg:right-0 lg:bottom-[10%]",
+    position: "right-0 bottom-0 sm:right-[1%] sm:bottom-[9%] lg:right-0 lg:bottom-[10%]",
   },
 ] as const;
 
@@ -62,13 +62,20 @@ export function LocalIntelligenceVisual({ dict }: { dict: DiagramDict }) {
 
     const readSources = (): SourceAnchor[] => {
       const stageBox = stage.getBoundingClientRect();
+      const compact = window.innerWidth < 768;
       return sourceRefs.current.flatMap((node) => {
         if (!node) return [];
         const box = node.getBoundingClientRect();
+        const centerY = box.top - stageBox.top + box.height / 2;
+        // Labels sit close to the core on small screens: start the path at
+        // the icon edge facing the core so it clears the icon and its text.
+        const towardCore = centerY < stageBox.height / 2 ? 1 : -1;
         return [
           {
             x: box.left - stageBox.left + box.width / 2,
-            y: box.top - stageBox.top + box.height / 2,
+            y: compact
+              ? centerY + towardCore * (box.height / 2 + 2)
+              : centerY,
           },
         ];
       });
@@ -123,6 +130,10 @@ export function LocalIntelligenceVisual({ dict }: { dict: DiagramDict }) {
     if (fallbackRef.current) fallbackRef.current.style.opacity = "0";
 
     resizeObserver.observe(stage);
+    // Right-aligned icons move when the web font changes the label width.
+    for (const node of sourceRefs.current) {
+      if (node?.parentElement) resizeObserver.observe(node.parentElement);
+    }
     intersection.observe(stage);
     document.addEventListener("visibilitychange", onVisibility);
     stage.addEventListener("pointermove", onPointer);
@@ -142,12 +153,13 @@ export function LocalIntelligenceVisual({ dict }: { dict: DiagramDict }) {
     <figure aria-label={dict.ariaLabel} className="relative w-full">
       <div
         ref={stageRef}
-        className="relative mx-auto min-h-[28rem] w-full max-w-[22.5rem] sm:aspect-square sm:min-h-0 sm:max-w-[30rem] lg:max-w-none lg:min-h-[36rem] xl:min-h-[40rem]"
+        className="relative mx-auto aspect-[6/5] w-full max-w-[22.5rem] sm:aspect-square sm:max-w-[30rem] lg:max-w-none lg:min-h-[36rem] xl:min-h-[40rem]"
       >
         <svg
           ref={fallbackRef}
           aria-hidden="true"
           viewBox="0 0 400 400"
+          preserveAspectRatio="xMidYMid slice"
           className="absolute inset-0 h-full w-full transition-opacity duration-500"
         >
           <defs>
@@ -179,33 +191,27 @@ export function LocalIntelligenceVisual({ dict }: { dict: DiagramDict }) {
           className="absolute inset-0 h-full w-full"
         />
 
-        <div className="absolute inset-x-0 bottom-0 z-10 grid grid-cols-2 gap-x-4 gap-y-3 px-1 pb-1 sm:contents">
-          {SOURCES.map((source, index) => {
-            const Icon = source.icon;
-            return (
-              <div
-                key={source.key}
-                className={`flex items-center gap-2 sm:absolute ${source.desktop}`}
+        {SOURCES.map((source, index) => {
+          const Icon = source.icon;
+          return (
+            <div
+              key={source.key}
+              className={`absolute z-10 flex items-center gap-1.5 sm:gap-2 ${source.position}`}
+            >
+              <span
+                ref={(node) => {
+                  sourceRefs.current[index] = node;
+                }}
+                className="flex size-5 items-center justify-center text-gold sm:size-8"
               >
-                <span
-                  ref={(node) => {
-                    sourceRefs.current[index] = node;
-                  }}
-                  className="flex size-7 items-center justify-center text-gold sm:size-8"
-                >
-                  <Icon aria-hidden="true" className="size-4" strokeWidth={1.5} />
-                </span>
-                <span className="font-mono text-[0.62rem] tracking-[0.14em] text-ink-soft uppercase sm:text-[0.68rem]">
-                  {dict[source.key]}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-
-        <p className="pointer-events-none absolute inset-x-0 bottom-[5.6rem] z-10 text-center font-display text-sm tracking-wide text-ink-soft sm:bottom-[4%]">
-          {dict.center}
-        </p>
+                <Icon aria-hidden="true" className="size-4" strokeWidth={1.5} />
+              </span>
+              <span className="font-mono text-xs tracking-[0.04em] text-ink-soft uppercase sm:text-[0.68rem] sm:tracking-[0.14em]">
+                {dict[source.key]}
+              </span>
+            </div>
+          );
+        })}
       </div>
       <figcaption className="sr-only">{dict.ariaLabel}</figcaption>
     </figure>

@@ -71,10 +71,14 @@ export interface Dictionary {
 
   nav: {
     ariaPrimary: string;
+    /** Product name: navigation group, breadcrumb, and footer link. */
     product: string;
+    /** First link inside the product group. */
+    productOverview: string;
     workflows: string;
     security: string;
     useCases: string;
+    localAi: string;
     services: string;
     pilot: string;
     homeAria: string;
@@ -118,7 +122,6 @@ export interface Dictionary {
 
     /** Homepage intelligence-core visual: local AI gathering business information. */
     heroDiagram: {
-      center: string;
       documents: string;
       emails: string;
       knowledge: string;
@@ -237,8 +240,6 @@ export interface Dictionary {
     heroLabel: string;
     heroTitle: string;
     heroLede: string;
-    scenariosTitle: string;
-    scenariosLede: string;
     /** Interactive switcher of the publicly presented use cases. */
     switcher: {
       tabsLabel: string;

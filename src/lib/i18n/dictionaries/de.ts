@@ -18,9 +18,11 @@ export const de = {
   nav: {
     ariaPrimary: "Hauptnavigation",
     product: "Mainsches Hub",
+    productOverview: "Produktübersicht",
     workflows: "Workflows",
     security: "Sicherheit",
-    useCases: "Use Cases",
+    useCases: "Anwendungsfälle",
+    localAi: "Lokale KI",
     services: "Angebot",
     pilot: "Pilotprogramm",
     homeAria: "Mainsches — Startseite",
@@ -99,7 +101,6 @@ export const de = {
     },
 
     heroDiagram: {
-      center: "Lokale KI",
       documents: "Unterlagen",
       emails: "E-Mails",
       knowledge: "Wissen",
@@ -491,13 +492,10 @@ export const de = {
   },
 
   useCasesPage: {
-    heroLabel: "Use Cases",
+    heroLabel: "Anwendungsfälle",
     heroTitle: "Wo Mainsches Hub im Alltag ansetzt.",
     heroLede:
-      "Mainsches Hub entsteht für Selbstständige und kleine Betriebe, zuerst im Handwerk und bei technischen Dienstleistungen. Die Beispiele zeigen wir mit fiktiven Daten.",
-    scenariosTitle: "Anwendungsfälle im Überblick",
-    scenariosLede:
-      "Entdecken Sie, wie Mainsches Hub wiederkehrende Aufgaben im Geschäftsalltag vereinfacht.",
+      "Drei Beispiele zeigen, wie Mainsches Hub Bestellungen vorbereitet, Unterlagen durchsucht und Geschäftsdaten abfragt. Die Demo verwendet fiktive Daten.",
     switcher: {
       tabsLabel: "Anwendungsfall wählen",
       cases: [

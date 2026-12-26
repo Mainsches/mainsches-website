@@ -39,6 +39,27 @@ test.describe("home page", () => {
       ).toHaveAttribute("href", `${servicesPath}#local-ai`);
     });
 
+    test(`${locale}: hero graphic keeps its description and four sources without a caption`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 360, height: 800 });
+      await page.goto(`/${locale}`);
+      const diagram = dict.home.heroDiagram;
+      const figure = page.getByRole("figure", { name: diagram.ariaLabel });
+      await expect(figure).toBeVisible();
+      for (const label of [
+        diagram.documents,
+        diagram.emails,
+        diagram.knowledge,
+        diagram.businessData,
+      ]) {
+        await expect(figure.getByText(label, { exact: true })).toBeVisible();
+      }
+      await expect(
+        figure.getByText(dict.nav.localAi, { exact: true }),
+      ).toHaveCount(0);
+    });
+
     test(`${locale}: Mainsches Hub follows right after local AI and holds the console`, async ({
       page,
     }) => {

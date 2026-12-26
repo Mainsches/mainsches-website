@@ -21,7 +21,10 @@ export const routeDefs = {
 
 export type RouteKey = keyof typeof routeDefs;
 
-/** Section anchor of the local-AI offer on the services page (both locales). */
+/**
+ * Local-AI anchor (both locales). Two distinct targets share it: the
+ * explanatory section on the home page and the offer on the services page.
+ */
 export const LOCAL_AI_ANCHOR = "local-ai";
 
 export function localePath(key: RouteKey, locale: Locale): string {

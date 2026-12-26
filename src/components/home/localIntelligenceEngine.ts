@@ -250,7 +250,7 @@ export class LocalIntelligenceEngine {
 
   private coreMetrics() {
     const cx = this.width * 0.5;
-    const cy = this.compact ? this.height * 0.38 : this.height * 0.48;
+    const cy = this.compact ? this.height * 0.44 : this.height * 0.48;
     const radius = this.compact
       ? this.width * 0.28
       : Math.min(this.width, this.height) * 0.31;

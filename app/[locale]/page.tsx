@@ -54,7 +54,7 @@ export default async function HomePage({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(212,175,55,0.07),transparent_55%)]"
         />
-        <div className="shell relative grid items-center gap-10 pt-16 pb-16 sm:gap-12 sm:pt-20 sm:pb-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-8 lg:pt-16 lg:pb-16 xl:gap-10">
+        <div className="shell relative grid items-center gap-6 pt-16 pb-16 sm:gap-12 sm:pt-20 sm:pb-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-8 lg:pt-16 lg:pb-16 xl:gap-10">
           <div className="max-w-3xl">
             <p className="section-label flex items-center gap-3">
               <span className="label-rule" aria-hidden="true" />
@@ -85,7 +85,10 @@ export default async function HomePage({
       </section>
 
       {/* 2 — What local AI makes possible */}
-      <section className="border-t border-line">
+      <section
+        id={LOCAL_AI_ANCHOR}
+        className="scroll-mt-6 border-t border-line"
+      >
         <div className="shell flex flex-col gap-12 py-20 sm:py-24">
           <Reveal>
             <SectionHeader

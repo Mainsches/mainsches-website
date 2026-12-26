@@ -18,9 +18,11 @@ export const en = {
   nav: {
     ariaPrimary: "Primary navigation",
     product: "Mainsches Hub",
+    productOverview: "Product overview",
     workflows: "Workflows",
     security: "Security",
     useCases: "Use cases",
+    localAi: "Local AI",
     services: "Services",
     pilot: "Pilot program",
     homeAria: "Mainsches — home",
@@ -99,7 +101,6 @@ export const en = {
     },
 
     heroDiagram: {
-      center: "Local AI",
       documents: "Documents",
       emails: "Emails",
       knowledge: "Knowledge",
@@ -492,12 +493,9 @@ export const en = {
 
   useCasesPage: {
     heroLabel: "Use cases",
-    heroTitle: "Where Mainsches Hub fits into everyday work.",
+    heroTitle: "How Mainsches Hub fits into everyday work.",
     heroLede:
-      "Mainsches Hub is being built for self-employed professionals and small businesses, starting with the trades and technical services. We show the examples with fictional data.",
-    scenariosTitle: "Use cases at a glance",
-    scenariosLede:
-      "Discover how Mainsches Hub simplifies recurring tasks in everyday business.",
+      "Explore three examples of how Mainsches Hub prepares draft orders, searches documents and answers questions about business data. The demo uses sample data.",
     switcher: {
       tabsLabel: "Choose a use case",
       cases: [

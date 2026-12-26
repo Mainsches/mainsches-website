@@ -83,9 +83,9 @@ export function UseCaseSwitcher({
         }`}
       >
         <div className="flex flex-wrap items-center gap-3">
-          <h3 className="font-display text-xl font-medium tracking-tight text-ink sm:text-2xl">
+          <h2 className="font-display text-xl font-medium tracking-tight text-ink sm:text-2xl">
             {current.title}
-          </h3>
+          </h2>
           {current.planned ? <Badge variant="outline">{plannedLabel}</Badge> : null}
         </div>
 

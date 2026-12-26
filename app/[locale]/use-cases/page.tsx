@@ -7,7 +7,6 @@ import { PageHero } from "@/components/layout/PageHero";
 import { JsonLd } from "@/components/JsonLd";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 import { getDictionary } from "@/lib/i18n";
 import { isLocale } from "@/lib/i18n/config";
 import { breadcrumbJsonLd, jsonLdDocument } from "@/lib/jsonld";
@@ -54,13 +53,6 @@ export default async function UseCasesPage({
 
       {/* Use-case switcher for the publicly presented Hub scenarios */}
       <section className="shell flex flex-col gap-10 py-16 sm:py-20">
-        <Reveal>
-          <SectionHeader
-            label={page.heroLabel}
-            title={page.scenariosTitle}
-            lede={page.scenariosLede}
-          />
-        </Reveal>
         <Reveal>
           <UseCaseSwitcher
             dict={page.switcher}

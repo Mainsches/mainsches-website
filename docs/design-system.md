@@ -101,6 +101,9 @@ labels use `.section-label` (0.72rem, letter-spacing 0.18em, gold).
 - Tab patterns (console scenarios, workflow steps, use cases) implement the
   WAI-ARIA tabs pattern with a roving tabindex (`lib/useRovingTabs.ts`):
   Arrow keys, Home/End, `aria-selected`, `aria-controls`.
+- The product group in the header is a click-operated disclosure (button with
+  `aria-expanded` plus plain links), not an ARIA menu. Header and mobile menu
+  share one link definition (`lib/navigation.ts`).
 - Mobile navigation is a native `<dialog>`: focus trap, `Esc`, and inert
   background come from the platform.
 - State is never color-only: selection combines fill + border + text color;

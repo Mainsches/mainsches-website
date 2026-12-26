@@ -120,7 +120,7 @@ test.describe("use-case switcher", () => {
       page.getByRole("tab", { name: /Quotes & QR invoices/i }),
     ).toHaveCount(0);
     await expect(page.getByText(en.common.inDevelopment)).toHaveCount(0);
-    await expect(page.getByText(en.useCasesPage.scenariosLede)).toBeVisible();
+    await expect(page.getByText(en.useCasesPage.heroLede)).toBeVisible();
 
     await page.goto("/de/use-cases");
     await expect(page.getByRole("tab")).toHaveCount(3);
@@ -128,8 +128,34 @@ test.describe("use-case switcher", () => {
       page.getByRole("tab", { name: /Offerten & QR-Rechnungen/i }),
     ).toHaveCount(0);
     await expect(page.getByText(de.common.inDevelopment)).toHaveCount(0);
-    await expect(page.getByText(de.useCasesPage.scenariosLede)).toBeVisible();
+    await expect(page.getByText(de.useCasesPage.heroLede)).toBeVisible();
   });
+
+  for (const [locale, dict] of [
+    ["de", de],
+    ["en", en],
+  ] as const) {
+    test(`${locale}: one introduction leads straight to the selection`, async ({
+      page,
+    }) => {
+      await page.goto(`/${locale}/use-cases`);
+      const main = page.locator("main");
+      await expect(main.locator("h1")).toHaveCount(1);
+      await expect(main.locator("h1")).toHaveText(dict.useCasesPage.heroTitle);
+      await expect(main.locator(".section-label")).toHaveCount(1);
+      await expect(
+        main.getByRole("tablist", {
+          name: dict.useCasesPage.switcher.tabsLabel,
+        }),
+      ).toBeVisible();
+      await expect(
+        main.getByRole("link", { name: dict.useCasesPage.cta }),
+      ).toHaveAttribute("href", `/${locale}/pilot-program`);
+      await expect(
+        main.getByRole("link", { name: dict.useCasesPage.productLink }),
+      ).toHaveAttribute("href", `/${locale}/product`);
+    });
+  }
 });
 
 test.describe("reduced motion", () => {
