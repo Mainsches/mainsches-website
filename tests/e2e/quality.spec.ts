@@ -12,6 +12,10 @@ test.describe("responsive layout", () => {
         "/en/pilot-program",
         "/de/angebot",
         "/en/services",
+        "/de/wissen",
+        "/en/insights",
+        "/de/wissen/was-ist-lokale-ki",
+        "/en/insights/what-is-local-ai",
       ]) {
         await page.goto(path);
         const overflow = await page.evaluate(() => {

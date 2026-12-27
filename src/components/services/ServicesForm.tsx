@@ -11,6 +11,7 @@ import {
   type ServiceInterest,
   type ServicesField,
 } from "@/lib/services/schema";
+import { FormPrivacyNotice } from "@/components/legal/FormPrivacyNotice";
 import { CONTACT_EMAIL } from "@/lib/site";
 
 type FormDict = Dictionary["servicesPage"]["form"];
@@ -52,6 +53,8 @@ export function ServicesForm({
   const interestLabels: Record<ServiceInterest, string> = {
     potentialAnalysis: dict.interestPotentialAnalysis,
     toolConsulting: dict.interestToolConsulting,
+    localAiIntegration: dict.interestLocalAiIntegration,
+    customAiDevelopment: dict.interestCustomAiDevelopment,
     starterCourses: dict.interestStarterCourses,
     automation: dict.interestAutomation,
     aiWebsites: dict.interestAiWebsites,
@@ -290,6 +293,13 @@ export function ServicesForm({
           autoComplete="off"
         />
       </div>
+
+      <FormPrivacyNotice
+        locale={locale}
+        pre={dict.privacyNoticePre}
+        linkLabel={dict.privacyNoticeLinkLabel}
+        post={dict.privacyNoticePost}
+      />
 
       <div>
         <button

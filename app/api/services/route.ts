@@ -120,7 +120,6 @@ export async function POST(request: Request) {
       ["Phone", data.phone || "—"],
       ["Service", interestLabel],
       ["Language", localeLabel],
-      ["IP", ip],
     ]
       .map(
         ([label, value]) =>
@@ -144,7 +143,6 @@ export async function POST(request: Request) {
         `Phone: ${data.phone || "—"}`,
         `Service: ${interestLabel}`,
         `Language: ${localeLabel}`,
-        `IP: ${ip}`,
         "",
         "Message:",
         data.message,

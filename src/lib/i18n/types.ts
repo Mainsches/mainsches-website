@@ -1,3 +1,4 @@
+import type { Callout, KnowledgeCategory } from "@/lib/knowledge/config";
 import type { Locale } from "./config";
 
 /** Metadata for one page in one language. */
@@ -6,17 +7,19 @@ export interface PageMeta {
   description: string;
 }
 
+export interface ConsoleStep {
+  label: string;
+  text: string;
+}
+
 export interface ConsoleScenario {
   id: string;
   /** Chip label the user clicks. */
   chip: string;
-  /** The goal as it appears typed into the console. */
-  goal: string;
-  context: string;
-  workflow: string;
-  routing: "local" | "cloud" | "hybrid";
-  routingNote: string;
-  result: string;
+  /** Exactly five steps; the first is the task, the last the result. */
+  steps: ConsoleStep[];
+  /** What the owner decides once the sequence has finished. */
+  decision: string;
 }
 
 export interface FlowStep {
@@ -62,19 +65,22 @@ export interface Dictionary {
     menuOpen: string;
     menuClose: string;
     conceptDemo: string;
-    planned: string;
     inDevelopment: string;
-    productDirection: string;
     breadcrumbHome: string;
     externalLinkHint: string;
   };
 
   nav: {
     ariaPrimary: string;
+    /** Product name: navigation group, breadcrumb, and footer link. */
     product: string;
+    /** First link inside the product group. */
+    productOverview: string;
     workflows: string;
     security: string;
     useCases: string;
+    localAi: string;
+    knowledge: string;
     services: string;
     pilot: string;
     homeAria: string;
@@ -100,6 +106,8 @@ export interface Dictionary {
     workflows: PageMeta;
     security: PageMeta;
     useCases: PageMeta;
+    localAi: PageMeta;
+    knowledge: PageMeta;
     services: PageMeta;
     pilot: PageMeta;
     legal: PageMeta;
@@ -111,118 +119,55 @@ export interface Dictionary {
       eyebrow: string;
       titlePre: string;
       titleGold: string;
-      titlePost: string;
       lede: string;
       ctaPrimary: string;
       ctaSecondary: string;
     };
 
-    whatIsOs: {
+    /** Homepage intelligence-core visual: local AI gathering business information. */
+    heroDiagram: {
+      documents: string;
+      emails: string;
+      knowledge: string;
+      businessData: string;
+      ariaLabel: string;
+    };
+
+    localAi: {
       label: string;
       title: string;
-      definition: string;
-      points: { title: string; body: string }[];
-      diagram: {
-        hub: string;
-        localAi: string;
-        cloudAi: string;
-        files: string;
-        workflows: string;
-        actions: string;
-        connectors: string;
-        connectorsPlanned: string;
-        ariaLabel: string;
-      };
+      lede: string;
+      examples: { area: string; question: string; body: string }[];
+      /** Contextual link to the dedicated local-AI page. */
+      pageLink: string;
+    };
+
+    hub: {
+      label: string;
+      title: string;
+      tagline: string;
+      lede: string;
+      statusNote: string;
+      visionNote: string;
+      productLink: string;
+      pilotLink: string;
     };
 
     console: {
-      label: string;
-      title: string;
-      lede: string;
       windowTitle: string;
       scenarioGroupLabel: string;
-      stepLabels: {
-        goal: string;
-        context: string;
-        workflow: string;
-        model: string;
-        result: string;
-      };
-      routingLocal: string;
-      routingCloud: string;
-      routingHybrid: string;
+      decisionLabel: string;
       statusRunning: string;
-      statusDone: string;
       replay: string;
       scenarios: ConsoleScenario[];
-      reducedMotionNote: string;
     };
 
-    localCloud: {
+    consulting: {
       label: string;
       title: string;
       lede: string;
-      localTitle: string;
-      localPoints: string[];
-      cloudTitle: string;
-      cloudPoints: string[];
-      note: string;
-    };
-
-    adaptive: {
-      label: string;
-      title: string;
-      lede: string;
-      points: { title: string; body: string }[];
-      moreLink: string;
-    };
-
-    flow: {
-      label: string;
-      title: string;
-      lede: string;
-      stepListLabel: string;
-      whatLabel: string;
-      whyLabel: string;
-      benefitLabel: string;
-      steps: FlowStep[];
-    };
-
-    useCases: {
-      label: string;
-      title: string;
-      lede: string;
-      tabsLabel: string;
-      cases: UseCaseItem[];
-      moreLink: string;
-    };
-
-    security: {
-      label: string;
-      title: string;
-      lede: string;
-      items: { title: string; body: string }[];
-      disclaimer: string;
-      moreLink: string;
-    };
-
-    status: {
-      label: string;
-      title: string;
-      lede: string;
-      nowTitle: string;
-      nowItems: string[];
-      plannedTitle: string;
-      plannedItems: string[];
-      visionNote: string;
-    };
-
-    pilotCta: {
-      label: string;
-      title: string;
-      lede: string;
-      bullets: string[];
       cta: string;
+      allServicesLink: string;
     };
 
     otherProducts: {
@@ -265,12 +210,20 @@ export interface Dictionary {
     heroLabel: string;
     heroTitle: string;
     heroLede: string;
-    lifecycleTitle: string;
-    lifecycle: { step: string; title: string; body: string }[];
+    /** Interactive six-step walk-through of one order. */
+    flow: {
+      label: string;
+      title: string;
+      lede: string;
+      stepListLabel: string;
+      whatLabel: string;
+      whyLabel: string;
+      benefitLabel: string;
+      steps: FlowStep[];
+    };
     examplesTitle: string;
     examplesLede: string;
     examples: { title: string; body: string; steps: string[] }[];
-    exampleNote: string;
     cta: string;
     useCasesLink: string;
   };
@@ -284,7 +237,6 @@ export interface Dictionary {
     dataTitle: string;
     dataLede: string;
     dataPoints: { title: string; body: string }[];
-    disclaimer: string;
     faqTitle: string;
     faq: FaqItem[];
     cta: string;
@@ -294,11 +246,12 @@ export interface Dictionary {
     heroLabel: string;
     heroTitle: string;
     heroLede: string;
-    scenariosTitle: string;
+    /** Interactive switcher of the publicly presented use cases. */
+    switcher: {
+      tabsLabel: string;
+      cases: UseCaseItem[];
+    };
     productLink: string;
-    plannedTitle: string;
-    plannedLede: string;
-    plannedItems: { title: string; body: string }[];
     cta: string;
   };
 
@@ -315,7 +268,11 @@ export interface Dictionary {
       purpose: string;
       points: string[];
       cta: string;
+      /** Highlighted card; also the target of the home-page deep link. */
+      featured?: boolean;
     }[];
+    faqTitle: string;
+    faq: FaqItem[];
     formTitle: string;
     formLede: string;
     dialogClose: string;
@@ -328,6 +285,8 @@ export interface Dictionary {
       interest: string;
       interestPotentialAnalysis: string;
       interestToolConsulting: string;
+      interestLocalAiIntegration: string;
+      interestCustomAiDevelopment: string;
       interestStarterCourses: string;
       interestAutomation: string;
       interestAiWebsites: string;
@@ -348,6 +307,9 @@ export interface Dictionary {
       notConfiguredBody: string;
       serverError: string;
       fallbackLabel: string;
+      privacyNoticePre: string;
+      privacyNoticeLinkLabel: string;
+      privacyNoticePost: string;
     };
     pilotPanelTitle: string;
     pilotPanelLede: string;
@@ -373,6 +335,8 @@ export interface Dictionary {
       interestPartner: string;
       interestInvestor: string;
       message: string;
+      /** Visible note above the message field, linked via aria-describedby. */
+      messageNote: string;
       consentPre: string;
       consentLinkLabel: string;
       consentPost: string;
@@ -394,6 +358,9 @@ export interface Dictionary {
       notConfiguredBody: string;
       serverError: string;
       fallbackLabel: string;
+      privacyNoticePre: string;
+      privacyNoticeLinkLabel: string;
+      privacyNoticePost: string;
     };
     faqTitle: string;
     faq: FaqItem[];
@@ -411,6 +378,59 @@ export interface Dictionary {
     heroTitle: string;
     heroLede: string;
     cards: LegalCard[];
+  };
+
+  knowledge: {
+    label: string;
+    titleLines: [string, string];
+    lede: string;
+    categories: Record<KnowledgeCategory, string>;
+    /** Contains {minutes}. */
+    readingTime: string;
+    featured: string;
+    latest: string;
+    readArticle: string;
+    searchLabel: string;
+    searchPlaceholder: string;
+    filterLabel: string;
+    filterAll: string;
+    resultOne: string;
+    /** Contains {count}. */
+    resultMany: string;
+    noResults: string;
+    reset: string;
+    empty: string;
+    article: {
+      by: string;
+      published: string;
+      updated: string;
+      keyFindings: string;
+      contents: string;
+      environment: string;
+      testedOn: string;
+      callouts: Record<Callout, string>;
+      chartItem: string;
+      higherIsBetter: string;
+      lowerIsBetter: string;
+      source: string;
+      sources: string;
+      accessed: string;
+      notes: string;
+      note: string;
+      backToText: string;
+      related: string;
+      services: string;
+      localAiLink: string;
+      assessmentLink: string;
+      share: string;
+      copyLink: string;
+      copied: string;
+      copyFailed: string;
+      shareNative: string;
+      shareLinkedIn: string;
+      discussLinkedIn: string;
+      tableScrollHint: string;
+    };
   };
 
   notFound: {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Check, Cloud, Cpu, RotateCcw, Shuffle } from "lucide-react";
+import { Check, RotateCcw } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n/types";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import { useRovingTabs } from "@/lib/useRovingTabs";
@@ -9,19 +9,12 @@ import { Badge } from "@/components/ui/Badge";
 
 type ConsoleDict = Dictionary["home"]["console"];
 
-const STEP_ORDER = ["goal", "context", "workflow", "model", "result"] as const;
 const STEP_DELAY_MS = 650;
 
-const routingIcon = {
-  local: Cpu,
-  cloud: Cloud,
-  hybrid: Shuffle,
-} as const;
-
 /**
- * Interactive concept demo of the Hub console. The user picks a scenario;
- * the five pipeline steps then appear in a controlled sequence. With reduced
- * motion enabled, all steps render immediately.
+ * Interactive demo of the Hub console. The user picks a scenario; its steps
+ * then appear in a controlled sequence, followed by the decision that stays
+ * with the owner. With reduced motion enabled, everything renders at once.
  */
 export function HubConsole({
   dict,
@@ -40,9 +33,10 @@ export function HubConsole({
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const scenario = dict.scenarios[scenarioIndex] ?? dict.scenarios[0];
+  const stepCount = scenario?.steps.length ?? 0;
 
   // Derived at render: reduced-motion users always see the full sequence.
-  const shownSteps = reduceMotion ? STEP_ORDER.length : visibleSteps;
+  const shownSteps = reduceMotion ? stepCount : visibleSteps;
 
   const clearTimer = useCallback(() => {
     if (timerRef.current) {
@@ -58,14 +52,14 @@ export function HubConsole({
 
   // Advance the sequence one step at a time while it is running.
   useEffect(() => {
-    if (reduceMotion || visibleSteps >= STEP_ORDER.length) return;
+    if (reduceMotion || visibleSteps >= stepCount) return;
 
     timerRef.current = setTimeout(() => {
-      setVisibleSteps((current) => Math.min(current + 1, STEP_ORDER.length));
+      setVisibleSteps((current) => Math.min(current + 1, stepCount));
     }, STEP_DELAY_MS);
 
     return clearTimer;
-  }, [visibleSteps, run, reduceMotion, clearTimer]);
+  }, [visibleSteps, run, reduceMotion, stepCount, clearTimer]);
 
   const selectScenario = useCallback(
     (index: number) => {
@@ -82,27 +76,7 @@ export function HubConsole({
 
   if (!scenario) return null;
 
-  const done = shownSteps >= STEP_ORDER.length;
-  const RoutingIcon = routingIcon[scenario.routing];
-  const routingLabel =
-    scenario.routing === "local"
-      ? dict.routingLocal
-      : scenario.routing === "cloud"
-        ? dict.routingCloud
-        : dict.routingHybrid;
-
-  const stepContent: Record<(typeof STEP_ORDER)[number], React.ReactNode> = {
-    goal: <span className="text-ink">{scenario.goal}</span>,
-    context: <span>{scenario.context}</span>,
-    workflow: <span>{scenario.workflow}</span>,
-    model: (
-      <span className="flex flex-wrap items-center gap-2">
-        <RoutingIcon aria-hidden="true" className="size-3.5 text-gold" />
-        {routingLabel}
-      </span>
-    ),
-    result: <span className="text-ink">{scenario.result}</span>,
-  };
+  const done = shownSteps >= stepCount;
 
   return (
     <div className="overflow-hidden rounded-panel border border-line bg-raised shadow-panel">
@@ -168,15 +142,15 @@ export function HubConsole({
           className="flex min-h-[320px] flex-col p-5"
         >
           <ol aria-live="polite" className="flex flex-1 flex-col gap-3">
-            {STEP_ORDER.map((stepKey, index) => {
+            {scenario.steps.map((step, index) => {
               const visible = index < shownSteps;
-              const isLast = index === shownSteps - 1;
-              const running = isLast && !done;
+              const running = index === shownSteps - 1 && !done;
+              const emphasized = index === 0 || index === stepCount - 1;
 
               if (!visible) {
                 return (
                   <li
-                    key={stepKey}
+                    key={step.label}
                     aria-hidden="true"
                     className="h-[52px] rounded-card border border-dashed border-line-soft"
                   />
@@ -185,14 +159,18 @@ export function HubConsole({
 
               return (
                 <li
-                  key={`${scenario.id}-${stepKey}`}
+                  key={`${scenario.id}-${step.label}`}
                   className="flex min-h-[52px] items-center gap-4 rounded-card border border-line bg-surface px-4 py-3 motion-safe:animate-console-in"
                 >
-                  <span className="w-20 shrink-0 font-mono text-[0.68rem] tracking-wider text-gold uppercase">
-                    {dict.stepLabels[stepKey]}
+                  <span className="w-24 shrink-0 font-mono text-[0.68rem] tracking-wider text-gold uppercase">
+                    {step.label}
                   </span>
-                  <span className="flex-1 text-sm leading-snug text-ink-soft">
-                    {stepContent[stepKey]}
+                  <span
+                    className={`flex-1 text-sm leading-snug ${
+                      emphasized ? "text-ink" : "text-ink-soft"
+                    }`}
+                  >
+                    {step.text}
                   </span>
                   <span className="shrink-0" aria-hidden="true">
                     {running ? (
@@ -201,18 +179,25 @@ export function HubConsole({
                       <Check className="size-4 text-gold" />
                     )}
                   </span>
-                  <span className="sr-only">
-                    {running ? dict.statusRunning : dict.statusDone}
-                  </span>
+                  {running ? (
+                    <span className="sr-only">{dict.statusRunning}</span>
+                  ) : null}
                 </li>
               );
             })}
           </ol>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-            <p className="max-w-md text-xs leading-relaxed text-ink-faint">
-              {scenario.routingNote}
-            </p>
+          <div className="mt-4 flex flex-wrap items-end justify-between gap-4 border-t border-line pt-4">
+            <div aria-live="polite" className="min-h-10 max-w-md">
+              {done ? (
+                <p className="text-sm leading-relaxed text-ink-soft motion-safe:animate-console-in">
+                  <span className="mr-2 font-mono text-[0.68rem] tracking-wider text-gold uppercase">
+                    {dict.decisionLabel}
+                  </span>
+                  {scenario.decision}
+                </p>
+              ) : null}
+            </div>
             <button
               type="button"
               onClick={() => play(1)}

@@ -11,6 +11,7 @@ import {
   pilotRequestSchema,
   type PilotField,
 } from "@/lib/pilot/schema";
+import { FormPrivacyNotice } from "@/components/legal/FormPrivacyNotice";
 import { localePath } from "@/lib/routes";
 import { CONTACT_EMAIL } from "@/lib/site";
 
@@ -278,6 +279,8 @@ export function PilotForm({
         label={dict.message}
         error={fieldError("message") ? errorMessages.message : undefined}
         errorId={`${formId}-message-error`}
+        note={dict.messageNote}
+        noteId={`${formId}-message-note`}
       >
         <textarea
           id={`${formId}-message`}
@@ -285,7 +288,7 @@ export function PilotForm({
           rows={5}
           required
           aria-invalid={fieldError("message") || undefined}
-          aria-describedby={describedBy("message")}
+          aria-describedby={describedBy("message", `${formId}-message-note`)}
           className={`${inputClasses} min-h-32 resize-y`}
         />
       </Field>
@@ -335,6 +338,13 @@ export function PilotForm({
           autoComplete="off"
         />
       </div>
+
+      <FormPrivacyNotice
+        locale={locale}
+        pre={dict.privacyNoticePre}
+        linkLabel={dict.privacyNoticeLinkLabel}
+        post={dict.privacyNoticePost}
+      />
 
       <div>
         <button
@@ -398,6 +408,8 @@ function Field({
   errorId,
   hint,
   hintId,
+  note,
+  noteId,
   children,
 }: {
   id: string;
@@ -406,6 +418,9 @@ function Field({
   errorId: string;
   hint?: string;
   hintId?: string;
+  /** Shown between label and control, unlike `hint` which follows it. */
+  note?: string;
+  noteId?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -413,6 +428,11 @@ function Field({
       <label htmlFor={id} className="text-sm font-medium text-ink">
         {label}
       </label>
+      {note ? (
+        <p id={noteId} className="text-xs leading-relaxed text-ink-soft">
+          {note}
+        </p>
+      ) : null}
       {children}
       {hint ? (
         <p id={hintId} className="text-xs text-ink-faint">

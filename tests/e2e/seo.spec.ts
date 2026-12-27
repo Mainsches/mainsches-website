@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { articlePaths, getArticles } from "../../src/lib/knowledge";
 import { de } from "../../src/lib/i18n/dictionaries/de";
 import { en } from "../../src/lib/i18n/dictionaries/en";
 
@@ -125,6 +126,23 @@ test.describe("structured data", () => {
     await page.goto("/en/product");
     const types = await jsonLdTypes(page);
     expect(types).toContain("BreadcrumbList");
+    expect(types).toContain("SoftwareApplication");
+  });
+
+  test("privacy and services pages omit sitewide SoftwareApplication markup", async ({
+    page,
+  }) => {
+    for (const path of [
+      "/en/privacy",
+      "/de/datenschutz",
+      "/de/impressum",
+      "/en/services",
+      "/en/local-ai",
+    ]) {
+      await page.goto(path);
+      const types = await jsonLdTypes(page);
+      expect(types, path).not.toContain("SoftwareApplication");
+    }
   });
 
   test("services pages expose BreadcrumbList without FAQ or Offer schema", async ({
@@ -155,7 +173,7 @@ test.describe("structured data", () => {
   test("FAQPage JSON-LD only contains questions that are visible on the page", async ({
     page,
   }) => {
-    for (const path of ["/en", "/de", "/en/product", "/de/security"]) {
+    for (const path of ["/en", "/de", "/en/product", "/de/security", "/de/lokale-ki", "/en/local-ai"]) {
       await page.goto(path);
       const nodes = await jsonLdNodes(page);
       const faqPages = nodes.filter((node) => node["@type"] === "FAQPage");
@@ -187,15 +205,15 @@ test.describe("structured data", () => {
 });
 
 test.describe("contextual internal links", () => {
-  test("home links to the workflows page from the adaptive section", async ({
+  test("home links to the product page from the Hub section", async ({
     page,
   }) => {
     await page.goto("/en");
     await expect(
       page
-        .locator("main")
-        .getByRole("link", { name: en.home.adaptive.moreLink }),
-    ).toHaveAttribute("href", "/en/workflows");
+        .locator("#mainsches-hub")
+        .getByRole("link", { name: en.home.hub.productLink }),
+    ).toHaveAttribute("href", "/en/product");
   });
 
   test("product page deep-links to workflows and security", async ({
@@ -231,7 +249,7 @@ test.describe("contextual internal links", () => {
 });
 
 test.describe("sitemap and robots", () => {
-  test("sitemap lists all 18 localized URLs", async ({ request }) => {
+  test("sitemap lists all localized pages and published articles", async ({ request }) => {
     const response = await request.get("/sitemap.xml");
     expect(response.status()).toBe(200);
     const xml = await response.text();
@@ -247,6 +265,11 @@ test.describe("sitemap and robots", () => {
       "/en/security",
       "/de/use-cases",
       "/en/use-cases",
+      "/de/lokale-ki",
+      "/en/local-ai",
+      "/de/wissen",
+      "/en/insights",
+      ...getArticles().flatMap((article) => Object.values(articlePaths(article))),
       "/de/angebot",
       "/en/services",
       "/de/pilot-program",
@@ -259,7 +282,7 @@ test.describe("sitemap and robots", () => {
     for (const path of expected) {
       expect(xml).toContain(`<loc>${SITE}${path}</loc>`);
     }
-    expect(xml.match(/<loc>/g)).toHaveLength(18);
+    expect(xml.match(/<loc>/g)).toHaveLength(expected.length);
 
     // hreflang annotations match the on-page metadata, including x-default.
     expect(xml).toContain(`hreflang="x-default"`);

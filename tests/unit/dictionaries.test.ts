@@ -47,44 +47,96 @@ describe("i18n dictionaries", () => {
     expect(de.home.console.scenarios).toHaveLength(
       en.home.console.scenarios.length,
     );
-    expect(de.home.flow.steps).toHaveLength(en.home.flow.steps.length);
-    expect(de.home.useCases.cases).toHaveLength(en.home.useCases.cases.length);
+    expect(de.workflowsPage.flow.steps).toHaveLength(
+      en.workflowsPage.flow.steps.length,
+    );
+    expect(de.useCasesPage.switcher.cases).toHaveLength(
+      en.useCasesPage.switcher.cases.length,
+    );
     expect(de.home.faq.items).toHaveLength(en.home.faq.items.length);
 
-    // Scenario ids and routing must match so screenshots/tests stay stable.
+    // Scenario ids and step counts must match so screenshots/tests stay stable.
     expect(de.home.console.scenarios.map((s) => s.id)).toEqual(
       en.home.console.scenarios.map((s) => s.id),
     );
-    expect(de.home.console.scenarios.map((s) => s.routing)).toEqual(
-      en.home.console.scenarios.map((s) => s.routing),
+    expect(de.home.console.scenarios.map((s) => s.steps.length)).toEqual(
+      en.home.console.scenarios.map((s) => s.steps.length),
     );
-    expect(de.home.flow.steps.map((s) => s.id)).toEqual(
-      en.home.flow.steps.map((s) => s.id),
+    expect(de.workflowsPage.flow.steps.map((s) => s.id)).toEqual(
+      en.workflowsPage.flow.steps.map((s) => s.id),
     );
-    expect(de.home.useCases.cases.map((c) => c.id)).toEqual(
-      en.home.useCases.cases.map((c) => c.id),
+    expect(de.useCasesPage.switcher.cases.map((c) => c.id)).toEqual(
+      en.useCasesPage.switcher.cases.map((c) => c.id),
     );
     expect(de.servicesPage.offers.map((o) => o.id)).toEqual(
       en.servicesPage.offers.map((o) => o.id),
     );
-    expect(de.home.useCases.cases.map((c) => Boolean(c.planned))).toEqual(
-      en.home.useCases.cases.map((c) => Boolean(c.planned)),
+    expect(
+      de.useCasesPage.switcher.cases.map((c) =>
+        Boolean("planned" in c && c.planned),
+      ),
+    ).toEqual(
+      en.useCasesPage.switcher.cases.map((c) =>
+        Boolean("planned" in c && c.planned),
+      ),
     );
   });
 
-  it("mark planned connectors as planned in the use-case switcher", () => {
+  it("keeps the public use-case switcher to the three presented cases", () => {
     for (const dict of [de, en]) {
-      const planned = dict.home.useCases.cases.filter((c) => c.planned);
-      expect(planned.length, dict.locale).toBeGreaterThanOrEqual(1);
-      for (const item of planned) {
-        expect(item.plannedNote, `${dict.locale}:${item.id}`).toBeTruthy();
+      expect(
+        dict.useCasesPage.switcher.cases.map((item) => item.id),
+        dict.locale,
+      ).toEqual(["orders", "documents", "business-data"]);
+      expect(
+        dict.useCasesPage.switcher.cases.every(
+          (item) => !("planned" in item && item.planned),
+        ),
+        dict.locale,
+      ).toBe(true);
+    }
+  });
+
+  it("features the local-AI offer first under its stable interest id", () => {
+    for (const dict of [de, en]) {
+      const featured = dict.servicesPage.offers.filter((o) => o.featured);
+      expect(featured.map((o) => o.id), dict.locale).toEqual(["toolConsulting"]);
+      expect(dict.servicesPage.offers[0]?.id, dict.locale).toBe("toolConsulting");
+    }
+  });
+
+  it("gives every console scenario five steps and a decision", () => {
+    for (const dict of [de, en]) {
+      for (const scenario of dict.home.console.scenarios) {
+        const where = `${dict.locale}:${scenario.id}`;
+        expect(scenario.steps, where).toHaveLength(5);
+        expect(scenario.decision.trim(), where).not.toHaveLength(0);
       }
     }
   });
 
+  it("never names the automation vendor in public copy", () => {
+    for (const dict of [de, en]) {
+      for (const [path, text] of collectStrings(dict)) {
+        expect(text, `${dict.locale}:${path}`).not.toMatch(/n8n/i);
+      }
+    }
+  });
+
+  it("keeps the verbatim hero in both languages", () => {
+    expect(`${de.home.hero.titlePre} ${de.home.hero.titleGold}`).toBe(
+      "Die Zukunft der KI ist lokal.",
+    );
+    expect(`${en.home.hero.titlePre} ${en.home.hero.titleGold}`).toBe(
+      "The future of AI is local.",
+    );
+    expect(de.home.hero.eyebrow).toBe("Mainsches · Unsere Vision");
+    expect(en.home.hero.eyebrow).toBe("Mainsches · Our vision");
+  });
+
   it("has the six-step workflow pipeline", () => {
-    expect(en.home.flow.steps).toHaveLength(6);
-    expect(en.home.flow.steps.map((s) => s.id)).toEqual([
+    expect(en.workflowsPage.flow.steps).toHaveLength(6);
+    expect(en.workflowsPage.flow.steps.map((s) => s.id)).toEqual([
       "input",
       "intent",
       "scope",

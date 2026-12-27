@@ -11,7 +11,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: [["list"]],
   use: {
-    baseURL: "http://localhost:3100",
+    baseURL: "http://localhost:3101",
     trace: "retain-on-failure",
   },
   projects: [
@@ -21,9 +21,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "npm run start -- -p 3100",
-    url: "http://localhost:3100/en",
-    reuseExistingServer: !process.env.CI,
+    command: "npm run start -- -p 3101",
+    url: "http://localhost:3101/en",
+    reuseExistingServer: false,
     timeout: 90_000,
   },
 });

@@ -8,6 +8,8 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const SERVICE_INTERESTS = [
   "potentialAnalysis",
   "toolConsulting",
+  "localAiIntegration",
+  "customAiDevelopment",
   "starterCourses",
   "automation",
   "aiWebsites",
@@ -61,15 +63,19 @@ export function serviceInterestMailLabel(
 ): string {
   const de: Record<ServiceInterest, string> = {
     potentialAnalysis: "KI-Potenzialanalyse",
-    toolConsulting: "KI- & Tool-Beratung",
-    starterCourses: "KI-Einsteigerkurs für Unternehmen",
+    toolConsulting: "Lokale KI & Tool-Beratung",
+    localAiIntegration: "Lokale KI – Einrichtung & Integration",
+    customAiDevelopment: "Individuelle KI-Softwareentwicklung",
+    starterCourses: "KI-Einsteigerkurse für Unternehmen",
     automation: "Automatisierung wiederkehrender Aufgaben",
     aiWebsites: "KI-gestützte Webseite",
     unsure: "Noch unsicher / Beratung gewünscht",
   };
   const en: Record<ServiceInterest, string> = {
     potentialAnalysis: "AI potential analysis",
-    toolConsulting: "AI & tool consulting",
+    toolConsulting: "Local AI & tool consulting",
+    localAiIntegration: "Local AI setup & integration",
+    customAiDevelopment: "Custom AI software development",
     starterCourses: "AI starter courses for teams",
     automation: "Automating recurring tasks",
     aiWebsites: "AI-supported website",

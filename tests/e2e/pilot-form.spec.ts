@@ -58,6 +58,36 @@ test.describe("pilot form validation", () => {
     await expect(mailto).toBeVisible();
   });
 
+  for (const [locale, dict] of [
+    ["de", de],
+    ["en", en],
+  ] as const) {
+    test(`${locale}: no-customer-data note is visible and linked to the message field`, async ({
+      page,
+    }) => {
+      await page.goto(`/${locale}/pilot-program`);
+      const note = page.getByText(dict.pilotPage.form.messageNote);
+      await expect(note).toBeVisible();
+      const noteId = await note.getAttribute("id");
+      await expect(
+        page.getByLabel(new RegExp(dict.pilotPage.form.message)),
+      ).toHaveAttribute("aria-describedby", new RegExp(noteId!));
+    });
+
+    test(`${locale}: scope and availability are stated right at the form`, async ({
+      page,
+    }) => {
+      await page.goto(`/${locale}/pilot-program`);
+      const formSection = page
+        .locator("section")
+        .filter({ has: page.locator("form") });
+      await expect(
+        formSection.getByText(dict.pilotPage.formLede),
+      ).toBeVisible();
+      await expect(page.locator("h1")).toHaveText(dict.pilotPage.heroTitle);
+    });
+  }
+
   test("German form is fully localized", async ({ page }) => {
     await page.goto("/de/pilot-program");
     await expect(

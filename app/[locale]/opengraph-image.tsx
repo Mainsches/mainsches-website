@@ -3,7 +3,8 @@ import { isLocale } from "@/lib/i18n/config";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Mainsches Hub — AI Operating System";
+export const alt =
+  "Mainsches — the future of AI is local: local AI consulting and Mainsches Hub";
 
 export default async function OpenGraphImage({
   params,
@@ -13,10 +14,11 @@ export default async function OpenGraphImage({
   const { locale: raw } = await params;
   const locale = isLocale(raw) ? raw : "en";
 
+  const eyebrow = locale === "de" ? "Unsere Vision" : "Our vision";
   const subtitle =
     locale === "de"
-      ? "Lokale und Cloud-KI, Dateien und adaptive Workflows — in einem kontrollierten Hub."
-      : "Local and cloud AI, files, and adaptive workflows — in one controlled hub.";
+      ? "Die Zukunft der KI ist lokal. Beratung zu lokaler KI und Mainsches Hub, unser eigenes System für kleine Betriebe."
+      : "The future of AI is local. Local AI consulting and Mainsches Hub, our own system for small businesses.";
 
   return new ImageResponse(
     (
@@ -54,12 +56,12 @@ export default async function OpenGraphImage({
               borderRadius: 9999,
             }}
           />
-          AI Operating System
+          {eyebrow}
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <div style={{ fontSize: 96, fontWeight: 700, letterSpacing: -3 }}>
-            Mainsches Hub
+            Mainsches
           </div>
           <div
             style={{

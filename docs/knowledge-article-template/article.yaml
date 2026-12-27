@@ -1,0 +1,49 @@
+# Template. Copy this folder to content/knowledge/<id>/ and adjust every value.
+# Field reference: docs/knowledge-publishing.md
+
+# Same as the folder name; never changes after publication.
+id: knowledge-article-template
+
+# draft: invisible everywhere. published: public after the next deployment.
+status: draft
+
+# benchmarks | local-ai | engineering | practice
+category: local-ai
+
+# explainer | insight | benchmark | evaluation | experiment
+type: explainer
+
+# One text for both languages, or de and en.
+tags:
+  - Hardware
+  - de: Grundlagen
+    en: Fundamentals
+
+publishedAt: 2026-01-01
+# updatedAt: 2026-02-01   # only after a change to the content
+# featured: true          # large position on the overview page
+
+# cover: assets/cover.png   # also needs coverAlt in de.md and en.md
+# related: [what-is-local-ai]
+services: [localAi, assessment]
+# product: mainsches-hub
+# linkedinUrl: https://www.linkedin.com/posts/...
+
+# Only list pages you have opened and checked yourself.
+sources:
+  - id: example
+    publisher: Example
+    title:
+      de: Titel der Quelle
+      en: Title of the source
+    url: https://example.com/
+    accessed: 2026-01-01
+
+# Only for articles with our own measurements.
+# benchmark:
+#   testedOn: 2026-01-01
+#   environment:
+#     - label: Hardware
+#       value: CPU, GPU, RAM
+#     - label: Software
+#       value: Name and version

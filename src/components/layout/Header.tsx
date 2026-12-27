@@ -1,22 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Dictionary } from "@/lib/i18n/types";
-import { localePath } from "@/lib/routes";
+import { primaryNavigation } from "@/lib/navigation";
+import { localePath, type ArticleSlugPair } from "@/lib/routes";
+import { DesktopNav } from "./DesktopNav";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { MobileNav } from "./MobileNav";
-import { NavLinks, type NavItem } from "./NavLinks";
 
-export function Header({ dict }: { dict: Dictionary }) {
+export function Header({
+  dict,
+  articles,
+}: {
+  dict: Dictionary;
+  /** Slug pairs of published articles, needed by the language switcher. */
+  articles: ArticleSlugPair[];
+}) {
   const locale = dict.locale;
 
-  const items: NavItem[] = [
-    { href: localePath("product", locale), label: dict.nav.product },
-    { href: localePath("workflows", locale), label: dict.nav.workflows },
-    { href: localePath("security", locale), label: dict.nav.security },
-    { href: localePath("useCases", locale), label: dict.nav.useCases },
-    { href: localePath("services", locale), label: dict.nav.services },
-    { href: localePath("pilot", locale), label: dict.nav.pilot },
-  ];
+  const entries = primaryNavigation(dict);
 
   return (
     <header className="sticky top-0 z-40 border-b border-line-soft bg-bg/85 backdrop-blur-md">
@@ -35,7 +36,7 @@ export function Header({ dict }: { dict: Dictionary }) {
             priority
           />
           <span className="font-display text-lg font-medium tracking-tight">
-            Mainsches <span className="text-gold">Hub</span>
+            {dict.common.brand}
           </span>
         </Link>
 
@@ -43,20 +44,21 @@ export function Header({ dict }: { dict: Dictionary }) {
           aria-label={dict.nav.ariaPrimary}
           className="hidden lg:block"
         >
-          <NavLinks
-            items={items}
-            className="flex items-center gap-1"
-            linkClassName="rounded-control px-2.5 py-2 text-sm font-medium"
-          />
+          <DesktopNav entries={entries} />
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <LanguageSwitcher current={locale} label={dict.common.languageLabel} />
+          <LanguageSwitcher
+            current={locale}
+            label={dict.common.languageLabel}
+            articles={articles}
+          />
         </div>
 
         <MobileNav
-          items={items}
+          entries={entries}
           locale={locale}
+          articles={articles}
           openLabel={dict.common.menuOpen}
           closeLabel={dict.common.menuClose}
           languageLabel={dict.common.languageLabel}

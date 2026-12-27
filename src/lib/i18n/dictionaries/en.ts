@@ -9,29 +9,30 @@ export const en = {
     languageLabel: "Language",
     menuOpen: "Open menu",
     menuClose: "Close menu",
-    conceptDemo: "Interactive concept demo",
-    planned: "Planned",
+    conceptDemo: "Interactive demo · Sample data",
     inDevelopment: "In development",
-    productDirection: "Product direction",
     breadcrumbHome: "Home",
     externalLinkHint: "opens in a new tab",
   },
 
   nav: {
     ariaPrimary: "Primary navigation",
-    product: "Product",
+    product: "Mainsches Hub",
+    productOverview: "Product overview",
     workflows: "Workflows",
     security: "Security",
     useCases: "Use cases",
+    localAi: "Local AI",
+    knowledge: "Insights",
     services: "Services",
     pilot: "Pilot program",
-    homeAria: "Mainsches Hub — home",
+    homeAria: "Mainsches — home",
   },
 
   footer: {
     tagline:
-      "The AI operating system that orchestrates local and cloud AI, files, and adaptive workflows — with security by design.",
-    navigate: "Mainsches Hub",
+      "Mainsches helps businesses put local AI to work and builds Mainsches Hub, its own system for small businesses.",
+    navigate: "Navigation",
     company: "Company",
     legal: "Legal",
     contact: "Contact",
@@ -44,39 +45,49 @@ export const en = {
 
   meta: {
     home: {
-      title: "Mainsches Hub — AI Operating System for Controlled AI Work",
+      title: "Mainsches – Local AI, Consulting and Mainsches Hub",
       description:
-        "Mainsches Hub orchestrates local and cloud AI models, files, and adaptive workflows in one controlled workspace. Security and privacy by design. Built in Switzerland.",
+        "The future of AI is local. Mainsches helps businesses run AI on their own hardware and is building Mainsches Hub for small businesses.",
     },
     product: {
-      title: "Product — What Mainsches Hub Is and How It Works",
+      title: "Mainsches Hub — Local AI for Small Businesses",
       description:
-        "Mainsches Hub is an AI operating system: one hub that coordinates AI models, files, workflows, and actions under explicit permissions. See how it is built.",
+        "Mainsches Hub connects local AI with your documents and business data, for example from an order email to a draft order. The AI prepares, you decide.",
     },
     workflows: {
-      title: "Create and Manage Adaptive AI Workflows — Mainsches Hub",
+      title: "From an Order Email to a Draft Order — Mainsches Hub",
       description:
-        "Turn real tasks into adaptive AI workflows: create them from actual work, save and manage them, and refine them over time — under full control in Mainsches Hub.",
+        "Step by step: how Mainsches Hub reads an order, checks the details, and presents a draft order. You confirm whether it is accepted.",
     },
     security: {
-      title: "Security & Privacy by Design — Mainsches Hub",
+      title: "Security and Data Paths — Mainsches Hub",
       description:
-        "Local processing where it fits, explicit job boundaries, permissions and scope, traceable steps. How Mainsches Hub treats security as architecture, not marketing.",
+        "Where the AI works, which paths your data takes, and when you confirm: how Mainsches Hub is put together, explained in plain terms.",
     },
     useCases: {
-      title: "Use Cases: AI Orchestration for SMEs — Mainsches Hub",
+      title: "Use Cases for Local AI — Mainsches Hub",
       description:
-        "Evaluate documents in a controlled way, turn recurring processes into workflows, and orchestrate local and cloud AI per task. Realistic scenarios for SMEs.",
+        "Prepare orders, search documents, query business data: use cases for Mainsches Hub for self-employed professionals and small businesses.",
+    },
+    localAi: {
+      title: "Local AI for Business: Consulting and Implementation | Mainsches",
+      description:
+        "What local AI can do, where its limits are, and what hardware it needs. With a cloud comparison, an assessment, and consulting from Mainsches.",
+    },
+    knowledge: {
+      title: "Insights: Analysis and Benchmarks on Local AI | Mainsches",
+      description:
+        "Original benchmarks, technical analysis and lessons learned by Mainsches while building intelligent software and local AI systems.",
     },
     services: {
-      title: "Services — Practical AI for Your Business | Mainsches",
+      title: "Services — Local AI & Tool Consulting | Mainsches",
       description:
-        "Mainsches helps companies with AI potential analysis, tool consulting, starter courses, automating recurring tasks, and AI-supported websites.",
+        "Mainsches advises businesses and teams on local AI and AI tools, and offers potential analyses, starter courses, automation, and AI-supported websites.",
     },
     pilot: {
-      title: "Pilot Program — Early Access to Mainsches Hub",
+      title: "Pilot Program — Help Shape Mainsches Hub",
       description:
-        "Join the Mainsches Hub pilot program: early access for small and mid-sized companies, plus a direct line for strategic partners and investors.",
+        "Which task costs you time every week? Register your interest in the Mainsches Hub pilot program. For small businesses, partners, and investors.",
     },
     legal: {
       title: "Legal Notice — Mainsches",
@@ -86,345 +97,133 @@ export const en = {
     privacy: {
       title: "Privacy Policy — Mainsches",
       description:
-        "How mainsches.com handles personal data: website visits, the pilot program contact form, hosting, and your rights.",
+        "How mainsches.com processes personal data: website visits, enquiry forms, the local suitability check, hosting, and your rights.",
     },
   },
 
   home: {
     hero: {
-      eyebrow: "AI Operating System",
-      titlePre: "AI, files, and workflows.",
-      titleGold: "One hub",
-      titlePost: "in control.",
-      lede: "Mainsches Hub orchestrates local and cloud AI models, your files, and adaptive workflows in one controlled workspace. Security and privacy are part of the system — not an afterthought.",
+      eyebrow: "Mainsches · Our vision",
+      titlePre: "The future of AI is",
+      titleGold: "local.",
+      lede: "We want every business to be able to run AI on its own hardware. That’s why we’re building Mainsches Hub and helping businesses put local AI to work.",
       ctaPrimary: "Explore Mainsches Hub",
-      ctaSecondary: "Pilot program",
+      ctaSecondary: "Local AI consulting",
     },
 
-    whatIsOs: {
-      label: "What is an AI operating system?",
-      title: "A control layer between your work and AI.",
-      definition:
-        "An AI operating system coordinates AI models, files, workflows, and actions in one place. It decides — within your rules — which model runs where, what data a job may touch, and how results come back. That is what Mainsches Hub is built to be.",
-      points: [
+    heroDiagram: {
+      documents: "Documents",
+      emails: "Emails",
+      knowledge: "Knowledge",
+      businessData: "Business data",
+      ariaLabel:
+        "Local AI at the center: documents, emails, knowledge, and business data from the company flow into a local intelligence system. Control stays with the business.",
+    },
+
+    localAi: {
+      label: "Local AI",
+      title: "What becomes possible with local AI?",
+      lede: "With local AI, the language model runs on a computer or server in your business.",
+      examples: [
         {
-          title: "One central hub",
-          body: "Models, files, workflows, and actions meet in a single workspace instead of scattered tools and browser tabs.",
+          area: "Keep know-how",
+          question: "“How did we solve this on the last job?”",
+          body: "Past decisions can be found again in project reports and notes.",
         },
         {
-          title: "Controlled model choice",
-          body: "Local and cloud AI are assigned per task. Sensitive work can stay on your own hardware.",
+          area: "Understand documents",
+          question: "“What tolerance does the spec sheet give?”",
+          body: "An answer with its source helps you check the figure in the original.",
         },
         {
-          title: "Workflows that live",
-          body: "Recurring work becomes a workflow you can save, manage, and keep improving.",
-        },
-        {
-          title: "Boundaries built in",
-          body: "Permissions and scopes are system features, not policies on paper.",
+          area: "Prepare the work",
+          question: "“What’s still missing for the quote?”",
+          body: "AI can sort the details of an enquiry and collect open points for a follow-up question.",
         },
       ],
-      diagram: {
-        hub: "Mainsches Hub",
-        localAi: "Local AI",
-        cloudAi: "Cloud AI",
-        files: "Files",
-        workflows: "Workflows",
-        actions: "Actions",
-        connectors: "Connectors",
-        connectorsPlanned: "planned",
-        ariaLabel:
-          "System diagram: Mainsches Hub in the center, connected to local AI, cloud AI, files, workflows, actions, and planned connectors.",
-      },
+      pageLink: "Local AI explained, with an assessment",
+    },
+
+    hub: {
+      label: "Our product",
+      title: "Mainsches Hub",
+      tagline: "AI prepares. Software checks. You decide.",
+      lede: "With Mainsches Hub, we are building a system for self-employed professionals and small businesses. It connects local AI with your documents and business data. The interactive demo shows what that can look like day to day.",
+      statusNote:
+        "Mainsches Hub is in development and not yet cleared for use with real business data.",
+      visionNote:
+        "Our goal is one continuous flow from the first enquiry to payment. You decide when a suggestion becomes a binding order.",
+      productLink: "More about Mainsches Hub",
+      pilotLink: "Register pilot interest",
     },
 
     console: {
-      label: "The Hub in action",
-      title: "From goal to verified result.",
-      lede: "Pick a scenario and watch how the Hub recognizes context, proposes a workflow, assigns the right model, and returns a traceable result.",
-      windowTitle: "Mainsches Hub — Console",
-      scenarioGroupLabel: "Choose a scenario",
-      stepLabels: {
-        goal: "Goal",
-        context: "Context",
-        workflow: "Workflow",
-        model: "Model",
-        result: "Result",
-      },
-      routingLocal: "Local model — files stay on this machine",
-      routingCloud: "Cloud model — runs within an approved scope",
-      routingHybrid: "Local first — cloud only where approved",
+      windowTitle: "Mainsches Hub",
+      scenarioGroupLabel: "Choose an example",
+      decisionLabel: "Your decision",
       statusRunning: "running",
-      statusDone: "done",
       replay: "Replay",
       scenarios: [
         {
-          id: "contracts",
-          chip: "Review contracts",
-          goal: "Summarize all contracts in the Q3 folder",
-          context: "14 PDF files detected · local folder",
-          workflow: "Document review — summary with source references",
-          routing: "local",
-          routingNote: "Sensitive documents, so the job is pinned to local AI.",
-          result: "Summary per contract, key clauses flagged, every step logged.",
+          id: "order",
+          chip: "Prepare an order",
+          steps: [
+            { label: "Task", text: "Prepare an order" },
+            { label: "Input", text: "Order from Sample Building Services Ltd" },
+            { label: "Line items", text: "Three items captured with quantities" },
+            {
+              label: "Matching",
+              text: "Customer and items matched with the master data",
+            },
+            { label: "Result", text: "Draft order ready for your review" },
+          ],
+          decision:
+            "You review the three line items and accept or discard the draft. No order is created without your confirmation.",
         },
-        {
-          id: "report",
-          chip: "Monthly report",
-          goal: "Prepare the monthly management report",
-          context: "Spreadsheet and meeting notes detected",
-          workflow: "Recurring report — reuses last month's structure",
-          routing: "cloud",
-          routingNote: "Approved scope: structure and wording, no raw exports.",
-          result: "Draft report ready for review, changes traceable per step.",
-        },
-        {
-          id: "workflow",
-          chip: "Build a workflow",
-          goal: "Turn our onboarding checklist into a workflow",
-          context: "Steps captured from your description",
-          workflow: "New workflow draft — editable before first run",
-          routing: "hybrid",
-          routingNote: "Runs locally by default; cloud steps need approval.",
-          result: "Reusable workflow saved to your library.",
-        },
-      ],
-      reducedMotionNote: "Animations follow your system's motion preference.",
-    },
-
-    localCloud: {
-      label: "Local and cloud AI",
-      title: "The model follows the data — not the other way round.",
-      lede: "Some work belongs on your own hardware. Some work benefits from more capacity. Mainsches Hub lets you decide per task and enforces that decision.",
-      localTitle: "Local AI",
-      localPoints: [
-        "Files can be processed on your own hardware",
-        "Suited for contracts, personnel files, and internal documents",
-        "Core tasks work without any cloud dependency",
-      ],
-      cloudTitle: "Cloud AI",
-      cloudPoints: [
-        "Extra capacity for large or complex jobs",
-        "Runs only within an explicitly approved scope",
-        "An option you choose — never a forced default",
-      ],
-      note: "You set the rule once. The Hub applies it to every job.",
-    },
-
-    adaptive: {
-      label: "Adaptive workflows",
-      title: "Workflows that adapt to how you actually work.",
-      lede: "Prompts are one-off. Workflows compound. Mainsches Hub turns recurring work into structures you own.",
-      points: [
-        {
-          title: "Create from real tasks",
-          body: "A workflow starts from actual work — a goal, a document set, a recurring routine — not from a blank canvas.",
-        },
-        {
-          title: "Save and manage",
-          body: "Your workflows live in a library: named, organized, and ready for the next run.",
-        },
-        {
-          title: "Refine over time",
-          body: "Adjust steps, tighten scopes, swap models. The workflow improves with every iteration.",
-        },
-      ],
-      moreLink: "Adaptive workflows in depth",
-    },
-
-    flow: {
-      label: "How a job runs",
-      title: "Six steps. Each one accountable.",
-      lede: "Select a step to see what happens, why it is controlled, and what you gain.",
-      stepListLabel: "Workflow steps",
-      whatLabel: "What happens",
-      whyLabel: "Why it is controlled",
-      benefitLabel: "What you gain",
-      steps: [
-        {
-          id: "input",
-          name: "Input",
-          what: "A goal, a question, or files start the job.",
-          why: "Nothing runs without an explicit start from you.",
-          benefit: "You stay the trigger — always.",
-        },
-        {
-          id: "intent",
-          name: "Intent & Context",
-          what: "The Hub identifies the task and gathers only the relevant context.",
-          why: "Jobs see the data they need, not everything you have.",
-          benefit: "No blind processing of your environment.",
-        },
-        {
-          id: "scope",
-          name: "Permission & Scope",
-          what: "The job receives explicit boundaries: data, actions, and model class.",
-          why: "Boundaries are enforced by the system, not by trust.",
-          benefit: "Sensitive data stays inside its scope.",
-        },
-        {
-          id: "workflow",
-          name: "Workflow",
-          what: "A fitting workflow is proposed — or you pick one from your library.",
-          why: "Repeatable structure beats one-off prompting.",
-          benefit: "Quality that compounds with every run.",
-        },
-        {
-          id: "model",
-          name: "Local or Cloud AI",
-          what: "The job runs on a local model or an approved cloud model.",
-          why: "Model choice follows the data's sensitivity.",
-          benefit: "Privacy without giving up capability.",
-        },
-        {
-          id: "output",
-          name: "Verified Output",
-          what: "Results return with status and a step-by-step history.",
-          why: "Every step is traceable after the fact.",
-          benefit: "Output you can defend — internally and externally.",
-        },
-      ],
-    },
-
-    useCases: {
-      label: "Use cases",
-      title: "Built for the work companies actually do.",
-      lede: "Realistic scenarios for small and mid-sized companies — no science fiction.",
-      tabsLabel: "Use case selection",
-      cases: [
         {
           id: "documents",
-          title: "Documents & files",
-          summary:
-            "Evaluate contracts, reports, and internal documents in a controlled way — locally where it matters.",
-          points: [
-            "Summaries with source references",
-            "Comparisons across document sets",
-            "Local processing for sensitive material",
+          chip: "Search documents",
+          steps: [
+            { label: "Task", text: "Search documents" },
+            {
+              label: "Question",
+              text: "“What payment terms apply in the framework agreement with Sample Ltd?”",
+            },
+            { label: "Sources", text: "Framework agreement and addendum found" },
+            { label: "Reference", text: "Framework agreement, page 3, payment section" },
+            { label: "Result", text: "“30 days net”, with its reference" },
           ],
+          decision: "You open the reference and check the figure in the original.",
         },
         {
-          id: "processes",
-          title: "Recurring processes",
-          summary:
-            "Monthly reports, checklists, recurring analyses: model them once as workflows, run them on demand.",
-          points: [
-            "Same structure, current data",
-            "Steps stay visible and adjustable",
-            "Less copy-paste between tools",
+          id: "business-data",
+          chip: "Query business data",
+          steps: [
+            { label: "Task", text: "Query business data" },
+            {
+              label: "Question",
+              text: "“Which orders from Sample Ltd are still open?”",
+            },
+            { label: "Data", text: "Customer and order data searched" },
+            { label: "Matches", text: "Two open orders found" },
+            { label: "Result", text: "Overview with date and amount" },
           ],
-        },
-        {
-          id: "orchestration",
-          title: "Local & cloud orchestration",
-          summary:
-            "Assign the right model to each task: local for sensitive work, cloud for heavy lifting — by rule, not by habit.",
-          points: [
-            "Per-task model assignment",
-            "Approved scopes for cloud jobs",
-            "One place to see what ran where",
-          ],
-        },
-        {
-          id: "own-workflows",
-          title: "Your own workflows",
-          summary:
-            "Build a workflow library that matches your company: create, save, manage, and refine.",
-          points: [
-            "Start from real tasks",
-            "Organize and reuse",
-            "Improve with every iteration",
-          ],
-        },
-        {
-          id: "connectors",
-          title: "Mail & service connectors",
-          summary:
-            "Connectors for mail and further services are in development. They will follow the same permission and scope model as everything else in the Hub.",
-          points: [
-            "Mail connectors — planned",
-            "Connectors for further services — planned",
-            "Same controlled boundaries as the core",
-          ],
-          planned: true,
-          plannedNote:
-            "In development — not part of the current product core.",
+          decision: "You decide which order to follow up first.",
         },
       ],
-      moreLink: "All use cases",
     },
 
-    security: {
-      label: "Security & privacy by design",
-      title: "Security is the architecture, not a feature list.",
-      lede: "Mainsches Hub is designed so that control is structural: what runs, where it runs, and what it may touch.",
-      items: [
-        {
-          title: "Local processing where it fits",
-          body: "Sensitive files can be processed on your own hardware instead of leaving the company.",
-        },
-        {
-          title: "Explicit job boundaries",
-          body: "Every job runs inside defined limits — no silent expansion of what a task may do.",
-        },
-        {
-          title: "Permissions & scope",
-          body: "Data access, actions, and model class are scoped per job and enforced by the system.",
-        },
-        {
-          title: "Traceable steps",
-          body: "Workflow steps are recorded so you can reconstruct what happened and why.",
-        },
-        {
-          title: "Privacy by design",
-          body: "Data minimization is a design principle: jobs see what they need, nothing more.",
-        },
-        {
-          title: "Cloud as a choice",
-          body: "Cloud models add capacity when you want them — they are never a forced dependency.",
-        },
-      ],
-      disclaimer:
-        "These points describe the product's architecture and design goals. Mainsches does not claim external certifications or audits at this stage.",
-      moreLink: "Security in depth",
-    },
-
-    status: {
-      label: "Product status",
-      title: "What exists, what is planned — stated plainly.",
-      lede: "Mainsches Hub is in active development. This page separates the product's direction from what is still ahead.",
-      nowTitle: "Product direction — being built now",
-      nowItems: [
-        "Orchestration of local and cloud AI models",
-        "Adaptive workflows: create, save, manage, refine",
-        "Local file processing",
-        "Permissions, scopes, and traceable steps",
-        "Security and privacy by design",
-      ],
-      plannedTitle: "Planned — in development",
-      plannedItems: [
-        "Mail connectors",
-        "Connectors for further services",
-      ],
-      visionNote:
-        "The goal: Mainsches Hub becomes the control layer for everyday AI work in companies — one place where AI acts with permission, not by default.",
-    },
-
-    pilotCta: {
-      label: "Pilot program",
-      title: "Shape the Hub before everyone else uses it.",
-      lede: "We are opening Mainsches Hub to a small group of pilot companies, strategic partners, and investors.",
-      bullets: [
-        "Early access with direct influence on the roadmap",
-        "A direct line to the founder — no ticket queues",
-        "For SMEs, strategic partners, and investors",
-      ],
-      cta: "Apply for the pilot program",
+    consulting: {
+      label: "Services",
+      title: "Where does local AI pay off in your business?",
+      lede: "Let’s start with one task that costs you time every week. Together we work out which data, devices, and tools it needs, and how to test the idea with an example.",
+      cta: "See local AI consulting",
+      allServicesLink: "View all services",
     },
 
     otherProducts: {
       label: "Other products by Mainsches",
-      title: "Focused apps from the same workshop.",
+      title: "More products by Mainsches",
       lede: "Independent products by Mainsches — separate from Mainsches Hub.",
       mobileAppTag: "Mobile app",
       webAppTag: "Web app",
@@ -440,90 +239,80 @@ export const en = {
 
     faq: {
       label: "FAQ",
-      title: "Short answers to the questions that matter.",
+      title: "Common questions to get started.",
       items: [
+        {
+          question: "What does local AI mean?",
+          answer:
+            "With local AI, the language model runs on a computer or server in your business. Your texts and documents do not have to go to an external AI service for this.",
+        },
+        {
+          question: "Which tasks are a good place to start?",
+          answer:
+            "Recurring, text-heavy tasks work well, such as searching documents, sorting enquiries, or preparing orders. It is best to start with one task that costs you time every week.",
+        },
+        {
+          question: "Do I need a new computer for this?",
+          answer:
+            "Not necessarily. Whether your devices are enough depends on the model, the amount of text, and the task. We check that together with a concrete example.",
+        },
         {
           question: "What is Mainsches Hub?",
           answer:
-            "Mainsches Hub is an AI operating system for companies. It orchestrates local and cloud AI models, files, and adaptive workflows in one controlled workspace, with permissions and traceability built in.",
+            "Mainsches Hub is our own system for self-employed professionals and small businesses. It connects local AI with your documents and business data. The product page explains where it stands today.",
         },
         {
-          question: "What does “AI operating system” mean?",
+          question: "Can I get advice without using Mainsches Hub?",
           answer:
-            "A control layer between your work and AI models: it coordinates models, files, workflows, and actions, and enforces which model runs where, what data a job may touch, and how results come back.",
-        },
-        {
-          question: "Local or cloud — who decides?",
-          answer:
-            "You do, per task. Sensitive work can be pinned to local models on your own hardware; cloud models run only within an approved scope. The Hub enforces the rule you set.",
-        },
-        {
-          question: "How does Mainsches Hub process files?",
-          answer:
-            "Files can be processed directly on your own hardware — for example for summaries or comparisons with source references. Cloud models are used only when you explicitly approve a step for them.",
-        },
-        {
-          question: "How are permissions and scope controlled?",
-          answer:
-            "Every job receives explicit boundaries: which data it may read, which actions it may take, and which model class it uses. The system enforces these boundaries, and every step remains traceable.",
-        },
-        {
-          question: "Can I build my own workflows?",
-          answer:
-            "Yes. Workflows are created from real tasks, saved to a library, and refined over time — they are a core concept of the product, not an add-on.",
-        },
-        {
-          question: "Is Mainsches Hub available today?",
-          answer:
-            "Mainsches Hub is in active development. A pilot program for small and mid-sized companies, partners, and investors is open — that is currently the way to get access.",
+            "Yes. Consulting on local AI, AI tools, and automation does not require Mainsches Hub. Each service can be requested on its own.",
         },
       ],
     },
   },
 
   product: {
-    heroLabel: "Product",
-    heroTitle: "One hub that treats AI as a system, not a chat window.",
+    heroLabel: "Mainsches Hub",
+    heroTitle: "Mainsches Hub: local AI for everyday small-business work.",
     heroLede:
-      "Mainsches Hub combines model orchestration, file handling, workflows, and permissions in one workspace. This page explains the pieces and how they fit.",
-    areasTitle: "The four building blocks",
+      "With Mainsches Hub, we are building a system for self-employed professionals and small businesses. It connects local AI with your documents and business data. Where it stands today: Mainsches Hub runs as a prototype on a single computer, and we demonstrate it with sample data. It is not yet cleared for use with real business data.",
+    areasTitle: "What Mainsches Hub shows",
     areas: [
       {
-        title: "Orchestration",
-        body: "The Hub assigns each job to a local or cloud model based on your rules — sensitivity, size, and task type. One decision layer instead of ad-hoc tool picking.",
+        title: "From an order email to a draft order",
+        body: "An order arrives by email. Local AI extracts the customer, items, and quantities. The software checks every detail against the text and matches customers and items with your master data. You review the draft order and decide whether to accept it.",
       },
       {
-        title: "Files",
-        body: "Local files are first-class citizens: the Hub can process documents on your own hardware, keep references to sources, and return results you can check.",
+        title: "Questions about documents",
+        body: "You ask a question about your documents. The answer names its source so you can check the detail in the original.",
       },
       {
-        title: "Workflows",
-        body: "Recurring work becomes a saved workflow with visible steps. Workflows are created from real tasks and refined over time — adaptivity is the point.",
+        title: "Querying business data",
+        body: "Customer, item, and order data can be queried directly instead of searching lists by hand.",
       },
       {
-        title: "Permissions & scope",
-        body: "Every job carries explicit boundaries: which data, which actions, which model class. The system enforces them; no job silently widens its own scope.",
+        title: "Local AI, your choice of model",
+        body: "The language model runs on your own computer. You choose which model is used.",
       },
     ],
-    workflowsLink: "More on adaptive workflows",
-    securityLink: "Explore the security model",
+    workflowsLink: "See how an order runs",
+    securityLink: "Data paths and security",
     principlesTitle: "Design principles",
     principles: [
       {
-        title: "Control before convenience",
-        body: "Convenience matters, but never at the cost of knowing what runs where. Defaults are conservative; expansions are explicit.",
+        title: "A person decides",
+        body: "The AI prepares, the software checks, and you confirm. No draft silently turns into an order.",
       },
       {
-        title: "Local capability is real capability",
-        body: "Local AI is not a demo mode. Core tasks are designed to work on your hardware, without a cloud account being a precondition.",
+        title: "Local as the foundation",
+        body: "The language model works on your own computer. Whether a model is good enough for a task depends on the model, the text length, and the hardware.",
       },
       {
-        title: "Traceability as a feature",
-        body: "A result you cannot reconstruct is a liability. Steps, scopes, and model choices are recorded so output can be defended.",
+        title: "Check, don't trust blindly",
+        body: "Extracted details are checked against the text, and answers from documents name their source.",
       },
       {
-        title: "Honest product communication",
-        body: "What is planned is labeled as planned. Mail and service connectors are in development and communicated exactly that way.",
+        title: "Our vision",
+        body: "In the long run, Mainsches Hub is meant to become a kind of “AI operating system” for small businesses: one continuous flow from the first enquiry to payment. That is our goal, not a current feature.",
       },
     ],
     faqTitle: "Product FAQ",
@@ -531,230 +320,284 @@ export const en = {
       {
         question: "Is Mainsches Hub a chatbot?",
         answer:
-          "No. A chat can be part of the surface, but the product is the control layer underneath: model orchestration, workflows, permissions, and traceable execution.",
+          "No. A chat is part of the interface, but the focus is on concrete tasks such as preparing an order. The AI extracts, the software checks, and you decide.",
       },
       {
         question: "Which AI models does Mainsches Hub use?",
         answer:
-          "The architecture is model-agnostic: local models on your hardware and cloud models within approved scopes. Concrete model line-ups depend on your setup and are discussed in the pilot program.",
+          "Mainsches Hub works with local models that you select. Not every model or computer suits every task.",
       },
       {
-        question: "Who is Mainsches Hub for?",
+        question: "Does the Hub choose the model or the workflow by itself?",
         answer:
-          "Primarily small and mid-sized companies that want AI leverage without losing control over their data — plus partners and investors who want to build that future with us.",
+          "No. You choose the model. The workflows are predefined, such as preparing an order; you cannot freely build your own workflows in the Hub.",
+      },
+      {
+        question: "Can I already use Mainsches Hub with real business data?",
+        answer:
+          "Not yet. Right now we show Mainsches Hub in introductory calls and demos with sample data. You can already register your interest in the pilot program today.",
       },
     ],
-    cta: "Join the pilot program",
+    cta: "Register interest",
   },
 
   workflowsPage: {
     heroLabel: "Workflows",
-    heroTitle: "Adaptive workflows: structure that learns your work.",
+    heroTitle: "From an order email to a draft order.",
     heroLede:
-      "A prompt solves a task once. A workflow solves it every time — visibly, repeatably, and under your control. In Mainsches Hub, workflows are created, saved, managed, and refined.",
-    lifecycleTitle: "The workflow lifecycle",
-    lifecycle: [
-      {
-        step: "01",
-        title: "Create",
-        body: "Start from a real task: a goal, a folder of documents, a recurring routine. The Hub proposes a first structure — you shape it.",
-      },
-      {
-        step: "02",
-        title: "Run",
-        body: "Each run assigns models within your rules and keeps every step visible. No black-box execution.",
-      },
-      {
-        step: "03",
-        title: "Manage",
-        body: "Workflows live in a library: named, organized, and ready. Your operational knowledge stops living in someone's head.",
-      },
-      {
-        step: "04",
-        title: "Refine",
-        body: "Tighten a scope, swap a model, adjust a step. The workflow gets better with every iteration — that is what adaptive means.",
-      },
-    ],
-    examplesTitle: "What a workflow can look like",
-    examplesLede:
-      "Three examples of the kind of workflows companies can model in the Hub.",
+      "Using one order as an example, we show how Mainsches Hub works. The order is read in and extracted, the software checks the details, and you decide whether it is accepted.",
+    flow: {
+      label: "How an order runs",
+      title: "Six steps up to your decision.",
+      lede: "Select a step to see what happens, why it works this way, and what you gain.",
+      stepListLabel: "Process steps",
+      whatLabel: "What happens",
+      whyLabel: "Why this way",
+      benefitLabel: "What you gain",
+      steps: [
+        {
+          id: "input",
+          name: "Intake",
+          what: "An order from Sample Building Services Ltd arrives by email and is read in.",
+          why: "Orders arrive where you already work today: in your inbox.",
+          benefit: "No forwarding or copying by hand.",
+        },
+        {
+          id: "intent",
+          name: "Extraction",
+          what: "Local AI extracts the customer, items, and quantities from the email.",
+          why: "The language model runs on your own computer, and you choose the model.",
+          benefit: "No retyping details from the email.",
+        },
+        {
+          id: "scope",
+          name: "Evidence check",
+          what: "The software checks that every extracted detail appears in the text of the order.",
+          why: "A language model can be wrong, so its output is checked rather than trusted blindly.",
+          benefit: "Unsupported details stand out before they are used.",
+        },
+        {
+          id: "workflow",
+          name: "Matching",
+          what: "Customer and items are matched against the stored master data.",
+          why: "The draft should point to known records, not to guesses.",
+          benefit: "Discrepancies are visible at a glance.",
+        },
+        {
+          id: "model",
+          name: "Draft order",
+          what: "A draft order is created from the checked details.",
+          why: "A draft is not yet an order.",
+          benefit: "All details and check results in one place.",
+        },
+        {
+          id: "output",
+          name: "Your decision",
+          what: "You review the draft and decide whether it is accepted.",
+          why: "The final decision lies with a person, not with the AI.",
+          benefit: "Nothing is accepted without your confirmation.",
+        },
+      ],
+    },
+    examplesTitle: "Three workflows at a glance",
+    examplesLede: "Each follows the same principle: the AI prepares, the software checks, you decide.",
     examples: [
       {
-        title: "Document review",
-        body: "Evaluate a folder of contracts locally and get summaries with source references.",
+        title: "Prepare an order",
+        body: "An order email becomes a checked draft order.",
         steps: [
-          "Input: contract folder (local)",
-          "Scope: read-only, local model",
-          "Steps: extract, compare, summarize",
-          "Output: summary with references",
+          "Input: order email",
+          "AI: local model extracts",
+          "Check: text evidence, customers, items",
+          "Result: draft for approval",
         ],
       },
       {
-        title: "Monthly report",
-        body: "Reuse last month's structure with current numbers and notes.",
+        title: "Search documents",
+        body: "Questions about documents with a text layer, answered with a source reference.",
         steps: [
-          "Input: spreadsheet + notes",
-          "Scope: approved cloud step for wording",
-          "Steps: structure, draft, check",
-          "Output: draft ready for review",
+          "Input: your question",
+          "Source: your documents",
+          "AI: local model",
+          "Result: answer with source reference",
         ],
       },
       {
-        title: "Onboarding checklist",
-        body: "Turn a described routine into a repeatable, visible process.",
+        title: "Query business data",
+        body: "Query customer, item, and order data directly.",
         steps: [
-          "Input: your description",
-          "Scope: local by default",
-          "Steps: capture, structure, save",
-          "Output: reusable workflow",
+          "Input: your question",
+          "Data: stored business data",
+          "AI: local model",
+          "Result: overview you can verify",
         ],
       },
     ],
-    exampleNote:
-      "Illustrative examples of the intended product experience — shaped together with pilot customers.",
-    cta: "Bring your process to the pilot program",
-    useCasesLink: "See realistic use cases",
+    cta: "Discuss your workflow",
+    useCasesLink: "See the use cases",
   },
 
   securityPage: {
     heroLabel: "Security",
-    heroTitle: "Security and privacy, designed in from the start.",
+    heroTitle: "Where your data travels.",
     heroLede:
-      "Most AI tools ask for trust. Mainsches Hub is built to replace trust with structure: local processing where it fits, explicit boundaries, and traceable execution.",
-    principlesTitle: "The security model",
+      "Mainsches Hub uses local AI and checks results before you accept anything. This page explains which paths your data takes and where you make the call.",
+    principlesTitle: "Principles",
     principles: [
       {
-        title: "Local processing where it fits",
-        body: "Documents and files can be processed on your own hardware. For sensitive material, the data simply does not leave.",
+        title: "Local language model",
+        body: "AI processing runs with a language model on your own computer.",
       },
       {
-        title: "Explicit job boundaries",
-        body: "A job is a contract: defined input, defined actions, defined model class. Nothing widens itself.",
+        title: "You choose the model",
+        body: "You decide which model is used.",
       },
       {
-        title: "Permissions & scope",
-        body: "Scopes are enforced by the system. An approved cloud step stays exactly that — one step, one scope.",
+        title: "Checked before accepted",
+        body: "Extracted details are checked against text evidence. The draft order is only accepted after you confirm it.",
       },
       {
-        title: "Traceable workflow steps",
-        body: "Every step is recorded. You can reconstruct what ran, where, and with which boundaries.",
+        title: "Sources for checking",
+        body: "Answers from documents name their source, so you can see what the AI relied on and check the detail in the original.",
       },
       {
-        title: "Privacy by design",
-        body: "Data minimization is structural: jobs receive the context they need, not your whole environment.",
-      },
-      {
-        title: "Cloud without coercion",
-        body: "Cloud capacity is available when you choose it. It is an option with a scope — never a hidden default.",
+        title: "Your setup matters too",
+        body: "How well data is protected also depends on the computers, network, and access rights in your business. We go through these points together.",
       },
     ],
-    dataTitle: "How data is treated",
+    dataTitle: "The data paths of an order",
     dataLede:
-      "Three plain rules describe the intended data path in Mainsches Hub.",
+      "Local means the AI works inside your business. Connected services such as your email provider keep working as they do today.",
     dataPoints: [
       {
-        title: "Data stays local by default",
-        body: "The default path for files is your own hardware. Leaving it is an explicit, scoped decision.",
+        title: "Arrives via your email provider",
+        body: "Orders arrive by email as usual, through your email provider's server. Local AI does not change that path.",
       },
       {
-        title: "Cloud steps are scoped",
-        body: "When a job uses cloud AI, the scope defines what is shared — and that scope is visible to you.",
+        title: "Extracted on your computer",
+        body: "The language model reads the order on your own computer. For this step, the text is not sent to an external AI service.",
       },
       {
-        title: "Results are accountable",
-        body: "Outputs carry their history: steps, model class, and boundaries. You can always answer “where did this come from?”",
+        title: "You decide",
+        body: "Only your confirmation turns the draft into an order.",
       },
     ],
-    disclaimer:
-      "This page describes the product's architecture and design goals. Mainsches does not claim external certifications, audits, or compliance attestations at this stage.",
     faqTitle: "Security FAQ",
     faq: [
       {
         question: "Does my data have to go to the cloud?",
         answer:
-          "No. Local processing is a core capability, not a fallback. Cloud models are used only when you approve them for a scoped step.",
+          "Not for AI processing: the language model runs on your own computer. Email, however, still travels through your email provider's server as usual.",
       },
       {
-        question: "Can I see what a workflow did?",
+        question: "Can I trace where an answer comes from?",
         answer:
-          "Yes. Steps are recorded with their boundaries and model choice, so execution can be reconstructed after the fact.",
+          "For questions about documents, the answer names its source. That lets you check the detail directly in the original.",
       },
       {
-        question: "Is Mainsches Hub certified?",
+        question: "Does everything run locally then?",
         answer:
-          "Mainsches Hub is in development and does not claim external certifications at this stage. The security model is architectural: local processing, scopes, and traceability.",
+          "No. The AI processing is local. Services that Mainsches Hub connects to, such as your email provider, keep running where they run today.",
       },
     ],
-    cta: "Discuss your security requirements",
+    cta: "Discuss your requirements",
   },
 
   useCasesPage: {
     heroLabel: "Use cases",
-    heroTitle: "Where the Hub earns its place.",
+    heroTitle: "How Mainsches Hub fits into everyday work.",
     heroLede:
-      "Mainsches Hub is built for small and mid-sized companies. These scenarios show what controlled AI orchestration looks like in real operations.",
-    scenariosTitle: "Core scenarios",
-    productLink: "Explore the product architecture",
-    plannedTitle: "Planned connectors",
-    plannedLede:
-      "The next expansion stage connects the Hub to the tools where work arrives. In development, clearly separated from the current core:",
-    plannedItems: [
-      {
-        title: "Mail connectors",
-        body: "Draft answers from your files, summarize threads, prepare follow-ups — under the same scope model as every other job.",
-      },
-      {
-        title: "Connectors for further services",
-        body: "Additional service connectors will follow the same principle: explicit permissions, visible scopes, traceable steps.",
-      },
-    ],
-    cta: "Bring your scenario to the pilot program",
+      "Explore three examples of how Mainsches Hub prepares draft orders, searches documents and answers questions about business data. The demo uses sample data.",
+    switcher: {
+      tabsLabel: "Choose a use case",
+      cases: [
+        {
+          id: "orders",
+          title: "Preparing orders",
+          summary:
+            "An order email is read in, extracted, and checked. The result is a draft order, and you decide whether it is accepted.",
+          points: [
+            "Arrives by email",
+            "Evidence check and matching of customers and items",
+            "Accepted only after your confirmation",
+          ],
+        },
+        {
+          id: "documents",
+          title: "Questions about documents",
+          summary:
+            "Ask questions about your own documents. The answer names its source so you can check it in the original.",
+          points: [
+            "For documents with a text layer",
+            "A source reference with every answer",
+            "Sources make checking easier but do not replace it",
+          ],
+        },
+        {
+          id: "business-data",
+          title: "Querying business data",
+          summary:
+            "Query stored customer, item, and order data directly instead of searching lists by hand.",
+          points: [
+            "Answers from your own business data",
+            "Local language model on your computer",
+            "Results you can verify",
+          ],
+        },
+      ],
+    },
+    productLink: "Explore the product overview",
+    cta: "Discuss your workflow",
   },
 
   servicesPage: {
     heroLabel: "Services",
     heroTitle: "Put AI to practical use in your business.",
     heroLede:
-      "Mainsches helps you identify worthwhile AI use cases, choose suitable tools, and implement concrete solutions — without unnecessary complexity.",
+      "Mainsches helps businesses and teams identify worthwhile AI applications, choose suitable tools, and implement concrete solutions. One focus is local AI on your own devices. You do not need Mainsches Hub to get advice.",
     offersTitle: "What we offer",
     priceOnRequest: "Price on request",
     offers: [
       {
-        id: "potentialAnalysis",
-        number: "01",
-        title: "AI potential analysis",
-        purpose:
-          "Analyse where AI can add value in your organisation and which tasks or processes have clear potential.",
-        points: [
-          "review existing workflows",
-          "identify sensible AI use cases",
-          "prioritise concrete next steps",
-        ],
-        cta: "Request consultation",
-      },
-      {
         id: "toolConsulting",
-        number: "02",
-        title: "AI & tool consulting",
+        number: "01",
+        title: "Local AI & tool consulting",
         purpose:
-          "Support with selecting and using AI tools that fit your requirements and way of working.",
+          "Which tasks can AI handle on your own devices? We work out with you what makes sense for your business and where the limits are. Choosing general AI tools and comparing them with cloud alternatives is part of it too.",
         points: [
-          "compare cloud and local AI options",
-          "select suitable tools",
-          "weigh privacy, requirements, and benefits",
+          "pick one concrete workflow, such as extracting an order",
+          "assess existing hardware, suitable models, and external services",
+          "plan a test with fictional examples and measurable success criteria",
+          "select suitable tools and compare them with cloud alternatives",
+        ],
+        cta: "Request consultation",
+        featured: true,
+      },
+      {
+        id: "localAiIntegration",
+        number: "02",
+        title: "Local AI setup & integration",
+        purpose:
+          "We set up local AI on your existing or planned infrastructure and integrate it into your working environment.",
+        points: [
+          "review existing hardware and infrastructure",
+          "install and configure local AI",
+          "connect suitable documents and data sources",
+          "introduction, functional tests, and handover",
         ],
         cta: "Request consultation",
       },
       {
-        id: "starterCourses",
+        id: "customAiDevelopment",
         number: "03",
-        title: "AI starter courses for teams",
+        title: "Custom AI software development",
         purpose:
-          "Hands-on introduction for employees and teams who want to use AI safely and effectively in daily work.",
+          "We build tailored software that connects artificial intelligence with your existing business processes and requirements.",
         points: [
-          "work productively with AI",
-          "prompting and working with files",
-          "privacy, limits, and best practices",
+          "custom AI assistants",
+          "intelligent document processing",
+          "integration of existing applications and data sources",
+          "tailored user interfaces and business logic",
         ],
         cta: "Request consultation",
       },
@@ -772,8 +615,34 @@ export const en = {
         cta: "Request consultation",
       },
       {
-        id: "aiWebsites",
+        id: "potentialAnalysis",
         number: "05",
+        title: "AI potential analysis",
+        purpose:
+          "Analyse where AI can add value in your organisation and which tasks or processes have clear potential.",
+        points: [
+          "review existing workflows",
+          "identify sensible AI use cases",
+          "prioritise concrete next steps",
+        ],
+        cta: "Request consultation",
+      },
+      {
+        id: "starterCourses",
+        number: "06",
+        title: "AI starter courses for teams",
+        purpose:
+          "Hands-on introduction for employees and teams who want to use AI safely and effectively in daily work.",
+        points: [
+          "work productively with AI",
+          "prompting and working with files",
+          "privacy, limits, and best practices",
+        ],
+        cta: "Request consultation",
+      },
+      {
+        id: "aiWebsites",
+        number: "07",
         title: "AI-supported websites",
         purpose:
           "Plan and build modern company, project, and landing pages — with targeted AI support for structure, content, and implementation.",
@@ -797,7 +666,9 @@ export const en = {
       phone: "Phone number",
       interest: "Interest *",
       interestPotentialAnalysis: "AI potential analysis",
-      interestToolConsulting: "AI & tool consulting",
+      interestToolConsulting: "Local AI & tool consulting",
+      interestLocalAiIntegration: "Local AI setup & integration",
+      interestCustomAiDevelopment: "Custom AI software development",
       interestStarterCourses: "AI starter courses for teams",
       interestAutomation: "Automating recurring tasks",
       interestAiWebsites: "AI-supported website",
@@ -820,51 +691,75 @@ export const en = {
       serverError:
         "Something went wrong while sending. Please try again later or email us directly.",
       fallbackLabel: "Send email",
+      privacyNoticePre:
+        "For information on how we process your details, please see our ",
+      privacyNoticeLinkLabel: "privacy policy",
+      privacyNoticePost: ".",
     },
-    pilotPanelTitle: "Want to trial a real business process with Mainsches Hub?",
+    faqTitle: "Questions about local AI",
+    faq: [
+      {
+        question: "Is my existing computer enough for local AI?",
+        answer:
+          "That depends on the model, the length of the texts, and the task. There is no blanket minimum requirement. In a consultation, we check your devices against a concrete example.",
+      },
+      {
+        question: "When does a cloud solution make sense?",
+        answer:
+          "For example, when a task needs more computing power than your devices offer, or when no confidential data is involved. We compare both options by effort, cost, and privacy.",
+      },
+      {
+        question: "How can we test a use case without confidential data?",
+        answer:
+          "Together we create fictional examples that resemble your workflow, such as a made-up order. Before we start, we agree on how success will be measured.",
+      },
+    ],
+    pilotPanelTitle: "Interested in Mainsches Hub?",
     pilotPanelLede:
-      "If you are not only looking for a specific service but want to test Mainsches Hub on a real workflow, the pilot program is the right path.",
-    pilotPanelCta: "Go to pilot program",
+      "Separately from any consulting, you can register your interest in the Mainsches Hub pilot program. Today, that starts with an introductory call.",
+    pilotPanelCta: "Register interest",
   },
 
   pilotPage: {
     heroLabel: "Pilot program",
-    heroTitle: "Build the AI operating system with us.",
+    heroTitle: "Help shape Mainsches Hub.",
     heroLede:
-      "Mainsches Hub is in active development. We are looking for pilot companies that bring real processes, partners who extend the reach, and investors who back the vision.",
-    audiencesTitle: "Who we are looking for",
+      "Which task costs you time every week? Describe how it works and register your interest in the pilot program.",
+    audiencesTitle: "Who we would like to hear from",
     audiences: [
       {
-        title: "Pilot companies",
-        body: "Small and mid-sized companies with recurring document or process work. You get early access and direct influence; we get reality as feedback.",
+        title: "Self-employed & small businesses",
+        body: "Especially in the trades and technical services, with recurring tasks such as orders or paperwork. In a call, we discuss whether your workflow suits the pilot program.",
       },
       {
         title: "Strategic partners",
-        body: "Integrators, consultancies, and tool makers who want controlled AI orchestration in their offering.",
+        body: "Integrators, consultancies, and providers who want to develop local AI for small businesses with us.",
       },
       {
         title: "Investors",
-        body: "Conversations about backing Mainsches Hub — a Swiss take on secure AI orchestration for the mid-market.",
+        body: "Conversations about investing in the development of Mainsches Hub, a Swiss approach to local AI for small businesses.",
       },
     ],
-    formTitle: "Request access",
+    formTitle: "Register interest",
     formLede:
-      "Tell us briefly who you are and what you are interested in. We reply personally.",
+      "Right now we offer introductory calls and demos with sample data. Use with real business data is not possible yet.",
     form: {
       name: "Name",
       email: "Business email",
       emailHint: "We use this address only to answer your request.",
       company: "Company",
       role: "Role",
-      interest: "I am interested as",
-      interestPilot: "Pilot customer",
-      interestPartner: "Partner",
-      interestInvestor: "Investor",
-      message: "Message",
+      interest: "My interest",
+      interestPilot: "Pilot program",
+      interestPartner: "Partnership",
+      interestInvestor: "Investment",
+      message: "Your workflow in broad strokes",
+      messageNote:
+        "Please do not enter customer data or confidential business information here.",
       consentPre: "I have read the ",
       consentLinkLabel: "privacy policy",
       consentPost: " and agree to the processing of my data to handle this request.",
-      submit: "Send request",
+      submit: "Register interest",
       submitting: "Sending…",
       errorSummaryTitle: "Please review the following fields:",
       errors: {
@@ -873,12 +768,16 @@ export const en = {
         company: "Please enter your company name.",
         role: "Please enter your role.",
         interest: "Please choose what you are interested in.",
-        message: "Please write a short message (at least 10 characters).",
+        message: "Please briefly describe your workflow (at least 10 characters).",
         consent: "Please agree to the privacy policy so we may process your request.",
       },
-      success: "Your request has been sent.",
+      privacyNoticePre:
+        "For information on how we process your details, please see our ",
+      privacyNoticeLinkLabel: "privacy policy",
+      privacyNoticePost: ".",
+      success: "Your interest has been registered.",
       successDetail:
-        "Thank you — we will get back to you personally within a few days.",
+        "Thank you. We will get back to you personally to arrange an introductory call. This does not yet include access to Mainsches Hub.",
       notConfiguredTitle: "Sending is not available right now",
       notConfiguredBody:
         "The form backend is not configured in this environment. Your message was not sent — please email us directly instead:",
@@ -889,14 +788,19 @@ export const en = {
     faqTitle: "Pilot FAQ",
     faq: [
       {
-        question: "What does the pilot program include?",
+        question: "What happens after I register?",
         answer:
-          "Early access to Mainsches Hub, direct exchange with the founder, and real influence on the roadmap. Scope and conditions are agreed individually per pilot.",
+          "We read your details personally and reply by email. If there is a fit, we arrange a no-obligation introductory call. Registering does not include access to Mainsches Hub.",
       },
       {
-        question: "What happens after I send the form?",
+        question: "What should I tell you for the first call?",
         answer:
-          "You get a personal reply — no automated funnel. If there is a fit, we schedule a conversation about your processes and goals.",
+          "Describe the task that costs you time today and roughly how it works. We do not need customer data or confidential documents; for examples we use fictional data.",
+      },
+      {
+        question: "When can I start a pilot?",
+        answer:
+          "There is no start date yet. First, Mainsches Hub has to be ready for use with real business data. Until then, we show the workflows in demos with sample data.",
       },
     ],
   },
@@ -942,7 +846,7 @@ export const en = {
     heroLabel: "Privacy",
     heroTitle: "Privacy policy",
     heroLede:
-      "This privacy policy explains how mainsches.com handles personal data when you visit the website or use the pilot program contact form.",
+      "This privacy policy describes how mainsches.com processes personal data when you visit the website, submit an enquiry, or use the local suitability check on the Local AI page.",
     cards: [
       {
         label: "Controller",
@@ -956,35 +860,59 @@ export const en = {
         label: "Website visits",
         title: "Technical processing",
         paragraphs: [
-          "When you visit this website, technical connection data may be processed to deliver the site securely and reliably. This can include IP-related request data, browser information, device information, and server logs that are technically necessary for operation and security.",
+          "When you visit this website, technical connection data may be processed to deliver the site securely and reliably. This can include IP-related request data, browser information, device information, and operational logs that are technically necessary for operation and security. This processing runs through the hosting infrastructure; details depend on the active configuration.",
         ],
       },
       {
-        label: "Contact form",
-        title: "Messages you send voluntarily",
+        label: "Pilot program",
+        title: "Pilot program enquiries",
         paragraphs: [
-          "If you use the pilot program form, the submitted data may include your name, email address, company, role, area of interest, and message content. This data is processed to handle your inquiry, reply to your message, and protect the form against spam and abuse.",
+          "If you use the pilot program form, the data you submit may include your name, email address, company, role, area of interest (pilot, partner, or investment), and message content.",
+          "This information is processed to handle your enquiry, reply to you, and protect the form against spam and abuse.",
+        ],
+      },
+      {
+        label: "Services enquiries",
+        title: "Consulting and services enquiries",
+        paragraphs: [
+          "If you use the services enquiry form (including in the dialog on the services page), the data may include your name, email address, optional company name, optional phone number, selected service, the language version of the form, and message content.",
+          "This information is processed to handle your enquiry, reply to you, and protect the form against spam and abuse.",
+        ],
+      },
+      {
+        label: "Suitability check",
+        title: "Local suitability check (Local AI)",
+        paragraphs: [
+          "On the Local AI page you can complete a suitability questionnaire in your browser. Your answers are processed only locally in browser memory. They are not sent to our servers automatically and are not stored persistently.",
+          "If you then request a consultation, you can carry the recommended service into the services enquiry form as a pre-selected option. Data is transmitted only when you explicitly submit that form.",
+        ],
+      },
+      {
+        label: "Email delivery",
+        title: "Notification by email",
+        paragraphs: [
+          "Content and contact details from submitted forms are forwarded by email to the inbox configured for Mainsches (via SMTP, using environment variables on the hosting platform). Notification messages use the configured SMTP address as the sender; your email address is set as the reply-to address for responses.",
         ],
       },
       {
         label: "Anti-spam and security",
-        title: "Protection of the contact form",
+        title: "Protection of the enquiry forms",
         paragraphs: [
-          "The form uses anti-spam measures such as hidden fields, timing checks, and request limitation to detect abuse and maintain service security.",
+          "Both enquiry forms use measures such as hidden fields (honeypot), timing checks, and per-IP submission limits within each server instance to detect abuse and keep the service secure.",
         ],
       },
       {
         label: "Analytics",
         title: "Website analytics",
         paragraphs: [
-          "This website may use Vercel Analytics to understand general website usage and improve performance and content. Analytics information is used in aggregated form to evaluate visits, page views, and overall usage patterns.",
+          "This website may use analytics features provided by the hosting platform (e.g. Vercel Analytics). Whether data is collected, and to what extent, depends on configuration in the Vercel dashboard — please verify there. If enabled, aggregated usage data (e.g. page views and general usage patterns) may help improve performance and content.",
         ],
       },
       {
         label: "Service providers",
         title: "Hosting and infrastructure",
         paragraphs: [
-          "The website is hosted on Vercel. Form processing may also involve supporting infrastructure required to deliver the website and send messages.",
+          "The website is hosted on Vercel. Page delivery, API routes for the forms, and outbound email rely on the server and SMTP infrastructure configured for the deployment.",
         ],
       },
       {
@@ -1009,6 +937,69 @@ export const en = {
         ],
       },
     ],
+  },
+
+  knowledge: {
+    label: "Insights",
+    titleLines: ["Applied AI.", "Real-world insights."],
+    lede: "Technical analysis and insight from building intelligent software and local AI systems.",
+    categories: {
+      benchmarks: "Benchmarks",
+      "local-ai": "Local AI",
+      engineering: "Engineering",
+      practice: "Practical Insights",
+    },
+    readingTime: "{minutes} min read",
+    featured: "Featured",
+    latest: "Latest articles",
+    readArticle: "Read article",
+    searchLabel: "Search articles",
+    searchPlaceholder: "Title, topic or keyword",
+    filterLabel: "Filter by category",
+    filterAll: "All",
+    resultOne: "1 article found",
+    resultMany: "{count} articles found",
+    noResults: "No article matches this selection.",
+    reset: "Reset selection",
+    empty: "The first articles will appear here shortly.",
+    article: {
+      by: "By",
+      published: "Published",
+      updated: "Updated",
+      keyFindings: "Key points",
+      contents: "Contents",
+      environment: "Test environment",
+      testedOn: "Tested on",
+      callouts: {
+        definition: "Definition",
+        measured: "Measured result",
+        observation: "Observation",
+        interpretation: "Interpretation",
+        hypothesis: "Hypothesis",
+        limitation: "Limitation",
+      },
+      chartItem: "Variant",
+      higherIsBetter: "Higher is better",
+      lowerIsBetter: "Lower is better",
+      source: "Source",
+      sources: "Sources",
+      accessed: "accessed",
+      notes: "Notes",
+      note: "Note",
+      backToText: "Back to text",
+      related: "Read next",
+      services: "Relevant services",
+      localAiLink: "Local AI for businesses",
+      assessmentLink: "Local AI assessment",
+      share: "Share",
+      copyLink: "Copy link",
+      copied: "Link copied",
+      copyFailed: "Copying failed. Please use the address bar.",
+      shareNative: "Share via …",
+      shareLinkedIn: "Share on LinkedIn",
+      discussLinkedIn: "Discussion on LinkedIn",
+      tableScrollHint: "Scroll horizontally to see all columns",
+    },
   },
 
   notFound: {

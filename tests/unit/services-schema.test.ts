@@ -52,6 +52,17 @@ describe("servicesRequestSchema", () => {
     }
   });
 
+  it("accepts the new local AI service interests", () => {
+    for (const interest of [
+      "localAiIntegration",
+      "customAiDevelopment",
+    ] as const) {
+      expect(
+        servicesRequestSchema.safeParse({ ...validPayload, interest }).success,
+      ).toBe(true);
+    }
+  });
+
   it("keeps the honeypot out of user-facing field errors", () => {
     const result = servicesRequestSchema.safeParse({
       ...validPayload,

@@ -3,8 +3,8 @@ import { describe, expect, it } from "vitest";
 import { UseCaseSwitcher } from "@/components/home/UseCaseSwitcher";
 import { en } from "@/lib/i18n/dictionaries/en";
 
-const dict = en.home.useCases;
-const plannedLabel = en.common.planned;
+const dict = en.useCasesPage.switcher;
+const plannedLabel = en.common.inDevelopment;
 
 describe("UseCaseSwitcher", () => {
   it("renders a tab for every use case", () => {
@@ -27,19 +27,14 @@ describe("UseCaseSwitcher", () => {
     expect(screen.getByRole("tabpanel")).toHaveTextContent(second.summary);
   });
 
-  it("clearly marks planned connectors as planned", () => {
+  it("presents only the three public use cases", () => {
     render(<UseCaseSwitcher dict={dict} plannedLabel={plannedLabel} />);
-    const planned = dict.cases.find((item) => item.planned);
-    expect(planned).toBeDefined();
-
-    fireEvent.click(
-      screen.getByRole("tab", { name: new RegExp(planned!.title) }),
-    );
-
-    const panel = screen.getByRole("tabpanel");
-    expect(panel).toHaveTextContent(plannedLabel);
-    if (planned!.plannedNote) {
-      expect(panel).toHaveTextContent(planned!.plannedNote);
-    }
+    expect(dict.cases.map((item) => item.id)).toEqual([
+      "orders",
+      "documents",
+      "business-data",
+    ]);
+    expect(screen.queryByRole("tab", { name: /quote|invoice|planned/i })).toBeNull();
+    expect(screen.queryByText(plannedLabel)).toBeNull();
   });
 });

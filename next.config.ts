@@ -37,6 +37,14 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
 
+  /**
+   * Articles are prerendered, but the 404 page renders on demand inside the
+   * shared layout, which reads the article slugs for the language switcher.
+   */
+  outputFileTracingIncludes: {
+    "/*": ["./content/knowledge/**/*"],
+  },
+
   async headers() {
     return [
       {

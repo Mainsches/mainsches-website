@@ -45,6 +45,7 @@ app/
   [locale]/            # de | en — every page exists in both languages
     page.tsx           # homepage (hero + hub console + all sections)
     product/ workflows/ security/ use-cases/ pilot-program/
+    wissen/ insights/             # knowledge area (de | en), articles from content/
     impressum/ datenschutz/       # German-only slugs (404 under /en)
     legal-notice/ privacy/        # English-only slugs (404 under /de)
     [...rest]/         # locale-aware 404
@@ -52,7 +53,9 @@ app/
   api/pilot/route.ts   # mail adapter for the pilot form
   robots.ts sitemap.ts globals.css
 proxy.ts               # root locale negotiation (Accept-Language → /de | /en)
+content/knowledge/     # articles as Markdown, one folder per article
 src/
+  lib/knowledge/       # loads and validates the articles at build time
   lib/i18n/            # typed dictionaries; both languages satisfy one interface
   lib/routes.ts        # single source of truth for slugs + hreflang
   lib/seo.ts           # canonical/hreflang/OG/Twitter builder
@@ -72,6 +75,12 @@ public/                # logo + product assets, AI-privacy.html, app-ads.txt,
 - The language switcher maps the current page to its twin, including the
   localized legal slugs (`/de/impressum` ↔ `/en/legal-notice`,
   `/de/datenschutz` ↔ `/en/privacy`) via `src/lib/routes.ts`.
+
+## Knowledge articles
+
+Articles are published by adding files to `content/knowledge/`; no code changes
+are needed. See `docs/knowledge-publishing.md` and the template in
+`docs/knowledge-article-template/`.
 
 ## Pilot form (SMTP)
 

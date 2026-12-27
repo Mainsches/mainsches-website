@@ -4,12 +4,13 @@ import { useCallback, useRef, useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { ServicesEnquiryDialog } from "@/components/services/ServicesEnquiryDialog";
 import { ButtonLink } from "@/components/ui/Button";
+import { FaqList } from "@/components/ui/FaqList";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/types";
 import type { ServiceInterest } from "@/lib/services/schema";
-import { localePath } from "@/lib/routes";
+import { localePath, SERVICE_OFFER_ANCHORS } from "@/lib/routes";
 
 export function ServicesMainContent({
   dict,
@@ -47,10 +48,25 @@ export function ServicesMainContent({
         <div className="flex w-full flex-col gap-4">
           {page.offers.map((offer, index) => (
             <Reveal key={offer.id} delay={index * 0.05}>
-              <article className="rounded-panel border border-line bg-raised p-6 sm:p-7">
+              <article
+                id={
+                  SERVICE_OFFER_ANCHORS[
+                    offer.id as keyof typeof SERVICE_OFFER_ANCHORS
+                  ] ?? undefined
+                }
+                className={`scroll-mt-24 rounded-panel border p-6 sm:p-7 ${
+                  offer.featured
+                    ? "border-gold-line bg-gold-tint"
+                    : "border-line bg-raised"
+                }`}
+              >
                 <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start lg:gap-8">
                   <div className="flex min-w-0 flex-col gap-3">
-                    <p className="font-mono text-xs tracking-wider text-ink-faint">
+                    <p
+                      className={`font-mono text-xs tracking-wider ${
+                        offer.featured ? "text-gold" : "text-ink-faint"
+                      }`}
+                    >
                       {offer.number}
                     </p>
                     <h3 className="font-display text-xl font-medium text-ink">
@@ -95,6 +111,17 @@ export function ServicesMainContent({
               </article>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      <section className="border-t border-line">
+        <div className="shell flex flex-col gap-10 py-16 sm:py-20">
+          <Reveal>
+            <SectionHeader label="FAQ" title={page.faqTitle} />
+          </Reveal>
+          <Reveal>
+            <FaqList items={page.faq} />
+          </Reveal>
         </div>
       </section>
 

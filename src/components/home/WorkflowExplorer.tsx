@@ -6,12 +6,11 @@ import type { Dictionary } from "@/lib/i18n/types";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import { useRovingTabs } from "@/lib/useRovingTabs";
 
-type FlowDict = Dictionary["home"]["flow"];
+type FlowDict = Dictionary["workflowsPage"]["flow"];
 
 /**
- * Clickable pipeline: Input → Intent/Context → Permission & Scope → Workflow
- * → Local or Cloud AI → Verified Output. Selecting a step explains what
- * happens, why it is controlled, and what the user gains.
+ * Clickable six-step pipeline (labels come from the dictionary). Selecting a
+ * step explains what happens, why it works that way, and what the user gains.
  */
 export function WorkflowExplorer({ dict }: { dict: FlowDict }) {
   const [active, setActive] = useState(0);

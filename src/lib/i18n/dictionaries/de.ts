@@ -9,29 +9,30 @@ export const de = {
     languageLabel: "Sprache",
     menuOpen: "Menü öffnen",
     menuClose: "Menü schliessen",
-    conceptDemo: "Interaktive Konzept-Demo",
-    planned: "Geplant",
+    conceptDemo: "Interaktive Demo · Beispieldaten",
     inDevelopment: "In Entwicklung",
-    productDirection: "Produktausrichtung",
     breadcrumbHome: "Startseite",
     externalLinkHint: "öffnet in neuem Tab",
   },
 
   nav: {
     ariaPrimary: "Hauptnavigation",
-    product: "Produkt",
+    product: "Mainsches Hub",
+    productOverview: "Produktübersicht",
     workflows: "Workflows",
     security: "Sicherheit",
-    useCases: "Use Cases",
+    useCases: "Anwendungsfälle",
+    localAi: "Lokale KI",
+    knowledge: "Wissen",
     services: "Angebot",
     pilot: "Pilotprogramm",
-    homeAria: "Mainsches Hub — Startseite",
+    homeAria: "Mainsches — Startseite",
   },
 
   footer: {
     tagline:
-      "Das AI Operating System, das lokale und cloudbasierte KI, Dateien und adaptive Workflows orchestriert — mit Sicherheit ab Werk.",
-    navigate: "Mainsches Hub",
+      "Mainsches berät Betriebe beim Einsatz lokaler KI und entwickelt dafür Mainsches Hub, ein eigenes System für kleine Betriebe.",
+    navigate: "Navigation",
     company: "Unternehmen",
     legal: "Rechtliches",
     contact: "Kontakt",
@@ -44,39 +45,49 @@ export const de = {
 
   meta: {
     home: {
-      title: "Mainsches Hub — AI Operating System für kontrollierte KI-Arbeit",
+      title: "Mainsches – Lokale KI, Beratung und Mainsches Hub",
       description:
-        "Mainsches Hub orchestriert lokale und Cloud-KI, Dateien und adaptive Workflows in einer kontrollierten Arbeitsoberfläche. Security und Privacy by Design, aus der Schweiz.",
+        "Die Zukunft der KI ist lokal. Mainsches berät Betriebe beim Einsatz lokaler KI auf eigener Hardware und entwickelt Mainsches Hub für kleine Betriebe.",
     },
     product: {
-      title: "Produkt — Was Mainsches Hub ist und wie es funktioniert",
+      title: "Mainsches Hub — lokale KI für kleine Betriebe",
       description:
-        "Mainsches Hub ist ein KI-Betriebssystem: ein Hub, der KI-Modelle, Dateien, Workflows und Aktionen unter expliziten Berechtigungen koordiniert. So ist es aufgebaut.",
+        "Mainsches Hub verbindet lokale KI mit Ihren Unterlagen und Geschäftsdaten, etwa von der Bestellmail zum Auftragsentwurf. Die KI bereitet vor, Sie entscheiden.",
     },
     workflows: {
-      title: "Adaptive KI-Workflows erstellen und verwalten — Mainsches Hub",
+      title: "Von der Bestellmail zum Auftragsentwurf — Mainsches Hub",
       description:
-        "Wiederkehrende Arbeit wird zum adaptiven KI-Workflow: aus echten Aufgaben erstellen, speichern, verwalten und laufend verbessern — unter voller Kontrolle im Mainsches Hub.",
+        "Schritt für Schritt: wie Mainsches Hub eine Bestellung ausliest, die Angaben prüft und als Auftragsentwurf vorlegt. Die Übernahme bestätigen Sie selbst.",
     },
     security: {
-      title: "Sicherheit & Privacy by Design — Mainsches Hub",
+      title: "Sicherheit und Datenwege — Mainsches Hub",
       description:
-        "Lokale Verarbeitung, wo sie passt, explizite Auftragsgrenzen, Berechtigungen und Scope, nachvollziehbare Schritte. Sicherheit als Architektur statt Marketing.",
+        "Wo die KI arbeitet, welche Wege Ihre Daten nehmen und wann Sie bestätigen: So ist Mainsches Hub aufgebaut, verständlich erklärt.",
     },
     useCases: {
-      title: "Use Cases: KI-Orchestrierung für KMU — Mainsches Hub",
+      title: "Anwendungsfälle für lokale KI — Mainsches Hub",
       description:
-        "Dokumente kontrolliert auswerten, wiederkehrende Abläufe als Workflows abbilden, lokale und Cloud-KI je Aufgabe orchestrieren. Realistische Szenarien für KMU.",
+        "Bestellungen vorbereiten, Unterlagen durchsuchen, Geschäftsdaten abfragen: Anwendungsfälle von Mainsches Hub für Selbstständige und kleine Betriebe.",
+    },
+    localAi: {
+      title: "Lokale KI für Unternehmen: Beratung und Umsetzung | Mainsches",
+      description:
+        "Was lokale KI leistet, wo ihre Grenzen liegen und welche Hardware sie braucht. Mit Vergleich zur Cloud, Eignungscheck und Beratung durch Mainsches.",
+    },
+    knowledge: {
+      title: "Wissen: Analysen und Benchmarks zu lokaler KI | Mainsches",
+      description:
+        "Eigene Benchmarks, technische Analysen und Erfahrungen von Mainsches aus der Entwicklung intelligenter Software und lokaler KI-Systeme.",
     },
     services: {
-      title: "Angebot — KI praktisch im Unternehmen | Mainsches",
+      title: "Angebot — lokale KI & Tool-Beratung | Mainsches",
       description:
-        "Mainsches unterstützt Unternehmen bei KI-Potenzialanalyse, Tool-Beratung, Einsteigerkursen, Automatisierung wiederkehrender Aufgaben und KI-gestützten Webseiten.",
+        "Mainsches berät Betriebe und Teams zu lokaler KI und KI-Tools und bietet Potenzialanalysen, Einsteigerkurse, Automatisierung und KI-gestützte Webseiten.",
     },
     pilot: {
-      title: "Pilotprogramm — früher Zugang zu Mainsches Hub",
+      title: "Pilotprogramm — Mainsches Hub mitgestalten",
       description:
-        "Jetzt am Mainsches-Hub-Pilotprogramm teilnehmen: früher Zugang für kleine und mittlere Unternehmen sowie ein direkter Draht für strategische Partner und Investoren.",
+        "Welcher Arbeitsschritt kostet Sie jede Woche Zeit? Melden Sie Ihr Interesse am Pilotprogramm von Mainsches Hub an. Für kleine Betriebe, Partner und Investoren.",
     },
     legal: {
       title: "Impressum — Mainsches",
@@ -86,347 +97,133 @@ export const de = {
     privacy: {
       title: "Datenschutzerklärung — Mainsches",
       description:
-        "Wie mainsches.com mit personenbezogenen Daten umgeht: Websitebesuche, Pilotprogramm-Formular, Hosting und Ihre Rechte.",
+        "Wie mainsches.com personenbezogene Daten verarbeitet: Websitebesuche, Anfrageformuläre, lokaler Eignungscheck, Hosting und Ihre Rechte.",
     },
   },
 
   home: {
     hero: {
-      eyebrow: "AI Operating System",
-      titlePre: "KI, Dateien und Workflows.",
-      titleGold: "Ein Hub",
-      titlePost: "mit Kontrolle.",
-      lede: "Mainsches Hub orchestriert lokale und cloudbasierte KI-Modelle, Ihre Dateien und adaptive Workflows in einer kontrollierten Arbeitsoberfläche. Sicherheit und Datenschutz sind Teil des Systems — nicht nachgerüstet.",
+      eyebrow: "Mainsches · Unsere Vision",
+      titlePre: "Die Zukunft der KI ist",
+      titleGold: "lokal.",
+      lede: "Wir wollen, dass jedes Unternehmen KI auf der eigenen Hardware nutzen kann. Dafür entwickeln wir Mainsches Hub und beraten Sie beim Einsatz lokaler KI in Ihrem Betrieb.",
       ctaPrimary: "Mainsches Hub entdecken",
-      ctaSecondary: "Pilotprogramm",
+      ctaSecondary: "Beratung zu lokaler KI",
     },
 
-    whatIsOs: {
-      label: "Was ist ein AI Operating System?",
-      title: "Eine Kontrollschicht zwischen Ihrer Arbeit und der KI.",
-      definition:
-        "Ein AI Operating System koordiniert KI-Modelle, Dateien, Workflows und Aktionen an einem Ort. Es entscheidet — innerhalb Ihrer Regeln —, welches Modell wo läuft, welche Daten ein Auftrag berühren darf und wie Ergebnisse zurückkommen. Genau dafür wird Mainsches Hub gebaut.",
-      points: [
+    heroDiagram: {
+      documents: "Unterlagen",
+      emails: "E-Mails",
+      knowledge: "Wissen",
+      businessData: "Geschäftsdaten",
+      ariaLabel:
+        "Lokale KI im Zentrum: Unterlagen, E-Mails, Wissen und Geschäftsdaten aus dem Betrieb fliessen in ein lokales Intelligenzsystem. Die Kontrolle bleibt im Unternehmen.",
+    },
+
+    localAi: {
+      label: "Lokale KI",
+      title: "Was wird mit lokaler KI möglich?",
+      lede: "Bei lokaler KI arbeitet das Sprachmodell auf einem Rechner oder Server in Ihrem Betrieb.",
+      examples: [
         {
-          title: "Ein zentraler Hub",
-          body: "Modelle, Dateien, Workflows und Aktionen treffen sich in einer Oberfläche — statt in verstreuten Tools und Browser-Tabs.",
+          area: "Wissen erhalten",
+          question: "«Wie haben wir das beim letzten Auftrag gelöst?»",
+          body: "Aus Projektberichten und Notizen lassen sich frühere Entscheidungen wiederfinden.",
         },
         {
-          title: "Kontrollierte Modellwahl",
-          body: "Lokale und Cloud-KI werden pro Aufgabe zugewiesen. Sensible Arbeit kann auf der eigenen Hardware bleiben.",
+          area: "Dokumente verstehen",
+          question: "«Welche Toleranz steht im Datenblatt?»",
+          body: "Eine Antwort mit Fundstelle hilft, die Angabe im Original nachzuprüfen.",
         },
         {
-          title: "Workflows, die leben",
-          body: "Wiederkehrende Arbeit wird zum Workflow, den Sie speichern, verwalten und laufend verbessern.",
-        },
-        {
-          title: "Grenzen ab Werk",
-          body: "Berechtigungen und Scopes sind Systemfunktionen — keine Richtlinien auf Papier.",
+          area: "Arbeit vorbereiten",
+          question: "«Was fehlt noch für die Offerte?»",
+          body: "KI kann Angaben aus einer Anfrage ordnen und offene Punkte für eine Rückfrage sammeln.",
         },
       ],
-      diagram: {
-        hub: "Mainsches Hub",
-        localAi: "Lokale KI",
-        cloudAi: "Cloud-KI",
-        files: "Dateien",
-        workflows: "Workflows",
-        actions: "Aktionen",
-        connectors: "Connectoren",
-        connectorsPlanned: "geplant",
-        ariaLabel:
-          "Systemdiagramm: Mainsches Hub im Zentrum, verbunden mit lokaler KI, Cloud-KI, Dateien, Workflows, Aktionen und geplanten Connectoren.",
-      },
+      pageLink: "Lokale KI verständlich erklärt, mit Eignungscheck",
+    },
+
+    hub: {
+      label: "Unser Produkt",
+      title: "Mainsches Hub",
+      tagline: "KI bereitet vor. Software prüft. Sie entscheiden.",
+      lede: "Mit Mainsches Hub entwickeln wir ein System für Selbstständige und kleine Betriebe. Es verbindet lokale KI mit Ihren Unterlagen und Geschäftsdaten. Wie das im Alltag aussehen kann, zeigt die interaktive Demo.",
+      statusNote:
+        "Mainsches Hub ist in Entwicklung und noch nicht für den Einsatz mit echten Geschäftsdaten freigegeben.",
+      visionNote:
+        "Unser Ziel ist ein durchgängiger Ablauf von der ersten Anfrage bis zur Zahlung. Sie entscheiden, wann aus einem Vorschlag ein verbindlicher Auftrag wird.",
+      productLink: "Mehr über Mainsches Hub",
+      pilotLink: "Pilotinteresse anmelden",
     },
 
     console: {
-      label: "Der Hub in Aktion",
-      title: "Vom Ziel zum nachvollziehbaren Ergebnis.",
-      lede: "Wählen Sie ein Szenario und sehen Sie, wie der Hub Kontext erkennt, einen Workflow vorschlägt, das passende Modell zuweist und ein nachvollziehbares Ergebnis liefert.",
-      windowTitle: "Mainsches Hub — Console",
-      scenarioGroupLabel: "Szenario wählen",
-      stepLabels: {
-        goal: "Ziel",
-        context: "Kontext",
-        workflow: "Workflow",
-        model: "Modell",
-        result: "Ergebnis",
-      },
-      routingLocal: "Lokales Modell — Dateien bleiben auf diesem Gerät",
-      routingCloud: "Cloud-Modell — läuft innerhalb eines freigegebenen Scopes",
-      routingHybrid: "Lokal zuerst — Cloud nur mit Freigabe",
+      windowTitle: "Mainsches Hub",
+      scenarioGroupLabel: "Beispiel wählen",
+      decisionLabel: "Ihre Entscheidung",
       statusRunning: "läuft",
-      statusDone: "fertig",
       replay: "Erneut abspielen",
       scenarios: [
         {
-          id: "contracts",
-          chip: "Verträge prüfen",
-          goal: "Alle Verträge im Ordner Q3 zusammenfassen",
-          context: "14 PDF-Dateien erkannt · lokaler Ordner",
-          workflow: "Dokumentenprüfung — Zusammenfassung mit Quellenbezug",
-          routing: "local",
-          routingNote:
-            "Sensible Dokumente — der Auftrag ist fest an lokale KI gebunden.",
-          result:
-            "Zusammenfassung pro Vertrag, zentrale Klauseln markiert, jeder Schritt protokolliert.",
+          id: "order",
+          chip: "Bestellung vorbereiten",
+          steps: [
+            { label: "Aufgabe", text: "Bestellung vorbereiten" },
+            { label: "Eingang", text: "Bestellung der Muster Haustechnik GmbH" },
+            { label: "Positionen", text: "Drei Artikel mit Mengen erfasst" },
+            {
+              label: "Abgleich",
+              text: "Kunde und Artikel mit den Stammdaten abgeglichen",
+            },
+            { label: "Ergebnis", text: "Auftragsentwurf bereit für Ihre Prüfung" },
+          ],
+          decision:
+            "Sie prüfen die drei Positionen und übernehmen den Entwurf oder verwerfen ihn. Ohne Ihre Bestätigung entsteht kein Auftrag.",
         },
-        {
-          id: "report",
-          chip: "Monatsreport",
-          goal: "Den monatlichen Management-Report vorbereiten",
-          context: "Tabelle und Sitzungsnotizen erkannt",
-          workflow: "Wiederkehrender Report — nutzt die Struktur des Vormonats",
-          routing: "cloud",
-          routingNote:
-            "Freigegebener Scope: Struktur und Formulierung, keine Rohdaten-Exporte.",
-          result:
-            "Report-Entwurf bereit zur Durchsicht, Änderungen pro Schritt nachvollziehbar.",
-        },
-        {
-          id: "workflow",
-          chip: "Workflow erstellen",
-          goal: "Unsere Onboarding-Checkliste als Workflow abbilden",
-          context: "Schritte aus Ihrer Beschreibung erfasst",
-          workflow: "Neuer Workflow-Entwurf — vor dem ersten Lauf anpassbar",
-          routing: "hybrid",
-          routingNote:
-            "Läuft standardmässig lokal; Cloud-Schritte brauchen eine Freigabe.",
-          result: "Wiederverwendbarer Workflow, gespeichert in Ihrer Bibliothek.",
-        },
-      ],
-      reducedMotionNote:
-        "Animationen richten sich nach Ihrer Systemeinstellung für Bewegung.",
-    },
-
-    localCloud: {
-      label: "Lokale und Cloud-KI",
-      title: "Das Modell folgt den Daten — nicht umgekehrt.",
-      lede: "Manche Arbeit gehört auf die eigene Hardware. Andere profitiert von mehr Rechenleistung. Mainsches Hub lässt Sie das pro Aufgabe entscheiden — und setzt die Entscheidung durch.",
-      localTitle: "Lokale KI",
-      localPoints: [
-        "Dateien können auf der eigenen Hardware verarbeitet werden",
-        "Geeignet für Verträge, Personaldossiers und interne Dokumente",
-        "Kernaufgaben funktionieren ohne Cloud-Abhängigkeit",
-      ],
-      cloudTitle: "Cloud-KI",
-      cloudPoints: [
-        "Zusätzliche Kapazität für grosse oder komplexe Aufträge",
-        "Läuft nur innerhalb eines explizit freigegebenen Scopes",
-        "Eine Option, die Sie wählen — nie ein erzwungener Standard",
-      ],
-      note: "Sie definieren die Regel einmal. Der Hub wendet sie auf jeden Auftrag an.",
-    },
-
-    adaptive: {
-      label: "Adaptive Workflows",
-      title: "Workflows, die sich Ihrer Arbeit anpassen.",
-      lede: "Prompts sind Einwegartikel. Workflows verzinsen sich. Mainsches Hub macht aus wiederkehrender Arbeit Strukturen, die Ihnen gehören.",
-      points: [
-        {
-          title: "Aus echten Aufgaben erstellen",
-          body: "Ein Workflow entsteht aus tatsächlicher Arbeit — einem Ziel, einem Dokumentenbestand, einer Routine. Nicht auf dem Reissbrett.",
-        },
-        {
-          title: "Speichern und verwalten",
-          body: "Ihre Workflows liegen in einer Bibliothek: benannt, geordnet, bereit für den nächsten Lauf.",
-        },
-        {
-          title: "Laufend verfeinern",
-          body: "Schritte anpassen, Scopes schärfen, Modelle tauschen. Der Workflow wird mit jeder Iteration besser.",
-        },
-      ],
-      moreLink: "Adaptive Workflows im Detail",
-    },
-
-    flow: {
-      label: "So läuft ein Auftrag",
-      title: "Sechs Schritte. Jeder rechenschaftspflichtig.",
-      lede: "Wählen Sie einen Schritt und sehen Sie, was passiert, warum es kontrolliert wird und was Sie davon haben.",
-      stepListLabel: "Workflow-Schritte",
-      whatLabel: "Was passiert",
-      whyLabel: "Warum kontrolliert",
-      benefitLabel: "Ihr Nutzen",
-      steps: [
-        {
-          id: "input",
-          name: "Input",
-          what: "Ein Ziel, eine Frage oder Dateien starten den Auftrag.",
-          why: "Ohne Ihren expliziten Start läuft nichts.",
-          benefit: "Sie bleiben der Auslöser — immer.",
-        },
-        {
-          id: "intent",
-          name: "Intent & Kontext",
-          what: "Der Hub erkennt die Aufgabe und sammelt nur den relevanten Kontext.",
-          why: "Aufträge sehen die Daten, die sie brauchen — nicht alles, was Sie haben.",
-          benefit: "Keine blinde Verarbeitung Ihrer Umgebung.",
-        },
-        {
-          id: "scope",
-          name: "Berechtigung & Scope",
-          what: "Der Auftrag erhält explizite Grenzen: Daten, Aktionen, Modellklasse.",
-          why: "Grenzen setzt das System durch — nicht das Vertrauen.",
-          benefit: "Sensible Daten bleiben in ihrem Scope.",
-        },
-        {
-          id: "workflow",
-          name: "Workflow",
-          what: "Ein passender Workflow wird vorgeschlagen — oder Sie wählen einen aus Ihrer Bibliothek.",
-          why: "Wiederholbare Struktur schlägt einmaliges Prompten.",
-          benefit: "Qualität, die sich mit jedem Lauf aufbaut.",
-        },
-        {
-          id: "model",
-          name: "Lokale oder Cloud-KI",
-          what: "Der Auftrag läuft auf einem lokalen Modell oder einem freigegebenen Cloud-Modell.",
-          why: "Die Modellwahl folgt der Sensibilität der Daten.",
-          benefit: "Datenschutz ohne Verzicht auf Leistung.",
-        },
-        {
-          id: "output",
-          name: "Verifizierter Output",
-          what: "Ergebnisse kommen mit Status und Schritt-für-Schritt-Historie zurück.",
-          why: "Jeder Schritt bleibt im Nachhinein nachvollziehbar.",
-          benefit: "Ergebnisse, die Sie vertreten können — intern wie extern.",
-        },
-      ],
-    },
-
-    useCases: {
-      label: "Use Cases",
-      title: "Gebaut für die Arbeit, die in Unternehmen wirklich anfällt.",
-      lede: "Realistische Szenarien für kleine und mittlere Unternehmen — keine Science-Fiction.",
-      tabsLabel: "Use-Case-Auswahl",
-      cases: [
         {
           id: "documents",
-          title: "Dokumente & Dateien",
-          summary:
-            "Verträge, Berichte und interne Dokumente kontrolliert auswerten — lokal, wo es darauf ankommt.",
-          points: [
-            "Zusammenfassungen mit Quellenbezug",
-            "Vergleiche über Dokumentbestände",
-            "Lokale Verarbeitung für sensibles Material",
+          chip: "Unterlagen durchsuchen",
+          steps: [
+            { label: "Aufgabe", text: "Unterlagen durchsuchen" },
+            {
+              label: "Frage",
+              text: "«Welche Zahlungsfrist gilt im Rahmenvertrag mit der Muster AG?»",
+            },
+            { label: "Quellen", text: "Rahmenvertrag und Nachtrag gefunden" },
+            { label: "Fundstelle", text: "Rahmenvertrag, Seite 3, Abschnitt Zahlung" },
+            { label: "Ergebnis", text: "«30 Tage netto», mit Fundstelle" },
           ],
+          decision: "Sie öffnen die Fundstelle und prüfen die Angabe im Original.",
         },
         {
-          id: "processes",
-          title: "Wiederkehrende Abläufe",
-          summary:
-            "Monatsreports, Checklisten, wiederkehrende Analysen: einmal als Workflow abbilden, bei Bedarf ausführen.",
-          points: [
-            "Gleiche Struktur, aktuelle Daten",
-            "Schritte bleiben sichtbar und anpassbar",
-            "Weniger Copy-Paste zwischen Tools",
+          id: "business-data",
+          chip: "Geschäftsdaten abfragen",
+          steps: [
+            { label: "Aufgabe", text: "Geschäftsdaten abfragen" },
+            {
+              label: "Frage",
+              text: "«Welche Aufträge der Muster AG sind noch offen?»",
+            },
+            { label: "Daten", text: "Kunden- und Auftragsdaten durchsucht" },
+            { label: "Treffer", text: "Zwei offene Aufträge gefunden" },
+            { label: "Ergebnis", text: "Übersicht mit Datum und Betrag" },
           ],
-        },
-        {
-          id: "orchestration",
-          title: "Lokal & Cloud orchestrieren",
-          summary:
-            "Jede Aufgabe bekommt das passende Modell: lokal für Sensibles, Cloud für Rechenintensives — per Regel, nicht per Gewohnheit.",
-          points: [
-            "Modellzuweisung pro Aufgabe",
-            "Freigegebene Scopes für Cloud-Aufträge",
-            "Ein Ort zeigt, was wo lief",
-          ],
-        },
-        {
-          id: "own-workflows",
-          title: "Eigene Workflows",
-          summary:
-            "Eine Workflow-Bibliothek, die zu Ihrem Unternehmen passt: erstellen, speichern, verwalten, verfeinern.",
-          points: [
-            "Aus echten Aufgaben starten",
-            "Ordnen und wiederverwenden",
-            "Mit jeder Iteration besser",
-          ],
-        },
-        {
-          id: "connectors",
-          title: "Mail- & Service-Connectoren",
-          summary:
-            "Connectoren für Mail und weitere Dienste sind in Entwicklung. Sie folgen demselben Berechtigungs- und Scope-Modell wie alles andere im Hub.",
-          points: [
-            "Mail-Connectoren — geplant",
-            "Connectoren für weitere Dienste — geplant",
-            "Dieselben kontrollierten Grenzen wie im Kern",
-          ],
-          planned: true,
-          plannedNote: "In Entwicklung — nicht Teil des aktuellen Produktkerns.",
+          decision: "Sie entscheiden, welchen Auftrag Sie zuerst nachfassen.",
         },
       ],
-      moreLink: "Alle Use Cases",
     },
 
-    security: {
-      label: "Security & Privacy by Design",
-      title: "Sicherheit ist die Architektur, nicht die Feature-Liste.",
-      lede: "Mainsches Hub ist so entworfen, dass Kontrolle strukturell ist: was läuft, wo es läuft und was es berühren darf.",
-      items: [
-        {
-          title: "Lokale Verarbeitung, wo sie passt",
-          body: "Sensible Dateien können auf der eigenen Hardware verarbeitet werden, statt das Unternehmen zu verlassen.",
-        },
-        {
-          title: "Explizite Auftragsgrenzen",
-          body: "Jeder Auftrag läuft innerhalb definierter Grenzen — keine stille Ausweitung dessen, was eine Aufgabe darf.",
-        },
-        {
-          title: "Berechtigungen & Scope",
-          body: "Datenzugriff, Aktionen und Modellklasse sind pro Auftrag begrenzt und werden vom System durchgesetzt.",
-        },
-        {
-          title: "Nachvollziehbare Schritte",
-          body: "Workflow-Schritte werden aufgezeichnet — Sie können rekonstruieren, was passiert ist und warum.",
-        },
-        {
-          title: "Privacy by Design",
-          body: "Datenminimierung ist Konstruktionsprinzip: Aufträge sehen, was sie brauchen. Nicht mehr.",
-        },
-        {
-          title: "Cloud als Wahl",
-          body: "Cloud-Modelle liefern Kapazität, wenn Sie es wollen — sie sind nie eine erzwungene Abhängigkeit.",
-        },
-      ],
-      disclaimer:
-        "Diese Punkte beschreiben Architektur und Designziele des Produkts. Mainsches beansprucht zum jetzigen Zeitpunkt keine externen Zertifizierungen oder Audits.",
-      moreLink: "Sicherheit im Detail",
-    },
-
-    status: {
-      label: "Produktstatus",
-      title: "Was es gibt, was geplant ist — klar getrennt.",
-      lede: "Mainsches Hub ist in aktiver Entwicklung. Hier steht, wofür das Produkt gebaut wird — und was noch vor uns liegt.",
-      nowTitle: "Produktausrichtung — daran wird gebaut",
-      nowItems: [
-        "Orchestrierung lokaler und cloudbasierter KI-Modelle",
-        "Adaptive Workflows: erstellen, speichern, verwalten, verfeinern",
-        "Lokale Dateiverarbeitung",
-        "Berechtigungen, Scopes und nachvollziehbare Schritte",
-        "Security und Privacy by Design",
-      ],
-      plannedTitle: "Geplant — in Entwicklung",
-      plannedItems: ["Mail-Connectoren", "Connectoren für weitere Dienste"],
-      visionNote:
-        "Das Ziel: Mainsches Hub wird die Kontrollschicht für die tägliche KI-Arbeit in Unternehmen — ein Ort, an dem KI mit Erlaubnis handelt, nicht aus Voreinstellung.",
-    },
-
-    pilotCta: {
-      label: "Pilotprogramm",
-      title: "Gestalten Sie den Hub, bevor ihn alle nutzen.",
-      lede: "Wir öffnen Mainsches Hub für eine kleine Gruppe von Pilotunternehmen, strategischen Partnern und Investoren.",
-      bullets: [
-        "Früher Zugang mit direktem Einfluss auf die Roadmap",
-        "Direkter Draht zum Gründer — keine Ticket-Warteschlangen",
-        "Für KMU, strategische Partner und Investoren",
-      ],
-      cta: "Für das Pilotprogramm bewerben",
+    consulting: {
+      label: "Angebot",
+      title: "Wo lohnt sich lokale KI für Ihren Betrieb?",
+      lede: "Beginnen wir mit einer Aufgabe, die Ihnen jede Woche Zeit kostet. Gemeinsam prüfen wir, welche Daten, Geräte und Werkzeuge dafür nötig sind und wie sich die Idee mit einem Beispiel testen lässt.",
+      cta: "Zur Beratung für lokale KI",
+      allServicesLink: "Alle Leistungen ansehen",
     },
 
     otherProducts: {
       label: "Weitere Produkte von Mainsches",
-      title: "Fokussierte Apps aus derselben Werkstatt.",
+      title: "Weitere Produkte von Mainsches",
       lede: "Eigenständige Produkte von Mainsches — unabhängig von Mainsches Hub.",
       mobileAppTag: "Mobile App",
       webAppTag: "Web-App",
@@ -442,90 +239,80 @@ export const de = {
 
     faq: {
       label: "FAQ",
-      title: "Kurze Antworten auf die wichtigen Fragen.",
+      title: "Häufige Fragen zum Einstieg.",
       items: [
+        {
+          question: "Was bedeutet lokale KI?",
+          answer:
+            "Bei lokaler KI arbeitet das Sprachmodell auf einem Rechner oder Server in Ihrem Betrieb. Ihre Texte und Unterlagen müssen dafür nicht an einen externen KI-Dienst gehen.",
+        },
+        {
+          question: "Welche Aufgaben eignen sich für den Einstieg?",
+          answer:
+            "Gut geeignet sind wiederkehrende Aufgaben mit viel Text, etwa Unterlagen durchsuchen, Anfragen ordnen oder Bestellungen vorbereiten. Am besten beginnen wir mit einer Aufgabe, die Ihnen jede Woche Zeit kostet.",
+        },
+        {
+          question: "Brauche ich dafür einen neuen Computer?",
+          answer:
+            "Nicht unbedingt. Ob Ihre Geräte genügen, hängt vom Modell, von der Textmenge und von der Aufgabe ab. Das prüfen wir gemeinsam an einem konkreten Beispiel.",
+        },
         {
           question: "Was ist Mainsches Hub?",
           answer:
-            "Mainsches Hub ist ein AI Operating System für Unternehmen. Es orchestriert lokale und cloudbasierte KI-Modelle, Dateien und adaptive Workflows in einer kontrollierten Arbeitsoberfläche — mit Berechtigungen und Nachvollziehbarkeit ab Werk.",
+            "Mainsches Hub ist unser eigenes System für Selbstständige und kleine Betriebe. Es verbindet lokale KI mit Ihren Unterlagen und Geschäftsdaten. Den aktuellen Stand erklären wir auf der Produktseite.",
         },
         {
-          question: "Was bedeutet „AI Operating System“?",
+          question: "Kann ich mich unabhängig von Mainsches Hub beraten lassen?",
           answer:
-            "Eine Kontrollschicht zwischen Ihrer Arbeit und den KI-Modellen: Sie koordiniert Modelle, Dateien, Workflows und Aktionen und setzt durch, welches Modell wo läuft, welche Daten ein Auftrag berühren darf und wie Ergebnisse zurückkommen.",
-        },
-        {
-          question: "Lokal oder Cloud — wer entscheidet?",
-          answer:
-            "Sie, pro Aufgabe. Sensible Arbeit kann fest an lokale Modelle auf eigener Hardware gebunden werden; Cloud-Modelle laufen nur innerhalb eines freigegebenen Scopes. Der Hub setzt Ihre Regel durch.",
-        },
-        {
-          question: "Wie verarbeitet Mainsches Hub Dateien?",
-          answer:
-            "Dateien können direkt auf der eigenen Hardware verarbeitet werden — etwa für Zusammenfassungen oder Vergleiche mit Quellenbezug. Cloud-Modelle kommen nur zum Einsatz, wenn Sie einen Schritt ausdrücklich dafür freigeben.",
-        },
-        {
-          question: "Wie werden Berechtigungen und Scope kontrolliert?",
-          answer:
-            "Jeder Auftrag erhält explizite Grenzen: welche Daten er lesen darf, welche Aktionen er ausführen darf und welche Modellklasse er nutzt. Das System setzt diese Grenzen durch, und jeder Schritt bleibt nachvollziehbar.",
-        },
-        {
-          question: "Kann ich eigene Workflows erstellen?",
-          answer:
-            "Ja. Workflows entstehen aus echten Aufgaben, werden in einer Bibliothek gespeichert und laufend verfeinert — sie sind Kernkonzept des Produkts, kein Zusatzmodul.",
-        },
-        {
-          question: "Ist Mainsches Hub heute verfügbar?",
-          answer:
-            "Mainsches Hub ist in aktiver Entwicklung. Der Zugang läuft aktuell über das Pilotprogramm für kleine und mittlere Unternehmen, Partner und Investoren.",
+            "Ja. Die Beratung zu lokaler KI, KI-Tools und Automatisierung setzt Mainsches Hub nicht voraus. Jede Leistung lässt sich einzeln anfragen.",
         },
       ],
     },
   },
 
   product: {
-    heroLabel: "Produkt",
-    heroTitle: "Ein Hub, der KI als System versteht — nicht als Chatfenster.",
+    heroLabel: "Mainsches Hub",
+    heroTitle: "Mainsches Hub: lokale KI für den Alltag kleiner Betriebe.",
     heroLede:
-      "Mainsches Hub verbindet Modell-Orchestrierung, Dateiverarbeitung, Workflows und Berechtigungen in einer Arbeitsoberfläche. Diese Seite erklärt die Bausteine und ihr Zusammenspiel.",
-    areasTitle: "Die vier Bausteine",
+      "Mit Mainsches Hub entwickeln wir ein System für Selbstständige und kleine Betriebe. Es verbindet lokale KI mit Ihren Unterlagen und Geschäftsdaten. Zum aktuellen Stand: Mainsches Hub läuft als Prototyp auf einem einzelnen Rechner, und wir zeigen ihn mit Beispieldaten. Für den Einsatz mit echten Geschäftsdaten ist er noch nicht freigegeben.",
+    areasTitle: "Was Mainsches Hub zeigt",
     areas: [
       {
-        title: "Orchestrierung",
-        body: "Der Hub weist jeden Auftrag einem lokalen oder Cloud-Modell zu — nach Ihren Regeln zu Sensibilität, Umfang und Aufgabentyp. Eine Entscheidungsschicht statt Tool-Bauchgefühl.",
+        title: "Von der Bestellmail zum Auftragsentwurf",
+        body: "Eine Bestellung kommt per E-Mail an. Die lokale KI liest Kunde, Artikel und Mengen aus. Die Software prüft jede Angabe am Text und gleicht Kunden und Artikel mit Ihren Stammdaten ab. Den Auftragsentwurf prüfen Sie und entscheiden über die Übernahme.",
       },
       {
-        title: "Dateien",
-        body: "Lokale Dateien sind erstklassige Bürger: Der Hub kann Dokumente auf der eigenen Hardware verarbeiten, Quellenbezüge behalten und prüfbare Ergebnisse liefern.",
+        title: "Fragen an Unterlagen",
+        body: "Sie stellen eine Frage an Ihre Dokumente. Die Antwort nennt ihre Fundstelle, damit Sie die Angabe im Original nachprüfen können.",
       },
       {
-        title: "Workflows",
-        body: "Wiederkehrende Arbeit wird zum gespeicherten Workflow mit sichtbaren Schritten. Workflows entstehen aus echten Aufgaben und werden laufend verfeinert — Adaptivität ist der Kern.",
+        title: "Geschäftsdaten abfragen",
+        body: "Kunden-, Artikel- und Auftragsdaten lassen sich direkt abfragen, statt Listen von Hand zu durchsuchen.",
       },
       {
-        title: "Berechtigungen & Scope",
-        body: "Jeder Auftrag trägt explizite Grenzen: welche Daten, welche Aktionen, welche Modellklasse. Das System setzt sie durch; kein Auftrag erweitert sich stillschweigend selbst.",
+        title: "Lokale KI, Ihre Modellwahl",
+        body: "Das Sprachmodell läuft auf Ihrem eigenen Rechner. Welches Modell zum Einsatz kommt, wählen Sie selbst.",
       },
     ],
-    workflowsLink: "Mehr zu adaptiven Workflows",
-    securityLink: "Zum Sicherheitsmodell",
+    workflowsLink: "Den Ablauf einer Bestellung ansehen",
+    securityLink: "Datenwege und Sicherheit",
     principlesTitle: "Designprinzipien",
     principles: [
       {
-        title: "Kontrolle vor Bequemlichkeit",
-        body: "Komfort zählt — aber nie auf Kosten des Wissens, was wo läuft. Voreinstellungen sind konservativ; Erweiterungen sind explizit.",
+        title: "Der Mensch entscheidet",
+        body: "Die KI bereitet vor, die Software prüft, die Übernahme bestätigen Sie. Kein Entwurf wird stillschweigend zum Auftrag.",
       },
       {
-        title: "Lokal ist vollwertig",
-        body: "Lokale KI ist kein Demo-Modus. Kernaufgaben sind dafür ausgelegt, auf Ihrer Hardware zu funktionieren — ohne Cloud-Konto als Voraussetzung.",
+        title: "Lokal als Grundlage",
+        body: "Das Sprachmodell arbeitet auf Ihrem eigenen Rechner. Ob ein Modell für eine Aufgabe genügt, hängt von Modell, Textumfang und Hardware ab.",
       },
       {
-        title: "Nachvollziehbarkeit als Funktion",
-        body: "Ein Ergebnis, das sich nicht rekonstruieren lässt, ist ein Risiko. Schritte, Scopes und Modellwahl werden festgehalten, damit Output vertretbar bleibt.",
+        title: "Prüfen statt blind vertrauen",
+        body: "Ausgelesene Angaben werden am Text geprüft, Antworten aus Dokumenten nennen ihre Fundstelle.",
       },
       {
-        title: "Ehrliche Produktkommunikation",
-        body: "Was geplant ist, heisst geplant. Mail- und Service-Connectoren sind in Entwicklung und werden genau so kommuniziert.",
+        title: "Unser Zukunftsbild",
+        body: "Langfristig soll Mainsches Hub eine Art «AI Operating System» für kleine Betriebe werden: ein durchgängiger Ablauf von der ersten Anfrage bis zur Zahlung. Das ist unser Ziel, keine heutige Funktion.",
       },
     ],
     faqTitle: "Produkt-FAQ",
@@ -533,229 +320,284 @@ export const de = {
       {
         question: "Ist Mainsches Hub ein Chatbot?",
         answer:
-          "Nein. Ein Chat kann Teil der Oberfläche sein, aber das Produkt ist die Kontrollschicht darunter: Modell-Orchestrierung, Workflows, Berechtigungen und nachvollziehbare Ausführung.",
+          "Nein. Ein Chat gehört zur Oberfläche, im Zentrum stehen aber konkrete Abläufe wie das Vorbereiten einer Bestellung. Die KI liest aus, die Software prüft, und Sie entscheiden.",
       },
       {
         question: "Welche KI-Modelle nutzt Mainsches Hub?",
         answer:
-          "Die Architektur ist modell-agnostisch: lokale Modelle auf Ihrer Hardware und Cloud-Modelle innerhalb freigegebener Scopes. Konkrete Modell-Setups hängen von Ihrer Umgebung ab und werden im Pilotprogramm besprochen.",
+          "Mainsches Hub arbeitet mit lokalen Modellen, die Sie selbst auswählen. Nicht jedes Modell und nicht jeder Rechner eignet sich für jede Aufgabe.",
       },
       {
-        question: "Für wen ist Mainsches Hub gedacht?",
+        question: "Wählt der Hub das Modell oder den Ablauf selbst?",
         answer:
-          "Primär für kleine und mittlere Unternehmen, die KI-Hebel wollen, ohne die Kontrolle über ihre Daten abzugeben — sowie für Partner und Investoren, die diese Zukunft mitbauen wollen.",
+          "Nein. Das Modell wählen Sie. Die Abläufe sind vorgegeben, etwa das Vorbereiten einer Bestellung; eigene Abläufe lassen sich im Hub nicht frei zusammenstellen.",
+      },
+      {
+        question: "Kann ich Mainsches Hub schon mit echten Geschäftsdaten nutzen?",
+        answer:
+          "Noch nicht. Aktuell zeigen wir Mainsches Hub in Kennenlerngesprächen und Demos mit Beispieldaten. Ihr Interesse am Pilotprogramm können Sie bereits heute anmelden.",
       },
     ],
-    cta: "Zum Pilotprogramm",
+    cta: "Interesse anmelden",
   },
 
   workflowsPage: {
     heroLabel: "Workflows",
-    heroTitle: "Adaptive Workflows: Struktur, die Ihre Arbeit lernt.",
+    heroTitle: "Von der Bestellmail zum Auftragsentwurf.",
     heroLede:
-      "Ein Prompt löst eine Aufgabe einmal. Ein Workflow löst sie jedes Mal — sichtbar, wiederholbar und unter Ihrer Kontrolle. Im Mainsches Hub werden Workflows erstellt, gespeichert, verwaltet und verfeinert.",
-    lifecycleTitle: "Der Workflow-Lebenszyklus",
-    lifecycle: [
-      {
-        step: "01",
-        title: "Erstellen",
-        body: "Ausgangspunkt ist eine echte Aufgabe: ein Ziel, ein Dokumentenordner, eine Routine. Der Hub schlägt eine erste Struktur vor — Sie formen sie.",
-      },
-      {
-        step: "02",
-        title: "Ausführen",
-        body: "Jeder Lauf weist Modelle innerhalb Ihrer Regeln zu und hält jeden Schritt sichtbar. Keine Blackbox-Ausführung.",
-      },
-      {
-        step: "03",
-        title: "Verwalten",
-        body: "Workflows liegen in einer Bibliothek: benannt, geordnet, einsatzbereit. Ihr Prozesswissen wohnt nicht länger nur in Köpfen.",
-      },
-      {
-        step: "04",
-        title: "Verfeinern",
-        body: "Einen Scope schärfen, ein Modell tauschen, einen Schritt anpassen. Der Workflow wird mit jeder Iteration besser — das heisst adaptiv.",
-      },
-    ],
-    examplesTitle: "Wie ein Workflow aussehen kann",
-    examplesLede:
-      "Drei Beispiele für Workflows, die Unternehmen im Hub abbilden können.",
+      "Am Beispiel einer Bestellung zeigen wir, wie Mainsches Hub arbeitet. Die Bestellung wird eingelesen und ausgelesen, die Software prüft die Angaben, und Sie entscheiden über die Übernahme.",
+    flow: {
+      label: "So läuft eine Bestellung",
+      title: "Sechs Schritte bis zu Ihrer Entscheidung.",
+      lede: "Wählen Sie einen Schritt und sehen Sie, was passiert, warum es so gelöst ist und was Sie davon haben.",
+      stepListLabel: "Ablaufschritte",
+      whatLabel: "Was passiert",
+      whyLabel: "Warum so",
+      benefitLabel: "Ihr Nutzen",
+      steps: [
+        {
+          id: "input",
+          name: "Eingang",
+          what: "Eine Bestellung der Muster Haustechnik GmbH trifft per E-Mail ein und wird eingelesen.",
+          why: "Bestellungen kommen dort an, wo Sie heute schon arbeiten: in Ihrem Postfach.",
+          benefit: "Kein Weiterleiten oder Kopieren von Hand.",
+        },
+        {
+          id: "intent",
+          name: "Auslesen",
+          what: "Die lokale KI liest Kunde, Artikel und Mengen aus der E-Mail aus.",
+          why: "Das Sprachmodell arbeitet auf Ihrem eigenen Rechner, das Modell wählen Sie selbst.",
+          benefit: "Kein Abtippen von Angaben aus der E-Mail.",
+        },
+        {
+          id: "scope",
+          name: "Belegprüfung",
+          what: "Die Software prüft, ob jede ausgelesene Angabe im Text der Bestellung vorkommt.",
+          why: "Ein Sprachmodell kann sich irren. Deshalb wird nachgeprüft, statt blind übernommen.",
+          benefit: "Unbelegte Angaben fallen auf, bevor sie weiterverwendet werden.",
+        },
+        {
+          id: "workflow",
+          name: "Abgleich",
+          what: "Kunde und Artikel werden mit den gespeicherten Stammdaten abgeglichen.",
+          why: "Der Entwurf soll auf bekannte Einträge verweisen, nicht auf Vermutungen.",
+          benefit: "Abweichungen sind auf einen Blick sichtbar.",
+        },
+        {
+          id: "model",
+          name: "Auftragsentwurf",
+          what: "Aus den geprüften Angaben entsteht ein Auftragsentwurf.",
+          why: "Ein Entwurf ist noch kein Auftrag.",
+          benefit: "Alle Angaben und Prüfergebnisse an einem Ort.",
+        },
+        {
+          id: "output",
+          name: "Ihre Entscheidung",
+          what: "Sie prüfen den Entwurf und entscheiden, ob er übernommen wird.",
+          why: "Die letzte Entscheidung liegt beim Menschen, nicht bei der KI.",
+          benefit: "Nichts wird ohne Ihre Bestätigung übernommen.",
+        },
+      ],
+    },
+    examplesTitle: "Drei Abläufe im Überblick",
+    examplesLede: "Jeder Ablauf folgt demselben Prinzip: Die KI bereitet vor, die Software prüft, Sie entscheiden.",
     examples: [
       {
-        title: "Dokumentenprüfung",
-        body: "Einen Vertragsordner lokal auswerten und Zusammenfassungen mit Quellenbezug erhalten.",
+        title: "Bestellung vorbereiten",
+        body: "Aus einer Bestellmail entsteht ein geprüfter Auftragsentwurf.",
         steps: [
-          "Input: Vertragsordner (lokal)",
-          "Scope: nur Lesen, lokales Modell",
-          "Schritte: extrahieren, vergleichen, zusammenfassen",
-          "Output: Zusammenfassung mit Quellenbezug",
+          "Eingang: Bestellmail",
+          "KI: lokales Modell liest aus",
+          "Prüfung: Textbelege, Kunden, Artikel",
+          "Ergebnis: Entwurf zur Freigabe",
         ],
       },
       {
-        title: "Monatsreport",
-        body: "Die Struktur des Vormonats mit aktuellen Zahlen und Notizen wiederverwenden.",
+        title: "Unterlagen durchsuchen",
+        body: "Fragen an Dokumente mit Textebene, beantwortet mit Fundstelle.",
         steps: [
-          "Input: Tabelle + Notizen",
-          "Scope: freigegebener Cloud-Schritt für Formulierung",
-          "Schritte: strukturieren, entwerfen, prüfen",
-          "Output: Entwurf bereit zur Durchsicht",
+          "Eingang: Ihre Frage",
+          "Quelle: Ihre Unterlagen",
+          "KI: lokales Modell",
+          "Ergebnis: Antwort mit Fundstelle",
         ],
       },
       {
-        title: "Onboarding-Checkliste",
-        body: "Eine beschriebene Routine in einen wiederholbaren, sichtbaren Prozess verwandeln.",
+        title: "Geschäftsdaten abfragen",
+        body: "Kunden-, Artikel- und Auftragsdaten direkt abfragen.",
         steps: [
-          "Input: Ihre Beschreibung",
-          "Scope: standardmässig lokal",
-          "Schritte: erfassen, strukturieren, speichern",
-          "Output: wiederverwendbarer Workflow",
+          "Eingang: Ihre Frage",
+          "Daten: gespeicherte Geschäftsdaten",
+          "KI: lokales Modell",
+          "Ergebnis: Übersicht zum Nachprüfen",
         ],
       },
     ],
-    exampleNote:
-      "Illustrative Beispiele für das angestrebte Produkterlebnis — gemeinsam mit Pilotkunden geformt.",
-    cta: "Bringen Sie Ihren Prozess ins Pilotprogramm",
-    useCasesLink: "Realistische Use Cases ansehen",
+    cta: "Ihren Ablauf besprechen",
+    useCasesLink: "Anwendungsfälle ansehen",
   },
 
   securityPage: {
     heroLabel: "Sicherheit",
-    heroTitle: "Sicherheit und Datenschutz — von Anfang an eingebaut.",
+    heroTitle: "Wo Ihre Daten unterwegs sind.",
     heroLede:
-      "Die meisten KI-Tools verlangen Vertrauen. Mainsches Hub ist so gebaut, dass Struktur das Vertrauen ersetzt: lokale Verarbeitung, wo sie passt, explizite Grenzen und nachvollziehbare Ausführung.",
-    principlesTitle: "Das Sicherheitsmodell",
+      "Mainsches Hub nutzt lokale KI und prüft Ergebnisse, bevor Sie etwas übernehmen. Hier erklären wir, welche Wege Ihre Daten nehmen und wo Sie entscheiden.",
+    principlesTitle: "Grundsätze",
     principles: [
       {
-        title: "Lokale Verarbeitung, wo sie passt",
-        body: "Dokumente und Dateien können auf der eigenen Hardware verarbeitet werden. Sensibles Material verlässt das Unternehmen erst gar nicht.",
+        title: "Lokales Sprachmodell",
+        body: "Die KI-Verarbeitung läuft mit einem Sprachmodell auf Ihrem eigenen Rechner.",
       },
       {
-        title: "Explizite Auftragsgrenzen",
-        body: "Ein Auftrag ist ein Vertrag: definierter Input, definierte Aktionen, definierte Modellklasse. Nichts erweitert sich selbst.",
+        title: "Modellwahl bei Ihnen",
+        body: "Welches Modell eingesetzt wird, entscheiden Sie.",
       },
       {
-        title: "Berechtigungen & Scope",
-        body: "Scopes werden vom System durchgesetzt. Ein freigegebener Cloud-Schritt bleibt genau das — ein Schritt, ein Scope.",
+        title: "Prüfung vor Übernahme",
+        body: "Ausgelesene Angaben werden an Textbelegen geprüft. Der Auftragsentwurf wird erst nach Ihrer Bestätigung übernommen.",
       },
       {
-        title: "Nachvollziehbare Workflow-Schritte",
-        body: "Jeder Schritt wird festgehalten. Sie können rekonstruieren, was wo und mit welchen Grenzen lief.",
+        title: "Fundstellen zur Kontrolle",
+        body: "Antworten aus Dokumenten nennen ihre Fundstelle. So sehen Sie, worauf sich die KI stützt, und prüfen die Angabe im Original.",
       },
       {
-        title: "Privacy by Design",
-        body: "Datenminimierung ist strukturell: Aufträge erhalten den Kontext, den sie brauchen — nicht Ihre gesamte Umgebung.",
-      },
-      {
-        title: "Cloud ohne Zwang",
-        body: "Cloud-Kapazität steht bereit, wenn Sie sie wählen. Eine Option mit Scope — nie ein versteckter Standard.",
+        title: "Ihre Einrichtung zählt mit",
+        body: "Wie gut Daten geschützt sind, hängt auch von Rechner, Netzwerk und Zugängen in Ihrem Betrieb ab. Diese Punkte besprechen wir gemeinsam.",
       },
     ],
-    dataTitle: "Wie mit Daten umgegangen wird",
-    dataLede: "Drei einfache Regeln beschreiben den vorgesehenen Datenpfad im Mainsches Hub.",
+    dataTitle: "Die Datenwege einer Bestellung",
+    dataLede:
+      "Lokal heisst: Die KI arbeitet in Ihrem Betrieb. Verbundene Dienste wie Ihr Mailanbieter arbeiten weiter wie bisher.",
     dataPoints: [
       {
-        title: "Daten bleiben standardmässig lokal",
-        body: "Der Standardpfad für Dateien ist die eigene Hardware. Ihn zu verlassen ist eine explizite, begrenzte Entscheidung.",
+        title: "Eingang über Ihren Mailanbieter",
+        body: "Bestellungen kommen wie gewohnt per E-Mail über den Server Ihres Mailanbieters. Dieser Weg ändert sich durch lokale KI nicht.",
       },
       {
-        title: "Cloud-Schritte sind begrenzt",
-        body: "Nutzt ein Auftrag Cloud-KI, definiert der Scope, was geteilt wird — und dieser Scope ist für Sie sichtbar.",
+        title: "Auslesen auf Ihrem Rechner",
+        body: "Das Sprachmodell liest die Bestellung auf Ihrem eigenen Rechner aus. Für diesen Schritt geht der Text nicht an einen externen KI-Dienst.",
       },
       {
-        title: "Ergebnisse sind rechenschaftsfähig",
-        body: "Outputs tragen ihre Historie: Schritte, Modellklasse, Grenzen. Die Frage „Woher kommt das?“ bleibt beantwortbar.",
+        title: "Entscheidung bei Ihnen",
+        body: "Erst Ihre Bestätigung macht aus dem Entwurf einen Auftrag.",
       },
     ],
-    disclaimer:
-      "Diese Seite beschreibt Architektur und Designziele des Produkts. Mainsches beansprucht zum jetzigen Zeitpunkt keine externen Zertifizierungen, Audits oder Compliance-Nachweise.",
     faqTitle: "Sicherheits-FAQ",
     faq: [
       {
         question: "Müssen meine Daten in die Cloud?",
         answer:
-          "Nein. Lokale Verarbeitung ist eine Kernfähigkeit, kein Notbehelf. Cloud-Modelle kommen nur zum Einsatz, wenn Sie sie für einen begrenzten Schritt freigeben.",
-        },
-      {
-        question: "Kann ich sehen, was ein Workflow getan hat?",
-        answer:
-          "Ja. Schritte werden mit ihren Grenzen und der Modellwahl aufgezeichnet, sodass sich die Ausführung im Nachhinein rekonstruieren lässt.",
+          "Für die KI-Verarbeitung nicht: Das Sprachmodell läuft auf Ihrem eigenen Rechner. E-Mails laufen aber wie üblich über den Server Ihres Mailanbieters.",
       },
       {
-        question: "Ist Mainsches Hub zertifiziert?",
+        question: "Kann ich nachvollziehen, woher eine Antwort stammt?",
         answer:
-          "Mainsches Hub ist in Entwicklung und beansprucht derzeit keine externen Zertifizierungen. Das Sicherheitsmodell ist architektonisch: lokale Verarbeitung, Scopes, Nachvollziehbarkeit.",
+          "Bei Fragen an Dokumente nennt die Antwort ihre Fundstelle. So prüfen Sie die Angabe direkt im Original.",
+      },
+      {
+        question: "Läuft dann alles lokal?",
+        answer:
+          "Nein. Lokal ist die KI-Verarbeitung. Dienste, mit denen Mainsches Hub verbunden ist, etwa Ihr Mailanbieter, laufen dort, wo sie heute schon laufen.",
       },
     ],
-    cta: "Ihre Sicherheitsanforderungen besprechen",
+    cta: "Ihre Anforderungen besprechen",
   },
 
   useCasesPage: {
-    heroLabel: "Use Cases",
-    heroTitle: "Wo sich der Hub seinen Platz verdient.",
+    heroLabel: "Anwendungsfälle",
+    heroTitle: "Wo Mainsches Hub im Alltag ansetzt.",
     heroLede:
-      "Mainsches Hub wird für kleine und mittlere Unternehmen gebaut. Diese Szenarien zeigen, wie kontrollierte KI-Orchestrierung im Alltag aussieht.",
-    scenariosTitle: "Kernszenarien",
-    productLink: "Zur Produktarchitektur",
-    plannedTitle: "Geplante Connectoren",
-    plannedLede:
-      "Die nächste Ausbaustufe verbindet den Hub mit den Werkzeugen, in denen Arbeit ankommt. In Entwicklung, klar vom heutigen Kern getrennt:",
-    plannedItems: [
-      {
-        title: "Mail-Connectoren",
-        body: "Antworten aus Ihren Dateien entwerfen, Threads zusammenfassen, Follow-ups vorbereiten — unter demselben Scope-Modell wie jeder andere Auftrag.",
-      },
-      {
-        title: "Connectoren für weitere Dienste",
-        body: "Weitere Service-Connectoren folgen demselben Prinzip: explizite Berechtigungen, sichtbare Scopes, nachvollziehbare Schritte.",
-      },
-    ],
-    cta: "Bringen Sie Ihr Szenario ins Pilotprogramm",
+      "Drei Beispiele zeigen, wie Mainsches Hub Bestellungen vorbereitet, Unterlagen durchsucht und Geschäftsdaten abfragt. Die Demo verwendet fiktive Daten.",
+    switcher: {
+      tabsLabel: "Anwendungsfall wählen",
+      cases: [
+        {
+          id: "orders",
+          title: "Bestellungen vorbereiten",
+          summary:
+            "Eine Bestellmail wird eingelesen, ausgelesen und geprüft. Am Ende steht ein Auftragsentwurf, über dessen Übernahme Sie entscheiden.",
+          points: [
+            "Eingang per E-Mail",
+            "Belegprüfung und Abgleich von Kunden und Artikeln",
+            "Übernahme erst nach Ihrer Bestätigung",
+          ],
+        },
+        {
+          id: "documents",
+          title: "Fragen an Dokumente",
+          summary:
+            "Stellen Sie Fragen an eigene Unterlagen. Die Antwort nennt ihre Fundstelle, damit Sie im Original nachprüfen können.",
+          points: [
+            "Für Dokumente mit Textebene",
+            "Fundstelle zu jeder Antwort",
+            "Fundstellen erleichtern die Kontrolle, ersetzen sie aber nicht",
+          ],
+        },
+        {
+          id: "business-data",
+          title: "Geschäftsdaten abfragen",
+          summary:
+            "Gespeicherte Kunden-, Artikel- und Auftragsdaten direkt abfragen, statt Listen von Hand zu durchsuchen.",
+          points: [
+            "Antworten aus den eigenen Geschäftsdaten",
+            "Lokales Sprachmodell auf Ihrem Rechner",
+            "Ergebnisse zum Nachprüfen",
+          ],
+        },
+      ],
+    },
+    productLink: "Zur Produktübersicht",
+    cta: "Ihren Ablauf besprechen",
   },
 
   servicesPage: {
     heroLabel: "Angebot",
     heroTitle: "KI praktisch und sinnvoll im Unternehmen einsetzen.",
     heroLede:
-      "Mainsches unterstützt Unternehmen dabei, passende KI-Anwendungsfälle zu erkennen, geeignete Werkzeuge auszuwählen und konkrete Lösungen umzusetzen — ohne unnötige Komplexität.",
+      "Mainsches unterstützt Betriebe und Teams dabei, passende KI-Anwendungen zu erkennen, geeignete Werkzeuge auszuwählen und konkrete Lösungen umzusetzen. Ein Schwerpunkt ist lokale KI auf eigenen Geräten. Für eine Beratung brauchen Sie Mainsches Hub nicht.",
     offersTitle: "Leistungen",
     priceOnRequest: "Preis auf Anfrage",
     offers: [
       {
-        id: "potentialAnalysis",
-        number: "01",
-        title: "KI-Potenzialanalyse",
-        purpose:
-          "Analysieren, wo KI im Unternehmen sinnvoll eingesetzt werden kann und welche Aufgaben oder Prozesse konkretes Potenzial haben.",
-        points: [
-          "bestehende Arbeitsabläufe analysieren",
-          "sinnvolle KI-Anwendungsfälle identifizieren",
-          "konkrete nächste Schritte priorisieren",
-        ],
-        cta: "Anfrage stellen",
-      },
-      {
         id: "toolConsulting",
-        number: "02",
-        title: "KI- & Tool-Beratung",
+        number: "01",
+        title: "Lokale KI & Tool-Beratung",
         purpose:
-          "Unterstützung bei der Auswahl und beim Einsatz geeigneter KI-Werkzeuge — abgestimmt auf Ihre Anforderungen.",
+          "Welche Aufgaben kann KI auf Ihren eigenen Geräten übernehmen? Wir prüfen mit Ihnen, was für Ihren Betrieb sinnvoll ist und wo die Grenzen liegen. Auch die Auswahl allgemeiner KI-Tools und der Vergleich mit Cloud-Alternativen gehören dazu.",
         points: [
-          "Cloud- und lokale KI vergleichen",
-          "passende Tools auswählen",
-          "Datenschutz, Anforderungen und Nutzen berücksichtigen",
+          "einen konkreten Arbeitsablauf auswählen, etwa das Auslesen einer Bestellung",
+          "vorhandene Hardware, geeignete Modelle und externe Dienste einordnen",
+          "einen Test mit fiktiven Beispielen und messbaren Erfolgskriterien planen",
+          "passende Tools auswählen und mit Cloud-Alternativen vergleichen",
+        ],
+        cta: "Anfrage stellen",
+        featured: true,
+      },
+      {
+        id: "localAiIntegration",
+        number: "02",
+        title: "Lokale KI – Einrichtung & Integration",
+        purpose:
+          "Wir richten lokale KI auf Ihrer bestehenden oder neu geplanten Infrastruktur ein und integrieren sie in Ihre Arbeitsumgebung.",
+        points: [
+          "Prüfung der vorhandenen Hardware und Infrastruktur",
+          "Einrichtung und Konfiguration lokaler KI",
+          "Anbindung geeigneter Dokumente und Datenquellen",
+          "Einführung, Funktionstests und Übergabe",
         ],
         cta: "Anfrage stellen",
       },
       {
-        id: "starterCourses",
+        id: "customAiDevelopment",
         number: "03",
-        title: "KI-Einsteigerkurse für Unternehmen",
+        title: "Individuelle KI-Softwareentwicklung",
         purpose:
-          "Praxisnaher Einstieg für Mitarbeitende und Teams, die KI sicher und sinnvoll in den Arbeitsalltag integrieren möchten.",
+          "Wir entwickeln individuelle Softwarelösungen, die künstliche Intelligenz mit Ihren bestehenden Geschäftsprozessen und Anforderungen verbinden.",
         points: [
-          "sinnvoll mit KI arbeiten",
-          "Prompting und Arbeit mit Dateien",
-          "Datenschutz, Grenzen und Best Practices",
+          "Entwicklung individueller KI-Assistenten",
+          "Intelligente Dokumentenverarbeitung",
+          "Integration bestehender Anwendungen und Datenquellen",
+          "Entwicklung massgeschneiderter Benutzeroberflächen und Geschäftslogik",
         ],
         cta: "Anfrage stellen",
       },
@@ -773,8 +615,34 @@ export const de = {
         cta: "Anfrage stellen",
       },
       {
-        id: "aiWebsites",
+        id: "potentialAnalysis",
         number: "05",
+        title: "KI-Potenzialanalyse",
+        purpose:
+          "Analysieren, wo KI im Unternehmen sinnvoll eingesetzt werden kann und welche Aufgaben oder Prozesse konkretes Potenzial haben.",
+        points: [
+          "bestehende Arbeitsabläufe analysieren",
+          "sinnvolle KI-Anwendungsfälle identifizieren",
+          "konkrete nächste Schritte priorisieren",
+        ],
+        cta: "Anfrage stellen",
+      },
+      {
+        id: "starterCourses",
+        number: "06",
+        title: "KI-Einsteigerkurse für Unternehmen",
+        purpose:
+          "Praxisnaher Einstieg für Mitarbeitende und Teams, die KI sicher und sinnvoll in den Arbeitsalltag integrieren möchten.",
+        points: [
+          "sinnvoll mit KI arbeiten",
+          "Prompting und Arbeit mit Dateien",
+          "Datenschutz, Grenzen und Best Practices",
+        ],
+        cta: "Anfrage stellen",
+      },
+      {
+        id: "aiWebsites",
+        number: "07",
         title: "KI-gestützte Webseiten",
         purpose:
           "Moderne Unternehmens-, Projekt- und Landingpages planen und umsetzen — mit gezielter KI-Unterstützung bei Konzeption, Inhalten und Technik.",
@@ -798,8 +666,10 @@ export const de = {
       phone: "Telefonnummer",
       interest: "Interesse *",
       interestPotentialAnalysis: "KI-Potenzialanalyse",
-      interestToolConsulting: "KI- & Tool-Beratung",
-      interestStarterCourses: "KI-Einsteigerkurs für Unternehmen",
+      interestToolConsulting: "Lokale KI & Tool-Beratung",
+      interestLocalAiIntegration: "Lokale KI – Einrichtung & Integration",
+      interestCustomAiDevelopment: "Individuelle KI-Softwareentwicklung",
+      interestStarterCourses: "KI-Einsteigerkurse für Unternehmen",
       interestAutomation: "Automatisierung wiederkehrender Aufgaben",
       interestAiWebsites: "KI-gestützte Webseite",
       interestUnsure: "Noch unsicher / Beratung gewünscht",
@@ -822,53 +692,76 @@ export const de = {
       serverError:
         "Beim Senden ist ein Fehler aufgetreten. Bitte versuchen Sie es später erneut oder schreiben Sie uns direkt.",
       fallbackLabel: "E-Mail senden",
+      privacyNoticePre:
+        "Informationen zur Verarbeitung Ihrer Angaben finden Sie in unserer ",
+      privacyNoticeLinkLabel: "Datenschutzerklärung",
+      privacyNoticePost: ".",
     },
-    pilotPanelTitle:
-      "Einen realen Unternehmensprozess mit Mainsches Hub erproben?",
+    faqTitle: "Fragen zur lokalen KI",
+    faq: [
+      {
+        question: "Reicht mein vorhandener Computer für lokale KI?",
+        answer:
+          "Das hängt vom Modell, von der Länge der Texte und von der Aufgabe ab. Eine pauschale Mindestanforderung gibt es nicht. In der Beratung prüfen wir Ihre Geräte an einem konkreten Beispiel.",
+      },
+      {
+        question: "Wann ist eine Cloud-Lösung sinnvoll?",
+        answer:
+          "Etwa wenn eine Aufgabe mehr Rechenleistung braucht, als Ihre Geräte bieten, oder wenn keine vertraulichen Daten betroffen sind. Wir vergleichen beide Wege nach Aufwand, Kosten und Datenschutz.",
+      },
+      {
+        question: "Wie können wir einen Anwendungsfall ohne vertrauliche Daten testen?",
+        answer:
+          "Wir erstellen gemeinsam fiktive Beispiele, die Ihrem Ablauf ähneln, zum Beispiel eine erfundene Bestellung. Vorab legen wir fest, woran wir den Erfolg messen.",
+      },
+    ],
+    pilotPanelTitle: "Interesse an Mainsches Hub?",
     pilotPanelLede:
-      "Wenn Sie nicht nur eine einzelne Leistung anfragen möchten, sondern Mainsches Hub an einem echten Ablauf testen wollen, ist das Pilotprogramm der passende Weg.",
-    pilotPanelCta: "Zum Pilotprogramm",
+      "Unabhängig von einer Beratung können Sie Ihr Interesse am Pilotprogramm von Mainsches Hub anmelden. Heute beginnt das mit einem Kennenlerngespräch.",
+    pilotPanelCta: "Interesse anmelden",
   },
 
   pilotPage: {
     heroLabel: "Pilotprogramm",
-    heroTitle: "Bauen Sie das AI Operating System mit.",
+    heroTitle: "Gestalten Sie Mainsches Hub mit.",
     heroLede:
-      "Mainsches Hub ist in aktiver Entwicklung. Wir suchen Pilotunternehmen mit echten Prozessen, Partner mit Reichweite und Investoren, die die Vision mittragen.",
-    audiencesTitle: "Wen wir suchen",
+      "Welcher Arbeitsschritt kostet Sie jede Woche Zeit? Beschreiben Sie uns den Ablauf und melden Sie Ihr Interesse am Pilotprogramm an.",
+    audiencesTitle: "Wen wir ansprechen",
     audiences: [
       {
-        title: "Pilotunternehmen",
-        body: "Kleine und mittlere Unternehmen mit wiederkehrender Dokumenten- oder Prozessarbeit. Sie erhalten frühen Zugang und direkten Einfluss; wir erhalten Realität als Feedback.",
+        title: "Selbstständige & kleine Betriebe",
+        body: "Besonders aus Handwerk und technischen Dienstleistungen, mit wiederkehrenden Abläufen wie Bestellungen oder Unterlagen. Im Gespräch klären wir, ob sich Ihr Ablauf für das Pilotprogramm eignet.",
       },
       {
         title: "Strategische Partner",
-        body: "Integratoren, Beratungen und Tool-Anbieter, die kontrollierte KI-Orchestrierung in ihr Angebot holen wollen.",
+        body: "Integratoren, Beratungen und Anbieter, die lokale KI für kleine Betriebe mit uns weiterdenken möchten.",
       },
       {
         title: "Investoren",
-        body: "Gespräche über ein Investment in Mainsches Hub — ein Schweizer Ansatz für sichere KI-Orchestrierung im Mittelstand.",
+        body: "Gespräche über eine Beteiligung an der Entwicklung von Mainsches Hub, einem Schweizer Ansatz für lokale KI in kleinen Betrieben.",
       },
     ],
-    formTitle: "Zugang anfragen",
+    formTitle: "Interesse anmelden",
     formLede:
-      "Sagen Sie uns kurz, wer Sie sind und was Sie interessiert. Wir antworten persönlich.",
+      "Aktuell bieten wir Kennenlerngespräche und Demos mit Beispieldaten an. Ein Einsatz mit echten Geschäftsdaten ist noch nicht möglich.",
     form: {
       name: "Name",
       email: "Geschäftliche E-Mail",
       emailHint: "Wir verwenden diese Adresse nur zur Beantwortung Ihrer Anfrage.",
       company: "Unternehmen",
       role: "Rolle",
-      interest: "Ich interessiere mich als",
-      interestPilot: "Pilotkunde",
-      interestPartner: "Partner",
-      interestInvestor: "Investor",
-      message: "Nachricht",
+      interest: "Mein Interesse",
+      interestPilot: "Pilotprogramm",
+      interestPartner: "Partnerschaft",
+      interestInvestor: "Investment",
+      message: "Ihr Ablauf in groben Zügen",
+      messageNote:
+        "Bitte geben Sie hier keine Kundendaten oder vertraulichen Geschäftsinformationen ein.",
       consentPre: "Ich habe die ",
       consentLinkLabel: "Datenschutzerklärung",
       consentPost:
         " gelesen und bin mit der Verarbeitung meiner Daten zur Bearbeitung dieser Anfrage einverstanden.",
-      submit: "Anfrage senden",
+      submit: "Interesse anmelden",
       submitting: "Wird gesendet…",
       errorSummaryTitle: "Bitte prüfen Sie folgende Felder:",
       errors: {
@@ -876,14 +769,18 @@ export const de = {
         email: "Bitte geben Sie eine gültige geschäftliche E-Mail-Adresse ein.",
         company: "Bitte geben Sie Ihr Unternehmen an.",
         role: "Bitte geben Sie Ihre Rolle an.",
-        interest: "Bitte wählen Sie, als was Sie sich interessieren.",
-        message: "Bitte schreiben Sie eine kurze Nachricht (mindestens 10 Zeichen).",
+        interest: "Bitte wählen Sie, wofür Sie sich interessieren.",
+        message: "Bitte beschreiben Sie Ihren Ablauf kurz (mindestens 10 Zeichen).",
         consent:
           "Bitte stimmen Sie der Datenschutzerklärung zu, damit wir Ihre Anfrage bearbeiten dürfen.",
       },
-      success: "Ihre Anfrage wurde gesendet.",
+      success: "Ihr Interesse ist angemeldet.",
       successDetail:
-        "Vielen Dank — wir melden uns innerhalb weniger Tage persönlich bei Ihnen.",
+        "Vielen Dank. Wir melden uns persönlich, um ein Kennenlerngespräch zu vereinbaren. Ein Zugang zu Mainsches Hub ist damit noch nicht verbunden.",
+      privacyNoticePre:
+        "Informationen zur Verarbeitung Ihrer Angaben finden Sie in unserer ",
+      privacyNoticeLinkLabel: "Datenschutzerklärung",
+      privacyNoticePost: ".",
       notConfiguredTitle: "Senden ist derzeit nicht verfügbar",
       notConfiguredBody:
         "Das Formular-Backend ist in dieser Umgebung nicht konfiguriert. Ihre Nachricht wurde nicht gesendet — schreiben Sie uns bitte direkt:",
@@ -894,14 +791,19 @@ export const de = {
     faqTitle: "Pilot-FAQ",
     faq: [
       {
-        question: "Was umfasst das Pilotprogramm?",
+        question: "Was passiert nach der Anmeldung?",
         answer:
-          "Frühen Zugang zu Mainsches Hub, direkten Austausch mit dem Gründer und echten Einfluss auf die Roadmap. Umfang und Konditionen werden pro Pilot individuell vereinbart.",
+          "Wir lesen Ihre Angaben persönlich und antworten per E-Mail. Passt es, vereinbaren wir ein unverbindliches Kennenlerngespräch. Ein Zugang zu Mainsches Hub ist mit der Anmeldung nicht verbunden.",
       },
       {
-        question: "Was passiert nach dem Absenden des Formulars?",
+        question: "Welche Angaben soll ich zum Erstgespräch machen?",
         answer:
-          "Sie erhalten eine persönliche Antwort — keinen automatisierten Funnel. Passt es, vereinbaren wir ein Gespräch über Ihre Prozesse und Ziele.",
+          "Beschreiben Sie den Arbeitsschritt, der Ihnen heute Zeit kostet, und wie er ungefähr abläuft. Kundendaten oder vertrauliche Unterlagen brauchen wir dafür nicht, für Beispiele verwenden wir fiktive Daten.",
+      },
+      {
+        question: "Wann kann ich mit einem Pilotbetrieb beginnen?",
+        answer:
+          "Einen Starttermin gibt es noch nicht. Zuerst muss Mainsches Hub für den Einsatz mit echten Geschäftsdaten bereit sein. Bis dahin zeigen wir die Abläufe in Demos mit Beispieldaten.",
       },
     ],
   },
@@ -947,7 +849,7 @@ export const de = {
     heroLabel: "Datenschutz",
     heroTitle: "Datenschutzerklärung",
     heroLede:
-      "Diese Datenschutzerklärung erläutert, wie mainsches.com mit personenbezogenen Daten umgeht, wenn Sie die Website besuchen oder das Pilotprogramm-Formular nutzen.",
+      "Diese Datenschutzerklärung beschreibt, wie mainsches.com personenbezogene Daten verarbeitet, wenn Sie die Website besuchen, Anfragen stellen oder den lokalen Eignungscheck auf der Seite «Lokale KI» nutzen.",
     cards: [
       {
         label: "Verantwortliche Stelle",
@@ -958,35 +860,59 @@ export const de = {
         label: "Websitebesuche",
         title: "Technische Verarbeitung",
         paragraphs: [
-          "Beim Besuch dieser Website können technische Verbindungsdaten verarbeitet werden, um die Seite sicher und zuverlässig auszuliefern. Dazu können IP-bezogene Anfragedaten, Browser-Informationen, Geräteinformationen und Server-Logs gehören, die für Betrieb und Sicherheit technisch notwendig sind.",
+          "Beim Besuch dieser Website können technische Verbindungsdaten verarbeitet werden, um die Seite sicher und zuverlässig auszuliefern. Dazu können IP-bezogene Anfragedaten, Browser-Informationen, Geräteinformationen und Betriebs-Logs gehören, die für Betrieb und Sicherheit technisch notwendig sind. Diese Verarbeitung erfolgt über die Hosting-Infrastruktur; Details hängen von der jeweiligen Konfiguration ab.",
         ],
       },
       {
-        label: "Kontaktformular",
-        title: "Freiwillig übermittelte Nachrichten",
+        label: "Pilotprogramm",
+        title: "Anfragen zum Pilotprogramm",
         paragraphs: [
-          "Wenn Sie das Pilotprogramm-Formular nutzen, können die übermittelten Daten Ihren Namen, Ihre E-Mail-Adresse, Ihr Unternehmen, Ihre Rolle, Ihr Interesse sowie den Nachrichteninhalt umfassen. Diese Daten werden verarbeitet, um Ihre Anfrage zu bearbeiten, Ihnen zu antworten und das Formular vor Spam und Missbrauch zu schützen.",
+          "Wenn Sie das Pilotprogramm-Formular nutzen, können die übermittelten Daten Ihren Namen, Ihre E-Mail-Adresse, Ihr Unternehmen, Ihre Rolle, Ihr Interesse (Pilot, Partner oder Investition) sowie den Nachrichteninhalt umfassen.",
+          "Diese Angaben werden verarbeitet, um Ihre Anfrage zu bearbeiten, Ihnen zu antworten und das Formular vor Spam und Missbrauch zu schützen.",
+        ],
+      },
+      {
+        label: "Angebotsanfragen",
+        title: "Anfragen zu Beratungsleistungen",
+        paragraphs: [
+          "Wenn Sie das Angebots- oder Kontaktformular nutzen (auch im Dialog auf der Angebotsseite), können die Daten Ihren Namen, Ihre E-Mail-Adresse, optional Ihr Unternehmen, optional Ihre Telefonnummer, die gewählte Leistung, die Sprachversion des Formulars sowie den Nachrichteninhalt umfassen.",
+          "Diese Angaben werden verarbeitet, um Ihre Anfrage zu bearbeiten, Ihnen zu antworten und das Formular vor Spam und Missbrauch zu schützen.",
+        ],
+      },
+      {
+        label: "Eignungscheck",
+        title: "Lokaler Eignungscheck (Lokale KI)",
+        paragraphs: [
+          "Auf der Seite «Lokale KI» können Sie einen Eignungscheck mit Fragen durchführen. Ihre Antworten werden ausschliesslich lokal im Speicher Ihres Browsers verarbeitet. Sie werden nicht automatisch an Server übermittelt und nicht dauerhaft gespeichert.",
+          "Wenn Sie anschliessend eine Beratung anfragen, können Sie das gewählte Ergebnis als vorausgewählte Leistung im Angebotsformular übernehmen. Es wird erst eine Übermittlung ausgelöst, wenn Sie das Formular bewusst absenden.",
+        ],
+      },
+      {
+        label: "E-Mail-Versand",
+        title: "Weiterleitung per E-Mail",
+        paragraphs: [
+          "Inhalt und Kontaktdaten aus abgesendeten Formularen werden per E-Mail an die bei Mainsches hinterlegte Empfangsadresse weitergeleitet (technisch per SMTP, konfiguriert über Umgebungsvariablen des Hostings). Als Absenderadresse der Benachrichtigung wird die konfigurierte SMTP-Adresse verwendet; für Antworten wird die von Ihnen angegebene E-Mail-Adresse als Reply-To gesetzt.",
         ],
       },
       {
         label: "Spam-Schutz und Sicherheit",
-        title: "Schutz des Formulars",
+        title: "Schutz der Formulare",
         paragraphs: [
-          "Das Formular nutzt Schutzmassnahmen wie versteckte Felder, Zeitprüfungen und Anfragebegrenzung, um Missbrauch zu erkennen und den sicheren Betrieb zu gewährleisten.",
+          "Beide Anfrageformulare nutzen Schutzmassnahmen wie versteckte Felder (Honeypot), Zeitprüfungen und eine anfragebezogene Begrenzung der Absendungen (pro IP-Adresse im jeweiligen Serverprozess), um Missbrauch zu erkennen und den Betrieb abzusichern.",
         ],
       },
       {
         label: "Analyse",
         title: "Website-Analyse",
         paragraphs: [
-          "Diese Website kann Vercel Analytics einsetzen, um die allgemeine Nutzung zu verstehen und Leistung sowie Inhalte zu verbessern. Analysedaten werden in aggregierter Form ausgewertet (Besuche, Seitenaufrufe, allgemeine Nutzungsmuster).",
+          "Diese Website kann Analysefunktionen des Hosting-Anbieters (z. B. Vercel Analytics) nutzen. Ob und in welchem Umfang Daten erhoben werden, hängt von der Konfiguration im Vercel-Dashboard ab — bitte dort prüfen. Wenn aktiv, können aggregierte Nutzungsdaten (z. B. Seitenaufrufe und allgemeine Nutzungsmuster) der Verbesserung von Leistung und Inhalten dienen.",
         ],
       },
       {
         label: "Dienstleister",
         title: "Hosting und Infrastruktur",
         paragraphs: [
-          "Die Website wird bei Vercel gehostet. Für die Formularverarbeitung kann zudem unterstützende Infrastruktur zum Einsatz kommen, die für Auslieferung der Website und Versand von Nachrichten erforderlich ist.",
+          "Die Website wird bei Vercel gehostet. Für die Auslieferung der Seiten, den Betrieb der API-Routen für Formulare und den E-Mail-Versand kommt die dafür konfigurierte Server- und SMTP-Infrastruktur zum Einsatz.",
         ],
       },
       {
@@ -1011,6 +937,69 @@ export const de = {
         ],
       },
     ],
+  },
+
+  knowledge: {
+    label: "Wissen",
+    titleLines: ["Wissen aus der Praxis.", "Erkenntnisse aus der Entwicklung."],
+    lede: "Technische Analysen und Einblicke in die Entwicklung intelligenter Software und lokaler KI-Systeme.",
+    categories: {
+      benchmarks: "Benchmarks",
+      "local-ai": "Lokale KI",
+      engineering: "Engineering",
+      practice: "Praxis",
+    },
+    readingTime: "{minutes} Min. Lesezeit",
+    featured: "Im Fokus",
+    latest: "Neueste Beiträge",
+    readArticle: "Beitrag lesen",
+    searchLabel: "Beiträge durchsuchen",
+    searchPlaceholder: "Titel, Thema oder Stichwort",
+    filterLabel: "Nach Kategorie filtern",
+    filterAll: "Alle",
+    resultOne: "1 Beitrag gefunden",
+    resultMany: "{count} Beiträge gefunden",
+    noResults: "Zu dieser Auswahl gibt es keinen Beitrag.",
+    reset: "Auswahl zurücksetzen",
+    empty: "Hier erscheinen in Kürze die ersten Beiträge.",
+    article: {
+      by: "Von",
+      published: "Veröffentlicht am",
+      updated: "Aktualisiert am",
+      keyFindings: "Das Wichtigste in Kürze",
+      contents: "Inhalt",
+      environment: "Testumgebung",
+      testedOn: "Getestet am",
+      callouts: {
+        definition: "Definition",
+        measured: "Messergebnis",
+        observation: "Beobachtung",
+        interpretation: "Interpretation",
+        hypothesis: "Hypothese",
+        limitation: "Einschränkung",
+      },
+      chartItem: "Variante",
+      higherIsBetter: "Höher ist besser",
+      lowerIsBetter: "Tiefer ist besser",
+      source: "Quelle",
+      sources: "Quellen",
+      accessed: "abgerufen am",
+      notes: "Anmerkungen",
+      note: "Anmerkung",
+      backToText: "Zurück zum Text",
+      related: "Weiterlesen",
+      services: "Passende Angebote",
+      localAiLink: "Lokale KI für Unternehmen",
+      assessmentLink: "Eignungscheck für lokale KI",
+      share: "Teilen",
+      copyLink: "Link kopieren",
+      copied: "Link kopiert",
+      copyFailed: "Kopieren nicht möglich. Bitte die Adresszeile verwenden.",
+      shareNative: "Teilen über …",
+      shareLinkedIn: "Auf LinkedIn teilen",
+      discussLinkedIn: "Diskussion auf LinkedIn",
+      tableScrollHint: "Seitlich scrollen, um alle Spalten zu sehen",
+    },
   },
 
   notFound: {

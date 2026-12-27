@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { WorkflowExplorer } from "@/components/home/WorkflowExplorer";
 import { en } from "@/lib/i18n/dictionaries/en";
 
-const dict = en.home.flow;
+const dict = en.workflowsPage.flow;
 
 describe("WorkflowExplorer", () => {
   it("renders all six pipeline steps as tabs", () => {

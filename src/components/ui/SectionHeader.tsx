@@ -5,7 +5,7 @@ export function SectionHeader({
   align = "left",
   as: Heading = "h2",
 }: {
-  label: string;
+  label?: string;
   title: string;
   lede?: string;
   align?: "left" | "center";
@@ -16,10 +16,12 @@ export function SectionHeader({
 
   return (
     <div className={`flex max-w-2xl flex-col gap-4 ${alignment}`}>
-      <p className="section-label flex items-center gap-3">
-        <span className="label-rule" aria-hidden="true" />
-        {label}
-      </p>
+      {label ? (
+        <p className="section-label flex items-center gap-3">
+          <span className="label-rule" aria-hidden="true" />
+          {label}
+        </p>
+      ) : null}
       <Heading className="font-display text-3xl font-medium tracking-tight text-balance text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]">
         {title}
       </Heading>

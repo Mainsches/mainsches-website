@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
+import { WorkflowExplorer } from "@/components/home/WorkflowExplorer";
 import { PageHero } from "@/components/layout/PageHero";
 import { JsonLd } from "@/components/JsonLd";
 import { ButtonLink } from "@/components/ui/Button";
@@ -9,7 +10,11 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { getDictionary } from "@/lib/i18n";
 import { isLocale } from "@/lib/i18n/config";
-import { breadcrumbJsonLd, jsonLdDocument } from "@/lib/jsonld";
+import {
+  breadcrumbJsonLd,
+  jsonLdDocument,
+  softwareApplicationJsonLd,
+} from "@/lib/jsonld";
 import { localePath } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
@@ -51,26 +56,18 @@ export default async function WorkflowsPage({
         currentLabel={dict.nav.workflows}
       />
 
-      {/* Lifecycle */}
+      {/* Clickable six-step order pipeline */}
       <section className="shell flex flex-col gap-10 py-16 sm:py-20">
         <Reveal>
-          <SectionHeader label={page.heroLabel} title={page.lifecycleTitle} />
+          <SectionHeader
+            label={page.flow.label}
+            title={page.flow.title}
+            lede={page.flow.lede}
+          />
         </Reveal>
-        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {page.lifecycle.map((phase, index) => (
-            <Reveal key={phase.step} delay={index * 0.05}>
-              <li className="flex h-full flex-col gap-3 rounded-panel border border-line bg-raised p-6">
-                <span className="font-mono text-sm text-gold">{phase.step}</span>
-                <h3 className="font-display text-lg font-medium text-ink">
-                  {phase.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-pretty text-ink-soft">
-                  {phase.body}
-                </p>
-              </li>
-            </Reveal>
-          ))}
-        </ol>
+        <Reveal>
+          <WorkflowExplorer dict={page.flow} />
+        </Reveal>
       </section>
 
       {/* Examples */}
@@ -107,9 +104,6 @@ export default async function WorkflowsPage({
               </Reveal>
             ))}
           </div>
-          <p className="max-w-2xl text-xs leading-relaxed text-ink-faint">
-            {page.exampleNote}
-          </p>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
             <ButtonLink href={localePath("pilot", locale)}>
               {page.cta}
@@ -138,6 +132,7 @@ export default async function WorkflowsPage({
               url: `${SITE_URL}${localePath("workflows", locale)}`,
             },
           ]),
+          softwareApplicationJsonLd(locale),
         ])}
       />
     </>
