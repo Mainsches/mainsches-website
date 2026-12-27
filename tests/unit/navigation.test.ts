@@ -27,6 +27,7 @@ describe("primary navigation", () => {
         ],
       ],
       ["Lokale KI", "/de/lokale-ki"],
+      ["Wissen", "/de/wissen"],
       ["Angebot", "/de/angebot"],
       ["Pilotprogramm", "/de/pilot-program"],
     ]);
@@ -41,6 +42,7 @@ describe("primary navigation", () => {
         ],
       ],
       ["Local AI", "/en/local-ai"],
+      ["Insights", "/en/insights"],
       ["Services", "/en/services"],
       ["Pilot program", "/en/pilot-program"],
     ]);

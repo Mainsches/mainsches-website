@@ -2,12 +2,19 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Dictionary } from "@/lib/i18n/types";
 import { primaryNavigation } from "@/lib/navigation";
-import { localePath } from "@/lib/routes";
+import { localePath, type ArticleSlugPair } from "@/lib/routes";
 import { DesktopNav } from "./DesktopNav";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { MobileNav } from "./MobileNav";
 
-export function Header({ dict }: { dict: Dictionary }) {
+export function Header({
+  dict,
+  articles,
+}: {
+  dict: Dictionary;
+  /** Slug pairs of published articles, needed by the language switcher. */
+  articles: ArticleSlugPair[];
+}) {
   const locale = dict.locale;
 
   const entries = primaryNavigation(dict);
@@ -41,12 +48,17 @@ export function Header({ dict }: { dict: Dictionary }) {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <LanguageSwitcher current={locale} label={dict.common.languageLabel} />
+          <LanguageSwitcher
+            current={locale}
+            label={dict.common.languageLabel}
+            articles={articles}
+          />
         </div>
 
         <MobileNav
           entries={entries}
           locale={locale}
+          articles={articles}
           openLabel={dict.common.menuOpen}
           closeLabel={dict.common.menuClose}
           languageLabel={dict.common.languageLabel}

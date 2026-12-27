@@ -39,6 +39,7 @@ export function Footer({ dict }: { dict: Dictionary }) {
     { href: localePath("security", locale), label: dict.nav.security },
     { href: localePath("useCases", locale), label: dict.nav.useCases },
     { href: localePath("localAi", locale), label: dict.nav.localAi },
+    { href: localePath("knowledge", locale), label: dict.nav.knowledge },
     { href: localePath("services", locale), label: dict.nav.services },
     { href: localePath("pilot", locale), label: dict.nav.pilot },
   ];

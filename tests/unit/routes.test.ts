@@ -11,6 +11,7 @@ describe("route map", () => {
     expect(Object.keys(routeDefs).sort()).toEqual(
       [
         "home",
+        "knowledge",
         "legal",
         "localAi",
         "pilot",
@@ -45,6 +46,29 @@ describe("route map", () => {
     expect(localePath("localAi", "en")).toBe("/en/local-ai");
     expect(switchLocalePath("/de/lokale-ki", "en")).toBe("/en/local-ai");
     expect(switchLocalePath("/en/local-ai", "de")).toBe("/de/lokale-ki");
+  });
+
+  it("maps the knowledge overview and articles with different slugs", () => {
+    const articles = [
+      { de: "was-ist-lokale-ki", en: "what-is-local-ai" },
+      { de: "gleich", en: "anders" },
+      { de: "neu", en: "gleich" },
+    ];
+    expect(switchLocalePath("/de/wissen", "en")).toBe("/en/insights");
+    expect(
+      switchLocalePath("/de/wissen/was-ist-lokale-ki", "en", articles),
+    ).toBe("/en/insights/what-is-local-ai");
+    expect(
+      switchLocalePath("/en/insights/what-is-local-ai/", "de", articles),
+    ).toBe("/de/wissen/was-ist-lokale-ki");
+    // Equal slugs of different articles are not translations of each other.
+    expect(switchLocalePath("/de/wissen/gleich", "en", articles)).toBe(
+      "/en/insights/anders",
+    );
+    expect(switchLocalePath("/en/insights/gleich", "de", articles)).toBe(
+      "/de/wissen/neu",
+    );
+    expect(switchLocalePath("/de/wissen/fehlt", "en", articles)).toBe("/en");
   });
 
   it("returns hreflang alternates for a route", () => {

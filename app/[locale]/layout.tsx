@@ -12,6 +12,7 @@ import {
   softwareApplicationJsonLd,
   webSiteJsonLd,
 } from "@/lib/jsonld";
+import { getArticleSlugPairs } from "@/lib/knowledge";
 import { SITE_URL } from "@/lib/site";
 import "../globals.css";
 
@@ -77,7 +78,7 @@ export default async function LocaleLayout({
           {dict.common.skipToContent}
         </a>
 
-        <Header dict={dict} />
+        <Header dict={dict} articles={getArticleSlugPairs()} />
 
         <main id="main" className="flex-1">
           {children}

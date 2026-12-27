@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Locale } from "@/lib/i18n/config";
 import { locales } from "@/lib/i18n/config";
-import { switchLocalePath } from "@/lib/routes";
+import { switchLocalePath, type ArticleSlugPair } from "@/lib/routes";
 
 /** Native language names, announced to assistive technology. */
 const NATIVE_NAMES: Record<Locale, string> = {
@@ -19,9 +19,11 @@ const NATIVE_NAMES: Record<Locale, string> = {
 export function LanguageSwitcher({
   current,
   label,
+  articles,
 }: {
   current: Locale;
   label: string;
+  articles: ArticleSlugPair[];
 }) {
   const pathname = usePathname();
 
@@ -33,7 +35,7 @@ export function LanguageSwitcher({
           return (
             <li key={locale}>
               <Link
-                href={switchLocalePath(pathname, locale)}
+                href={switchLocalePath(pathname, locale, articles)}
                 hrefLang={locale}
                 lang={locale}
                 aria-label={NATIVE_NAMES[locale]}

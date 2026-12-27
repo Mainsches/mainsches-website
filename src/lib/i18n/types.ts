@@ -1,3 +1,4 @@
+import type { Callout, KnowledgeCategory } from "@/lib/knowledge/config";
 import type { Locale } from "./config";
 
 /** Metadata for one page in one language. */
@@ -79,6 +80,7 @@ export interface Dictionary {
     security: string;
     useCases: string;
     localAi: string;
+    knowledge: string;
     services: string;
     pilot: string;
     homeAria: string;
@@ -105,6 +107,7 @@ export interface Dictionary {
     security: PageMeta;
     useCases: PageMeta;
     localAi: PageMeta;
+    knowledge: PageMeta;
     services: PageMeta;
     pilot: PageMeta;
     legal: PageMeta;
@@ -369,6 +372,59 @@ export interface Dictionary {
     heroTitle: string;
     heroLede: string;
     cards: LegalCard[];
+  };
+
+  knowledge: {
+    label: string;
+    titleLines: [string, string];
+    lede: string;
+    categories: Record<KnowledgeCategory, string>;
+    /** Contains {minutes}. */
+    readingTime: string;
+    featured: string;
+    latest: string;
+    readArticle: string;
+    searchLabel: string;
+    searchPlaceholder: string;
+    filterLabel: string;
+    filterAll: string;
+    resultOne: string;
+    /** Contains {count}. */
+    resultMany: string;
+    noResults: string;
+    reset: string;
+    empty: string;
+    article: {
+      by: string;
+      published: string;
+      updated: string;
+      keyFindings: string;
+      contents: string;
+      environment: string;
+      testedOn: string;
+      callouts: Record<Callout, string>;
+      chartItem: string;
+      higherIsBetter: string;
+      lowerIsBetter: string;
+      source: string;
+      sources: string;
+      accessed: string;
+      notes: string;
+      note: string;
+      backToText: string;
+      related: string;
+      services: string;
+      localAiLink: string;
+      assessmentLink: string;
+      share: string;
+      copyLink: string;
+      copied: string;
+      copyFailed: string;
+      shareNative: string;
+      shareLinkedIn: string;
+      discussLinkedIn: string;
+      tableScrollHint: string;
+    };
   };
 
   notFound: {

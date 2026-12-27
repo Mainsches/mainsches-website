@@ -42,6 +42,7 @@ export function primaryNavigation(dict: Dictionary): NavEntry[] {
       ],
     },
     { href: localePath("localAi", locale), label: nav.localAi },
+    { href: localePath("knowledge", locale), label: nav.knowledge },
     { href: localePath("services", locale), label: nav.services },
     { href: localePath("pilot", locale), label: nav.pilot, accent: true },
   ];

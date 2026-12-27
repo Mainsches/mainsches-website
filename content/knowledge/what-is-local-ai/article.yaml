@@ -1,0 +1,78 @@
+id: what-is-local-ai
+status: published
+category: local-ai
+type: explainer
+tags:
+  - de: Grundlagen
+    en: Fundamentals
+  - de: Datenschutz
+    en: Data protection
+  - de: Hardware
+    en: Hardware
+  - de: Sprachmodelle
+    en: Language models
+
+# Publication candidate: confirm or replace this date before the public release.
+publishedAt: 2026-12-27
+featured: true
+
+services:
+  - localAi
+  - assessment
+
+sources:
+  - id: quantization
+    publisher: Hugging Face
+    title:
+      de: "Quantization: Overview (Dokumentation zu Transformers, englisch)"
+      en: "Quantization: Overview (Transformers documentation)"
+    url: https://huggingface.co/docs/transformers/main/en/quantization/overview
+    accessed: 2026-12-27
+  - id: ollama-faq
+    publisher: Ollama
+    title:
+      de: "Local FAQ (englisch)"
+      en: "Local FAQ"
+    url: https://docs.ollama.com/faq
+    accessed: 2026-12-27
+  - id: rag
+    publisher: Lewis et al., arXiv
+    title:
+      de: "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020, englisch)"
+      en: "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)"
+    url: https://arxiv.org/abs/2005.11401
+    accessed: 2026-12-27
+  - id: nist
+    publisher: NIST
+    title:
+      de: "Generative Artificial Intelligence Profile, NIST AI 600-1 (Juli 2024, englisch)"
+      en: "Generative Artificial Intelligence Profile, NIST AI 600-1 (July 2024)"
+    url: https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf
+    accessed: 2026-12-27
+  - id: owasp
+    publisher: OWASP GenAI Security Project
+    title:
+      de: "LLM01: Prompt Injection (englisch)"
+      en: "LLM01: Prompt Injection"
+    url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+    accessed: 2026-12-27
+  - id: dsg
+    publisher:
+      de: Schweizerische Eidgenossenschaft, Fedlex
+      en: Swiss Confederation, Fedlex
+    title:
+      de: Bundesgesetz über den Datenschutz (DSG), SR 235.1
+      en: Federal Act on Data Protection (FADP), SR 235.1
+    url:
+      de: https://www.fedlex.admin.ch/eli/cc/2022/491/de
+      en: https://www.fedlex.admin.ch/eli/cc/2022/491/en
+    accessed: 2026-12-27
+  - id: edoeb
+    publisher:
+      de: Eidgenössischer Datenschutz- und Öffentlichkeitsbeauftragter (EDÖB)
+      en: Federal Data Protection and Information Commissioner (FDPIC)
+    title:
+      de: KI und Datenschutz (24. September 2025)
+      en: "KI und Datenschutz (24 September 2025, in German)"
+    url: https://www.edoeb.admin.ch/de/ki-und-datenschutz
+    accessed: 2026-12-27

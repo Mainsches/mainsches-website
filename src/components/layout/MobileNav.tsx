@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import type { Locale } from "@/lib/i18n/config";
 import { isGroupActive, isNavGroup, type NavEntry } from "@/lib/navigation";
+import type { ArticleSlugPair } from "@/lib/routes";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { NavItemLink, activeNavClass } from "./NavLinks";
 import { onDesktopChange } from "./breakpoint";
@@ -20,6 +21,7 @@ const itemClass =
 export function MobileNav({
   entries,
   locale,
+  articles,
   openLabel,
   closeLabel,
   languageLabel,
@@ -27,6 +29,7 @@ export function MobileNav({
 }: {
   entries: NavEntry[];
   locale: Locale;
+  articles: ArticleSlugPair[];
   openLabel: string;
   closeLabel: string;
   languageLabel: string;
@@ -188,7 +191,11 @@ export function MobileNav({
           </nav>
 
           <div className="mt-auto border-t border-line pt-6">
-            <LanguageSwitcher current={locale} label={languageLabel} />
+            <LanguageSwitcher
+              current={locale}
+              label={languageLabel}
+              articles={articles}
+            />
           </div>
         </div>
       </dialog>

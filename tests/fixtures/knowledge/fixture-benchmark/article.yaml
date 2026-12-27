@@ -1,0 +1,29 @@
+id: fixture-benchmark
+status: published
+category: benchmarks
+type: benchmark
+tags:
+  - Testdaten
+  - de: Messung
+    en: Measurement
+publishedAt: 2026-01-10
+updatedAt: 2026-02-01
+featured: true
+cover: assets/setup.png
+related: [fixture-practice]
+services: [assessment, localAiIntegration]
+product: mainsches-hub
+linkedinUrl: https://www.linkedin.com/posts/fixture-post
+benchmark:
+  testedOn: 2026-01-05
+  environment:
+    - label: Hardware
+      value: { de: Erfundener Testrechner, en: Invented test machine }
+    - label: Software
+      value: Fixture Runner 1.10
+sources:
+  - id: example
+    publisher: Example
+    title: { de: Beispielquelle, en: Example source }
+    url: https://example.com/source
+    accessed: 2026-01-09

@@ -2,12 +2,15 @@ import { describe, expect, it } from "vitest";
 import { de } from "@/lib/i18n/dictionaries/de";
 import { en } from "@/lib/i18n/dictionaries/en";
 import {
+  articleJsonLd,
+  collectionPageJsonLd,
   faqJsonLd,
+  jsonLdDocument,
   organizationJsonLd,
   webSiteJsonLd,
 } from "@/lib/jsonld";
 import { routeDefs, type RouteKey } from "@/lib/routes";
-import { pageMetadata } from "@/lib/seo";
+import { articleMetadata, pageMetadata } from "@/lib/seo";
 import { LINKEDIN_URL, SITE_URL } from "@/lib/site";
 
 const routeKeys = Object.keys(routeDefs) as RouteKey[];
@@ -93,7 +96,100 @@ describe("pageMetadata", () => {
   });
 });
 
+describe("articleMetadata", () => {
+  const meta = articleMetadata({
+    slugs: { de: "eins", en: "one" },
+    locale: "de",
+    title: "Eins | Mainsches",
+    headline: "Eins",
+    description: "Beschreibung",
+    publishedAt: "2026-01-02",
+    section: "Lokale KI",
+    tags: ["Test"],
+  });
+
+  it("pairs different slugs in canonical and hreflang", () => {
+    expect(meta.alternates).toEqual({
+      canonical: `${SITE_URL}/de/wissen/eins`,
+      languages: {
+        de: `${SITE_URL}/de/wissen/eins`,
+        en: `${SITE_URL}/en/insights/one`,
+        "x-default": `${SITE_URL}/en/insights/one`,
+      },
+    });
+  });
+
+  it("describes an article with dates and its own image", () => {
+    expect(meta.openGraph).toMatchObject({
+      type: "article",
+      title: "Eins",
+      locale: "de_CH",
+      publishedTime: "2026-01-02",
+      modifiedTime: "2026-01-02",
+      images: [
+        {
+          url: `${SITE_URL}/de/wissen/eins/opengraph-image`,
+          width: 1200,
+          height: 630,
+          alt: "Mainsches: Eins",
+        },
+      ],
+    });
+  });
+});
+
 describe("structured data builders", () => {
+  it("articles refer to the one Organization as author and publisher", () => {
+    const options = {
+      locale: "en" as const,
+      slug: "one",
+      technical: false,
+      title: "One",
+      description: "Text",
+      section: "Benchmarks",
+      keywords: [],
+      publishedAt: "2026-01-02",
+      updatedAt: "2026-01-05",
+      coverSrc: "/knowledge-assets/one/a.png",
+      citations: [],
+    };
+    const article = articleJsonLd(options);
+    const organization = { "@id": organizationJsonLd()["@id"] };
+    expect(article).toMatchObject({
+      "@type": "Article",
+      author: organization,
+      publisher: organization,
+      inLanguage: "en",
+      datePublished: "2026-01-02",
+      dateModified: "2026-01-05",
+      mainEntityOfPage: { "@id": `${SITE_URL}/en/insights/one` },
+      image: [
+        `${SITE_URL}/knowledge-assets/one/a.png`,
+        `${SITE_URL}/en/insights/one/opengraph-image`,
+      ],
+    });
+    expect(article).not.toHaveProperty("citation");
+    expect(articleJsonLd({ ...options, technical: true })["@type"]).toBe(
+      "TechArticle",
+    );
+  });
+
+  it("text cannot close the surrounding script element", () => {
+    const json = jsonLdDocument([
+      collectionPageJsonLd({
+        locale: "de",
+        name: "</script><script>alert(1)</script>",
+        description: "x",
+        articles: [],
+      }),
+    ]);
+    expect(json).not.toContain("<");
+    expect(JSON.parse(json)["@graph"][0].name).toBe(
+      "</script><script>alert(1)</script>",
+    );
+  });
+
+
   it("Organization links the verified LinkedIn profile via sameAs", () => {
     const org = organizationJsonLd();
     expect(org.sameAs).toEqual([LINKEDIN_URL]);

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { articlePaths, getArticles } from "../../src/lib/knowledge";
 import { de } from "../../src/lib/i18n/dictionaries/de";
 import { en } from "../../src/lib/i18n/dictionaries/en";
 
@@ -231,7 +232,7 @@ test.describe("contextual internal links", () => {
 });
 
 test.describe("sitemap and robots", () => {
-  test("sitemap lists all 20 localized URLs", async ({ request }) => {
+  test("sitemap lists all localized pages and published articles", async ({ request }) => {
     const response = await request.get("/sitemap.xml");
     expect(response.status()).toBe(200);
     const xml = await response.text();
@@ -249,6 +250,9 @@ test.describe("sitemap and robots", () => {
       "/en/use-cases",
       "/de/lokale-ki",
       "/en/local-ai",
+      "/de/wissen",
+      "/en/insights",
+      ...getArticles().flatMap((article) => Object.values(articlePaths(article))),
       "/de/angebot",
       "/en/services",
       "/de/pilot-program",
@@ -261,7 +265,7 @@ test.describe("sitemap and robots", () => {
     for (const path of expected) {
       expect(xml).toContain(`<loc>${SITE}${path}</loc>`);
     }
-    expect(xml.match(/<loc>/g)).toHaveLength(20);
+    expect(xml.match(/<loc>/g)).toHaveLength(expected.length);
 
     // hreflang annotations match the on-page metadata, including x-default.
     expect(xml).toContain(`hreflang="x-default"`);

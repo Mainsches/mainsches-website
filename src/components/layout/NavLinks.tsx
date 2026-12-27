@@ -21,7 +21,10 @@ export function NavItemLink({
   className?: string;
   onNavigate?: () => void;
 }) {
-  const active = usePathname() === item.href;
+  const pathname = usePathname();
+  const current = pathname === item.href;
+  // Articles belong to their overview page.
+  const active = current || pathname.startsWith(`${item.href}/`);
 
   const handleClick = () => {
     onNavigate?.();
@@ -42,7 +45,7 @@ export function NavItemLink({
   return (
     <Link
       href={item.href}
-      aria-current={active ? "page" : undefined}
+      aria-current={current ? "page" : active ? "true" : undefined}
       onClick={handleClick}
       className={`${className} ${tone} ${
         active ? activeNavClass : ""

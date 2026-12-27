@@ -68,6 +68,7 @@ test.describe("primary navigation (desktop)", () => {
 
       for (const [label, url] of [
         [dict.nav.localAi, localAiPath],
+        [dict.nav.knowledge, locale === "de" ? "/de/wissen" : "/en/insights"],
         [dict.nav.services, servicesPath],
         [dict.nav.pilot, `/${locale}/pilot-program`],
       ] as const) {
@@ -79,7 +80,7 @@ test.describe("primary navigation (desktop)", () => {
       }
     });
 
-    test(`${locale}: shows the four entries in order`, async ({ page }) => {
+    test(`${locale}: shows the five entries in order`, async ({ page }) => {
       await page.goto(`/${locale}`);
       const nav = primaryNav(page, dict);
       expect(
@@ -87,6 +88,7 @@ test.describe("primary navigation (desktop)", () => {
       ).toEqual([
         dict.nav.product,
         dict.nav.localAi,
+        dict.nav.knowledge,
         dict.nav.services,
         dict.nav.pilot,
       ]);
