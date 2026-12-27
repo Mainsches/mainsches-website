@@ -97,7 +97,7 @@ export const de = {
     privacy: {
       title: "Datenschutzerklärung — Mainsches",
       description:
-        "Wie mainsches.com mit personenbezogenen Daten umgeht: Websitebesuche, Pilotprogramm-Formular, Hosting und Ihre Rechte.",
+        "Wie mainsches.com personenbezogene Daten verarbeitet: Websitebesuche, Anfrageformuläre, lokaler Eignungscheck, Hosting und Ihre Rechte.",
     },
   },
 
@@ -669,7 +669,7 @@ export const de = {
       interestToolConsulting: "Lokale KI & Tool-Beratung",
       interestLocalAiIntegration: "Lokale KI – Einrichtung & Integration",
       interestCustomAiDevelopment: "Individuelle KI-Softwareentwicklung",
-      interestStarterCourses: "KI-Einsteigerkurs für Unternehmen",
+      interestStarterCourses: "KI-Einsteigerkurse für Unternehmen",
       interestAutomation: "Automatisierung wiederkehrender Aufgaben",
       interestAiWebsites: "KI-gestützte Webseite",
       interestUnsure: "Noch unsicher / Beratung gewünscht",
@@ -692,6 +692,10 @@ export const de = {
       serverError:
         "Beim Senden ist ein Fehler aufgetreten. Bitte versuchen Sie es später erneut oder schreiben Sie uns direkt.",
       fallbackLabel: "E-Mail senden",
+      privacyNoticePre:
+        "Informationen zur Verarbeitung Ihrer Angaben finden Sie in unserer ",
+      privacyNoticeLinkLabel: "Datenschutzerklärung",
+      privacyNoticePost: ".",
     },
     faqTitle: "Fragen zur lokalen KI",
     faq: [
@@ -773,6 +777,10 @@ export const de = {
       success: "Ihr Interesse ist angemeldet.",
       successDetail:
         "Vielen Dank. Wir melden uns persönlich, um ein Kennenlerngespräch zu vereinbaren. Ein Zugang zu Mainsches Hub ist damit noch nicht verbunden.",
+      privacyNoticePre:
+        "Informationen zur Verarbeitung Ihrer Angaben finden Sie in unserer ",
+      privacyNoticeLinkLabel: "Datenschutzerklärung",
+      privacyNoticePost: ".",
       notConfiguredTitle: "Senden ist derzeit nicht verfügbar",
       notConfiguredBody:
         "Das Formular-Backend ist in dieser Umgebung nicht konfiguriert. Ihre Nachricht wurde nicht gesendet — schreiben Sie uns bitte direkt:",
@@ -841,7 +849,7 @@ export const de = {
     heroLabel: "Datenschutz",
     heroTitle: "Datenschutzerklärung",
     heroLede:
-      "Diese Datenschutzerklärung erläutert, wie mainsches.com mit personenbezogenen Daten umgeht, wenn Sie die Website besuchen oder das Pilotprogramm-Formular nutzen.",
+      "Diese Datenschutzerklärung beschreibt, wie mainsches.com personenbezogene Daten verarbeitet, wenn Sie die Website besuchen, Anfragen stellen oder den lokalen Eignungscheck auf der Seite «Lokale KI» nutzen.",
     cards: [
       {
         label: "Verantwortliche Stelle",
@@ -852,35 +860,59 @@ export const de = {
         label: "Websitebesuche",
         title: "Technische Verarbeitung",
         paragraphs: [
-          "Beim Besuch dieser Website können technische Verbindungsdaten verarbeitet werden, um die Seite sicher und zuverlässig auszuliefern. Dazu können IP-bezogene Anfragedaten, Browser-Informationen, Geräteinformationen und Server-Logs gehören, die für Betrieb und Sicherheit technisch notwendig sind.",
+          "Beim Besuch dieser Website können technische Verbindungsdaten verarbeitet werden, um die Seite sicher und zuverlässig auszuliefern. Dazu können IP-bezogene Anfragedaten, Browser-Informationen, Geräteinformationen und Betriebs-Logs gehören, die für Betrieb und Sicherheit technisch notwendig sind. Diese Verarbeitung erfolgt über die Hosting-Infrastruktur; Details hängen von der jeweiligen Konfiguration ab.",
         ],
       },
       {
-        label: "Kontaktformular",
-        title: "Freiwillig übermittelte Nachrichten",
+        label: "Pilotprogramm",
+        title: "Anfragen zum Pilotprogramm",
         paragraphs: [
-          "Wenn Sie das Pilotprogramm-Formular nutzen, können die übermittelten Daten Ihren Namen, Ihre E-Mail-Adresse, Ihr Unternehmen, Ihre Rolle, Ihr Interesse sowie den Nachrichteninhalt umfassen. Diese Daten werden verarbeitet, um Ihre Anfrage zu bearbeiten, Ihnen zu antworten und das Formular vor Spam und Missbrauch zu schützen.",
+          "Wenn Sie das Pilotprogramm-Formular nutzen, können die übermittelten Daten Ihren Namen, Ihre E-Mail-Adresse, Ihr Unternehmen, Ihre Rolle, Ihr Interesse (Pilot, Partner oder Investition) sowie den Nachrichteninhalt umfassen.",
+          "Diese Angaben werden verarbeitet, um Ihre Anfrage zu bearbeiten, Ihnen zu antworten und das Formular vor Spam und Missbrauch zu schützen.",
+        ],
+      },
+      {
+        label: "Angebotsanfragen",
+        title: "Anfragen zu Beratungsleistungen",
+        paragraphs: [
+          "Wenn Sie das Angebots- oder Kontaktformular nutzen (auch im Dialog auf der Angebotsseite), können die Daten Ihren Namen, Ihre E-Mail-Adresse, optional Ihr Unternehmen, optional Ihre Telefonnummer, die gewählte Leistung, die Sprachversion des Formulars sowie den Nachrichteninhalt umfassen.",
+          "Diese Angaben werden verarbeitet, um Ihre Anfrage zu bearbeiten, Ihnen zu antworten und das Formular vor Spam und Missbrauch zu schützen.",
+        ],
+      },
+      {
+        label: "Eignungscheck",
+        title: "Lokaler Eignungscheck (Lokale KI)",
+        paragraphs: [
+          "Auf der Seite «Lokale KI» können Sie einen Eignungscheck mit Fragen durchführen. Ihre Antworten werden ausschliesslich lokal im Speicher Ihres Browsers verarbeitet. Sie werden nicht automatisch an Server übermittelt und nicht dauerhaft gespeichert.",
+          "Wenn Sie anschliessend eine Beratung anfragen, können Sie das gewählte Ergebnis als vorausgewählte Leistung im Angebotsformular übernehmen. Es wird erst eine Übermittlung ausgelöst, wenn Sie das Formular bewusst absenden.",
+        ],
+      },
+      {
+        label: "E-Mail-Versand",
+        title: "Weiterleitung per E-Mail",
+        paragraphs: [
+          "Inhalt und Kontaktdaten aus abgesendeten Formularen werden per E-Mail an die bei Mainsches hinterlegte Empfangsadresse weitergeleitet (technisch per SMTP, konfiguriert über Umgebungsvariablen des Hostings). Als Absenderadresse der Benachrichtigung wird die konfigurierte SMTP-Adresse verwendet; für Antworten wird die von Ihnen angegebene E-Mail-Adresse als Reply-To gesetzt.",
         ],
       },
       {
         label: "Spam-Schutz und Sicherheit",
-        title: "Schutz des Formulars",
+        title: "Schutz der Formulare",
         paragraphs: [
-          "Das Formular nutzt Schutzmassnahmen wie versteckte Felder, Zeitprüfungen und Anfragebegrenzung, um Missbrauch zu erkennen und den sicheren Betrieb zu gewährleisten.",
+          "Beide Anfrageformulare nutzen Schutzmassnahmen wie versteckte Felder (Honeypot), Zeitprüfungen und eine anfragebezogene Begrenzung der Absendungen (pro IP-Adresse im jeweiligen Serverprozess), um Missbrauch zu erkennen und den Betrieb abzusichern.",
         ],
       },
       {
         label: "Analyse",
         title: "Website-Analyse",
         paragraphs: [
-          "Diese Website kann Vercel Analytics einsetzen, um die allgemeine Nutzung zu verstehen und Leistung sowie Inhalte zu verbessern. Analysedaten werden in aggregierter Form ausgewertet (Besuche, Seitenaufrufe, allgemeine Nutzungsmuster).",
+          "Diese Website kann Analysefunktionen des Hosting-Anbieters (z. B. Vercel Analytics) nutzen. Ob und in welchem Umfang Daten erhoben werden, hängt von der Konfiguration im Vercel-Dashboard ab — bitte dort prüfen. Wenn aktiv, können aggregierte Nutzungsdaten (z. B. Seitenaufrufe und allgemeine Nutzungsmuster) der Verbesserung von Leistung und Inhalten dienen.",
         ],
       },
       {
         label: "Dienstleister",
         title: "Hosting und Infrastruktur",
         paragraphs: [
-          "Die Website wird bei Vercel gehostet. Für die Formularverarbeitung kann zudem unterstützende Infrastruktur zum Einsatz kommen, die für Auslieferung der Website und Versand von Nachrichten erforderlich ist.",
+          "Die Website wird bei Vercel gehostet. Für die Auslieferung der Seiten, den Betrieb der API-Routen für Formulare und den E-Mail-Versand kommt die dafür konfigurierte Server- und SMTP-Infrastruktur zum Einsatz.",
         ],
       },
       {
@@ -910,7 +942,7 @@ export const de = {
   knowledge: {
     label: "Wissen",
     titleLines: ["Wissen aus der Praxis.", "Erkenntnisse aus der Entwicklung."],
-    lede: "Eigene Benchmarks, technische Analysen und Erfahrungen aus der Entwicklung intelligenter Software und lokaler KI-Systeme.",
+    lede: "Technische Analysen und Einblicke in die Entwicklung intelligenter Software und lokaler KI-Systeme.",
     categories: {
       benchmarks: "Benchmarks",
       "local-ai": "Lokale KI",

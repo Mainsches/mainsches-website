@@ -10,7 +10,11 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { getDictionary } from "@/lib/i18n";
 import { isLocale } from "@/lib/i18n/config";
-import { breadcrumbJsonLd, jsonLdDocument } from "@/lib/jsonld";
+import {
+  breadcrumbJsonLd,
+  jsonLdDocument,
+  softwareApplicationJsonLd,
+} from "@/lib/jsonld";
 import { localePath } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
@@ -128,6 +132,7 @@ export default async function WorkflowsPage({
               url: `${SITE_URL}${localePath("workflows", locale)}`,
             },
           ]),
+          softwareApplicationJsonLd(locale),
         ])}
       />
     </>

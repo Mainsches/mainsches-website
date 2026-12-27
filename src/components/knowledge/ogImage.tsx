@@ -1,27 +1,11 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { ImageResponse } from "next/og";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
 import { getArticleBySlug } from "@/lib/knowledge";
+import { mainschesLogo } from "@/lib/og/logo";
 import { OG_IMAGE_SIZE } from "@/lib/seo";
 import { ORG_NAME } from "@/lib/site";
-
-let logoDataUrl: string | undefined;
-
-async function mainschesLogo(): Promise<string | undefined> {
-  if (logoDataUrl !== undefined) return logoDataUrl;
-  try {
-    const file = await readFile(
-      path.join(process.cwd(), "public/assets/logo.png"),
-    );
-    logoDataUrl = `data:image/png;base64,${file.toString("base64")}`;
-    return logoDataUrl;
-  } catch {
-    return undefined;
-  }
-}
 
 /** Preview image of the overview, or of one published article. */
 export async function knowledgeOgImage(locale: Locale, slug?: string) {

@@ -66,7 +66,7 @@ export function serviceInterestMailLabel(
     toolConsulting: "Lokale KI & Tool-Beratung",
     localAiIntegration: "Lokale KI – Einrichtung & Integration",
     customAiDevelopment: "Individuelle KI-Softwareentwicklung",
-    starterCourses: "KI-Einsteigerkurs für Unternehmen",
+    starterCourses: "KI-Einsteigerkurse für Unternehmen",
     automation: "Automatisierung wiederkehrender Aufgaben",
     aiWebsites: "KI-gestützte Webseite",
     unsure: "Noch unsicher / Beratung gewünscht",

@@ -135,7 +135,6 @@ for (const entry of LOCALES) {
         "Article",
         "BreadcrumbList",
         "Organization",
-        "SoftwareApplication",
         "WebSite",
       ]);
       const node = nodes.find((n) => n["@type"] === "Article")!;

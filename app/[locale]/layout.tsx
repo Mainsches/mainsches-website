@@ -9,7 +9,6 @@ import { isLocale, locales } from "@/lib/i18n/config";
 import {
   jsonLdDocument,
   organizationJsonLd,
-  softwareApplicationJsonLd,
   webSiteJsonLd,
 } from "@/lib/jsonld";
 import { getArticleSlugPairs } from "@/lib/knowledge";
@@ -90,7 +89,6 @@ export default async function LocaleLayout({
           json={jsonLdDocument([
             organizationJsonLd(),
             webSiteJsonLd(locale),
-            softwareApplicationJsonLd(locale),
           ])}
         />
       </body>

@@ -12,7 +12,11 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { getDictionary } from "@/lib/i18n";
 import { isLocale } from "@/lib/i18n/config";
-import { faqJsonLd, jsonLdDocument } from "@/lib/jsonld";
+import {
+  faqJsonLd,
+  jsonLdDocument,
+  softwareApplicationJsonLd,
+} from "@/lib/jsonld";
 import { LOCAL_AI_ANCHOR, localePath } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 
@@ -215,7 +219,12 @@ export default async function HomePage({
         externalHint={dict.common.externalLinkHint}
       />
 
-      <JsonLd json={jsonLdDocument([faqJsonLd(home.faq.items)])} />
+      <JsonLd
+        json={jsonLdDocument([
+          softwareApplicationJsonLd(locale),
+          faqJsonLd(home.faq.items),
+        ])}
+      />
     </>
   );
 }

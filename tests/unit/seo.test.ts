@@ -7,6 +7,7 @@ import {
   faqJsonLd,
   jsonLdDocument,
   organizationJsonLd,
+  softwareApplicationJsonLd,
   webSiteJsonLd,
 } from "@/lib/jsonld";
 import { routeDefs, type RouteKey } from "@/lib/routes";
@@ -203,6 +204,14 @@ describe("structured data builders", () => {
     expect(site).not.toHaveProperty("alternateName");
     expect(site.url).toBe(SITE_URL);
     expect(site).not.toHaveProperty("potentialAction");
+  });
+
+  it("SoftwareApplication references the shared Organization publisher", () => {
+    const app = softwareApplicationJsonLd("de");
+    expect(app["@type"]).toBe("SoftwareApplication");
+    expect(app.publisher).toEqual({ "@id": organizationJsonLd()["@id"] });
+    expect(app).not.toHaveProperty("aggregateRating");
+    expect(app).not.toHaveProperty("offers");
   });
 
   it("FAQPage mirrors the given items one-to-one", () => {

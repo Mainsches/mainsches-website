@@ -126,6 +126,23 @@ test.describe("structured data", () => {
     await page.goto("/en/product");
     const types = await jsonLdTypes(page);
     expect(types).toContain("BreadcrumbList");
+    expect(types).toContain("SoftwareApplication");
+  });
+
+  test("privacy and services pages omit sitewide SoftwareApplication markup", async ({
+    page,
+  }) => {
+    for (const path of [
+      "/en/privacy",
+      "/de/datenschutz",
+      "/de/impressum",
+      "/en/services",
+      "/en/local-ai",
+    ]) {
+      await page.goto(path);
+      const types = await jsonLdTypes(page);
+      expect(types, path).not.toContain("SoftwareApplication");
+    }
   });
 
   test("services pages expose BreadcrumbList without FAQ or Offer schema", async ({

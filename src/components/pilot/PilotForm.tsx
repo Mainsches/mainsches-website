@@ -11,6 +11,7 @@ import {
   pilotRequestSchema,
   type PilotField,
 } from "@/lib/pilot/schema";
+import { FormPrivacyNotice } from "@/components/legal/FormPrivacyNotice";
 import { localePath } from "@/lib/routes";
 import { CONTACT_EMAIL } from "@/lib/site";
 
@@ -337,6 +338,13 @@ export function PilotForm({
           autoComplete="off"
         />
       </div>
+
+      <FormPrivacyNotice
+        locale={locale}
+        pre={dict.privacyNoticePre}
+        linkLabel={dict.privacyNoticeLinkLabel}
+        post={dict.privacyNoticePost}
+      />
 
       <div>
         <button

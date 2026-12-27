@@ -307,6 +307,9 @@ export interface Dictionary {
       notConfiguredBody: string;
       serverError: string;
       fallbackLabel: string;
+      privacyNoticePre: string;
+      privacyNoticeLinkLabel: string;
+      privacyNoticePost: string;
     };
     pilotPanelTitle: string;
     pilotPanelLede: string;
@@ -355,6 +358,9 @@ export interface Dictionary {
       notConfiguredBody: string;
       serverError: string;
       fallbackLabel: string;
+      privacyNoticePre: string;
+      privacyNoticeLinkLabel: string;
+      privacyNoticePost: string;
     };
     faqTitle: string;
     faq: FaqItem[];

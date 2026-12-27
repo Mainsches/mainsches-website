@@ -9,7 +9,12 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { getDictionary } from "@/lib/i18n";
 import { isLocale } from "@/lib/i18n/config";
-import { breadcrumbJsonLd, faqJsonLd, jsonLdDocument } from "@/lib/jsonld";
+import {
+  breadcrumbJsonLd,
+  faqJsonLd,
+  jsonLdDocument,
+  softwareApplicationJsonLd,
+} from "@/lib/jsonld";
 import { localePath } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
@@ -133,6 +138,7 @@ export default async function SecurityPage({
               url: `${SITE_URL}${localePath("security", locale)}`,
             },
           ]),
+          softwareApplicationJsonLd(locale),
           faqJsonLd(page.faq),
         ])}
       />

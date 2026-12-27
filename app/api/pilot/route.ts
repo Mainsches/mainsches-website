@@ -120,7 +120,6 @@ export async function POST(request: Request) {
       ["Company", data.company],
       ["Role", data.role],
       ["Interest", data.interest],
-      ["IP", ip],
     ]
       .map(
         ([label, value]) =>
@@ -143,7 +142,6 @@ export async function POST(request: Request) {
         `Company: ${data.company}`,
         `Role: ${data.role}`,
         `Interest: ${data.interest}`,
-        `IP: ${ip}`,
         "",
         "Message:",
         data.message,

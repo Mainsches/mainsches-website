@@ -136,7 +136,6 @@ for (const entry of LOCALES) {
         "BreadcrumbList",
         "FAQPage",
         "Organization",
-        "SoftwareApplication",
         "WebSite",
       ]);
       const faq = nodes.find((node) => node["@type"] === "FAQPage");

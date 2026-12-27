@@ -281,9 +281,11 @@ test.describe("mobile navigation", () => {
         const onSubpage = page.url().split("/").length > 4;
         await expect(group).toHaveAttribute("aria-expanded", String(onSubpage));
         if (!onSubpage) await group.click();
-        await dialog.getByRole("link", { name: label, exact: true }).click();
-        await expect(page).toHaveURL(url);
-        await expect(dialog).toHaveCount(0);
+        await Promise.all([
+          page.waitForURL(url),
+          dialog.getByRole("link", { name: label, exact: true }).click(),
+        ]);
+        await expect(page.locator("dialog[open]")).toHaveCount(0);
       }
       await openMenu();
       await expect(

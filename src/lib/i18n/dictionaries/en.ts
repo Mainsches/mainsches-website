@@ -97,7 +97,7 @@ export const en = {
     privacy: {
       title: "Privacy Policy — Mainsches",
       description:
-        "How mainsches.com handles personal data: website visits, the pilot program contact form, hosting, and your rights.",
+        "How mainsches.com processes personal data: website visits, enquiry forms, the local suitability check, hosting, and your rights.",
     },
   },
 
@@ -691,6 +691,10 @@ export const en = {
       serverError:
         "Something went wrong while sending. Please try again later or email us directly.",
       fallbackLabel: "Send email",
+      privacyNoticePre:
+        "For information on how we process your details, please see our ",
+      privacyNoticeLinkLabel: "privacy policy",
+      privacyNoticePost: ".",
     },
     faqTitle: "Questions about local AI",
     faq: [
@@ -767,6 +771,10 @@ export const en = {
         message: "Please briefly describe your workflow (at least 10 characters).",
         consent: "Please agree to the privacy policy so we may process your request.",
       },
+      privacyNoticePre:
+        "For information on how we process your details, please see our ",
+      privacyNoticeLinkLabel: "privacy policy",
+      privacyNoticePost: ".",
       success: "Your interest has been registered.",
       successDetail:
         "Thank you. We will get back to you personally to arrange an introductory call. This does not yet include access to Mainsches Hub.",
@@ -838,7 +846,7 @@ export const en = {
     heroLabel: "Privacy",
     heroTitle: "Privacy policy",
     heroLede:
-      "This privacy policy explains how mainsches.com handles personal data when you visit the website or use the pilot program contact form.",
+      "This privacy policy describes how mainsches.com processes personal data when you visit the website, submit an enquiry, or use the local suitability check on the Local AI page.",
     cards: [
       {
         label: "Controller",
@@ -852,35 +860,59 @@ export const en = {
         label: "Website visits",
         title: "Technical processing",
         paragraphs: [
-          "When you visit this website, technical connection data may be processed to deliver the site securely and reliably. This can include IP-related request data, browser information, device information, and server logs that are technically necessary for operation and security.",
+          "When you visit this website, technical connection data may be processed to deliver the site securely and reliably. This can include IP-related request data, browser information, device information, and operational logs that are technically necessary for operation and security. This processing runs through the hosting infrastructure; details depend on the active configuration.",
         ],
       },
       {
-        label: "Contact form",
-        title: "Messages you send voluntarily",
+        label: "Pilot program",
+        title: "Pilot program enquiries",
         paragraphs: [
-          "If you use the pilot program form, the submitted data may include your name, email address, company, role, area of interest, and message content. This data is processed to handle your inquiry, reply to your message, and protect the form against spam and abuse.",
+          "If you use the pilot program form, the data you submit may include your name, email address, company, role, area of interest (pilot, partner, or investment), and message content.",
+          "This information is processed to handle your enquiry, reply to you, and protect the form against spam and abuse.",
+        ],
+      },
+      {
+        label: "Services enquiries",
+        title: "Consulting and services enquiries",
+        paragraphs: [
+          "If you use the services enquiry form (including in the dialog on the services page), the data may include your name, email address, optional company name, optional phone number, selected service, the language version of the form, and message content.",
+          "This information is processed to handle your enquiry, reply to you, and protect the form against spam and abuse.",
+        ],
+      },
+      {
+        label: "Suitability check",
+        title: "Local suitability check (Local AI)",
+        paragraphs: [
+          "On the Local AI page you can complete a suitability questionnaire in your browser. Your answers are processed only locally in browser memory. They are not sent to our servers automatically and are not stored persistently.",
+          "If you then request a consultation, you can carry the recommended service into the services enquiry form as a pre-selected option. Data is transmitted only when you explicitly submit that form.",
+        ],
+      },
+      {
+        label: "Email delivery",
+        title: "Notification by email",
+        paragraphs: [
+          "Content and contact details from submitted forms are forwarded by email to the inbox configured for Mainsches (via SMTP, using environment variables on the hosting platform). Notification messages use the configured SMTP address as the sender; your email address is set as the reply-to address for responses.",
         ],
       },
       {
         label: "Anti-spam and security",
-        title: "Protection of the contact form",
+        title: "Protection of the enquiry forms",
         paragraphs: [
-          "The form uses anti-spam measures such as hidden fields, timing checks, and request limitation to detect abuse and maintain service security.",
+          "Both enquiry forms use measures such as hidden fields (honeypot), timing checks, and per-IP submission limits within each server instance to detect abuse and keep the service secure.",
         ],
       },
       {
         label: "Analytics",
         title: "Website analytics",
         paragraphs: [
-          "This website may use Vercel Analytics to understand general website usage and improve performance and content. Analytics information is used in aggregated form to evaluate visits, page views, and overall usage patterns.",
+          "This website may use analytics features provided by the hosting platform (e.g. Vercel Analytics). Whether data is collected, and to what extent, depends on configuration in the Vercel dashboard — please verify there. If enabled, aggregated usage data (e.g. page views and general usage patterns) may help improve performance and content.",
         ],
       },
       {
         label: "Service providers",
         title: "Hosting and infrastructure",
         paragraphs: [
-          "The website is hosted on Vercel. Form processing may also involve supporting infrastructure required to deliver the website and send messages.",
+          "The website is hosted on Vercel. Page delivery, API routes for the forms, and outbound email rely on the server and SMTP infrastructure configured for the deployment.",
         ],
       },
       {
@@ -910,7 +942,7 @@ export const en = {
   knowledge: {
     label: "Insights",
     titleLines: ["Applied AI.", "Real-world insights."],
-    lede: "Original benchmarks, technical analysis and lessons learned from building intelligent software and local AI systems.",
+    lede: "Technical analysis and insight from building intelligent software and local AI systems.",
     categories: {
       benchmarks: "Benchmarks",
       "local-ai": "Local AI",
